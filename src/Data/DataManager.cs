@@ -167,6 +167,19 @@ namespace TimeKiller.Data
                     Stages[data.Id] = data;
             }
             GD.Print($"[DataManager] Loaded {Stages.Count} stages");
+
+            // stages.json에 내장된 enemies 배열도 함께 로드 (있는 경우)
+            var enemiesArray = root["enemies"] as JArray;
+            if (enemiesArray != null)
+            {
+                foreach (var token in enemiesArray)
+                {
+                    var data = EnemyData.FromJToken(token);
+                    if (data != null && !Enemies.ContainsKey(data.Id))
+                        Enemies[data.Id] = data;
+                }
+                GD.Print($"[DataManager] Loaded {enemiesArray.Count} embedded enemies from stages.json (total {Enemies.Count})");
+            }
         }
 
         private async Task LoadBuildingsAsync()
@@ -1286,19 +1299,42 @@ namespace TimeKiller.Data
             try
             {
                 var abilities = token["abilities"] as JArray;
+                var skills = token["skills"] as JArray;
+                var baseStats = token["baseStats"] as JObject;
+                var rewards = token["rewards"] as JObject;
+
+                // 평탄 스키마 (enemies.json): hp, atk, armor, atk_speed, range, name, icon, exp, gold
+                // 중첩 스키마 (stages.json 내장): baseStats{maxHP,atk,atkSpeed,armor,attackRange}, displayName, iconPath, rewards{gold,exp,essence}
+                var hp = token["hp"]?.Value<int>() ?? baseStats?["maxHP"]?.Value<int>() ?? 0;
+                var atk = token["atk"]?.Value<int>() ?? baseStats?["atk"]?.Value<int>() ?? 0;
+                var armor = token["armor"]?.Value<int>() ?? baseStats?["armor"]?.Value<int>() ?? 0;
+                var attackSpeed = token["atk_speed"]?.Value<float>() ?? baseStats?["atkSpeed"]?.Value<float>() ?? 1.0f;
+                var range = token["range"]?.Value<int>() ?? (int)Math.Round(baseStats?["attackRange"]?.Value<float>() ?? 1.0f);
+                var exp = token["exp"]?.Value<int>() ?? rewards?["exp"]?.Value<int>() ?? 0;
+                var gold = token["gold"]?.Value<int>() ?? rewards?["gold"]?.Value<int>() ?? 0;
+
+                // abilities가 없으면 skills를 사용
+                string[] abilityList;
+                if (abilities != null && abilities.Count > 0)
+                    abilityList = abilities.Select(x => x.Value<string>()).ToArray();
+                else if (skills != null)
+                    abilityList = skills.Select(x => x.Value<string>()).ToArray();
+                else
+                    abilityList = new string[0];
+
                 return new EnemyData
                 {
                     Id = token["id"]?.Value<string>(),
-                    DisplayName = token["name"]?.Value<string>(),
-                    HP = token["hp"]?.Value<int>() ?? 0,
-                    ATK = token["atk"]?.Value<int>() ?? 0,
-                    Armor = token["armor"]?.Value<int>() ?? 0,
-                    AttackSpeed = token["atk_speed"]?.Value<float>() ?? 1.0f,
-                    Range = token["range"]?.Value<int>() ?? 1,
-                    Abilities = abilities?.Select(x => x.Value<string>()).ToArray() ?? new string[0],
-                    IconPath = token["icon"]?.Value<string>() ?? "",
-                    ExpReward = token["exp"]?.Value<int>() ?? 0,
-                    GoldReward = token["gold"]?.Value<int>() ?? 0
+                    DisplayName = token["name"]?.Value<string>() ?? token["displayName"]?.Value<string>() ?? "",
+                    HP = hp,
+                    ATK = atk,
+                    Armor = armor,
+                    AttackSpeed = attackSpeed,
+                    Range = range,
+                    Abilities = abilityList,
+                    IconPath = token["icon"]?.Value<string>() ?? token["iconPath"]?.Value<string>() ?? "",
+                    ExpReward = exp,
+                    GoldReward = gold
                 };
             }
             catch (Exception ex)

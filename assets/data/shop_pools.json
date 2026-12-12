@@ -1,0 +1,46 @@
+[
+  {
+    "id": "shop_pool_early",
+    "name": "초반 상점 풀",
+    "units": ["unit_warrior_01", "unit_mage_01", "unit_archer_01", "unit_healer_01", "unit_summoner_01", "unit_engineer_01", "unit_bard_01"],
+    "weights": {
+      "1": { "Common": 700, "Uncommon": 250, "Rare": 50 },
+      "2": { "Common": 600, "Uncommon": 300, "Rare": 90, "Epic": 10 },
+      "3": { "Common": 500, "Uncommon": 300, "Rare": 150, "Epic": 40, "Legendary": 10 },
+      "4": { "Common": 400, "Uncommon": 300, "Rare": 200, "Epic": 80, "Legendary": 20 },
+      "5": { "Common": 300, "Uncommon": 250, "Rare": 250, "Epic": 150, "Legendary": 50 }
+    }
+  },
+  {
+    "id": "shop_pool_mid",
+    "name": "중반 상점 풀",
+    "units": ["unit_warrior_02", "unit_mage_02", "unit_archer_02", "unit_healer_02", "unit_summoner_02", "unit_assassin_01", "unit_warrior_03", "unit_mage_03", "unit_archer_03"],
+    "weights": {
+      "3": { "Common": 400, "Uncommon": 300, "Rare": 200, "Epic": 80, "Legendary": 20 },
+      "4": { "Common": 300, "Uncommon": 300, "Rare": 250, "Epic": 120, "Legendary": 30 },
+      "5": { "Common": 200, "Uncommon": 250, "Rare": 300, "Epic": 200, "Legendary": 50 },
+      "6": { "Common": 150, "Uncommon": 200, "Rare": 300, "Epic": 250, "Legendary": 100 }
+    }
+  },
+  {
+    "id": "shop_pool_late",
+    "name": "후반 상점 풀",
+    "units": ["unit_warrior_03", "unit_mage_03", "unit_archer_03", "unit_healer_02", "unit_summoner_02", "unit_assassin_01", "unit_engineer_02", "unit_bard_01"],
+    "weights": {
+      "5": { "Common": 100, "Uncommon": 200, "Rare": 300, "Epic": 300, "Legendary": 100 },
+      "6": { "Common": 50, "Uncommon": 150, "Rare": 300, "Epic": 350, "Legendary": 150 },
+      "7": { "Common": 0, "Uncommon": 100, "Rare": 250, "Epic": 400, "Legendary": 250 },
+      "8": { "Common": 0, "Uncommon": 50, "Rare": 200, "Epic": 400, "Legendary": 350 }
+    }
+  },
+  {
+    "id": "shop_pool_boss",
+    "name": "보스 상점 풀 (희귀/영웅/전설 위주)",
+    "units": ["unit_warrior_03", "unit_mage_03", "unit_archer_03", "unit_healer_02", "unit_summoner_02", "unit_assassin_01", "unit_engineer_02", "unit_bard_01"],
+    "weights": {
+      "1": { "Rare": 300, "Epic": 500, "Legendary": 200 },
+      "2": { "Rare": 200, "Epic": 500, "Legendary": 300 },
+      "3": { "Rare": 100, "Epic": 400, "Legendary": 500 }
+    }
+  }
+]

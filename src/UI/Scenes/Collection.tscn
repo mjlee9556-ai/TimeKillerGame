@@ -1,0 +1,162 @@
+[gd_scene load_steps=5 format=3 uid://uid_collection_scene]
+
+[ext_resource type="Script" path="res://src/UI/Scenes/Collection.cs" id="1_collection"]
+[ext_resource type="PackedScene" path="res://src/UI/Components/UnitCollectionUI.tscn" id="2_unit_collection"]
+[ext_resource type="PackedScene" path="res://src/UI/Components/ItemCollectionUI.tscn" id="3_item_collection"]
+[ext_resource type="PackedScene" path="res://src/UI/Components/SkillCollectionUI.tscn" id="4_skill_collection"]
+[ext_resource type="PackedScene" path="res://src/UI/Components/CosmeticCollectionUI.tscn" id="5_cosmetic_collection"]
+
+[node name="Collection" type="Control"]
+script = ExtResource("1_collection")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.05, 0.05, 0.07, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 15
+size = Vector2(1280, 50)
+theme_override_constants/h_separation = 10
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+anchors_preset = 1
+offset_left = 20
+offset_top = 10
+size = Vector2(300, 35)
+horizontal_alignment = 0
+theme_override_font_sizes/font = 28
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+text = "컬렉션"
+
+[node name="TabContainer" type="TabContainer" parent="TopBar"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 200
+offset_top = 5
+size = Vector2(800, 40)
+theme_override_constants/tab_separation = 20
+theme_override_font_sizes/font = 16
+
+[node name="TabUnit" type="TabBar" parent="TabContainer"]
+text = "유닛"
+
+[node name="TabItem" type="TabBar" parent="TabContainer"]
+text = "아이템"
+
+[node name="TabSkill" type="TabBar" parent="TabContainer"]
+text = "스킬"
+
+[node name="TabCosmetic" type="TabBar" parent="TabContainer"]
+text = "코스메틱"
+
+[node name="ContentArea" type="MarginContainer" parent="."]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 10
+offset_top = 80
+offset_right = -10
+offset_bottom = -10
+
+[node name="UnitCollection" type="SubViewportContainer" parent="ContentArea"]
+layout_mode = 3
+anchors_preset = 15
+
+[node name="UnitCollectionView" type="SubViewport" parent="UnitCollection"]
+layout_mode = 3
+anchors_preset = 15
+disable_3d = true
+disable_input = false
+canvas_cull_mask = 1
+update_mode = 2
+render_target_size = Vector2i(1280, 720)
+size_override_stretch = true
+
+[node name="UnitCollectionUI" type="UnitCollectionUI" parent="UnitCollectionView"]
+instance = ExtResource("2_unit_collection")
+
+[node name="ItemCollection" type="SubViewportContainer" parent="ContentArea"]
+layout_mode = 3
+anchors_preset = 15
+visible = false
+
+[node name="ItemCollectionView" type="SubViewport" parent="ItemCollection"]
+layout_mode = 3
+anchors_preset = 15
+disable_3d = true
+disable_input = false
+canvas_cull_mask = 1
+update_mode = 2
+render_target_size = Vector2i(1280, 720)
+size_override_stretch = true
+
+[node name="ItemCollectionUI" type="ItemCollectionUI" parent="ItemCollectionView"]
+instance = ExtResource("3_item_collection")
+
+[node name="SkillCollection" type="SubViewportContainer" parent="ContentArea"]
+layout_mode = 3
+anchors_preset = 15
+visible = false
+
+[node name="SkillCollectionView" type="SubViewport" parent="SkillCollection"]
+layout_mode = 3
+anchors_preset = 15
+disable_3d = true
+disable_input = false
+canvas_cull_mask = 1
+update_mode = 2
+render_target_size = Vector2i(1280, 720)
+size_override_stretch = true
+
+[node name="SkillCollectionUI" type="SkillCollectionUI" parent="SkillCollectionView"]
+instance = ExtResource("4_skill_collection")
+
+[node name="CosmeticCollection" type="SubViewportContainer" parent="ContentArea"]
+layout_mode = 3
+anchors_preset = 15
+visible = false
+
+[node name="CosmeticCollectionView" type="SubViewport" parent="CosmeticCollection"]
+layout_mode = 3
+anchors_preset = 15
+disable_3d = true
+disable_input = false
+canvas_cull_mask = 1
+update_mode = 2
+render_target_size = Vector2i(1280, 720)
+size_override_stretch = true
+
+[node name="CosmeticCollectionUI" type="CosmeticCollectionUI" parent="CosmeticCollectionView"]
+instance = ExtResource("5_cosmetic_collection")
+
+[node name="BottomBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 2
+offset_top = -60
+size = Vector2(1280, 50)
+theme_override_constants/h_separation = 10
+
+[node name="CompletionLabel" type="Label" parent="BottomBar"]
+layout_mode = 2
+anchors_preset = 1
+offset_left = 20
+offset_top = 10
+size = Vector2(400, 35)
+horizontal_alignment = 0
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+text = "수집률: 0% (0/0)"
+
+[node name="BtnClose" type="Button" parent="BottomBar"]
+layout_mode = 2
+anchors_preset = 4
+offset_left = -120
+offset_top = 5
+size = Vector2(100, 40)
+theme_override_font_sizes/font = 16
+text = "닫기"

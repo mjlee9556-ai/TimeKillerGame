@@ -1,0 +1,63 @@
+[gd_scene load_steps=3 format=3 uid://uid_combat_unit]
+
+[ext_resource type="Script" path="res://src/UI/Components/CombatUnit.cs" id="1_combat_unit"]
+[ext_resource type="Shader" path="res://shaders/outline.shader" id="2_outline_shader"]
+
+[node name="CombatUnit" type="CharacterBody2D"]
+script = ExtResource("1_combat_unit")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+z_index = 1
+
+[node name="HPBar" type="ProgressBar" parent="."]
+layout_mode = 0
+anchors_preset = 0
+offset_left = -40
+offset_top = -60
+offset_right = 40
+offset_bottom = -50
+min_value = 0
+max_value = 100
+value = 100
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 0
+anchors_preset = 0
+offset_left = -50
+offset_top = -85
+offset_right = 50
+offset_bottom = -65
+horizontal_alignment = 1
+theme_override_font_sizes/font = 12
+custom_colors/font_color = Color(1, 1, 1, 1)
+custom_colors/outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+
+[node name="LevelLabel" type="Label" parent="."]
+layout_mode = 0
+anchors_preset = 0
+offset_left = -30
+offset_top = -45
+offset_right = 30
+offset_bottom = -30
+horizontal_alignment = 1
+theme_override_font_sizes/font = 10
+custom_colors/font_color = Color(0.8, 0.9, 1, 1)
+custom_colors/outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+
+[node name="StarContainer" type="Node2D" parent="."]
+layout_mode = 0
+anchors_preset = 0
+offset_left = -40
+offset_top = -100
+offset_right = 40
+offset_bottom = -85
+
+[node name="EffectContainer" type="Node2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = RectangleShape2D {
+x = 60
+y = 80
+}

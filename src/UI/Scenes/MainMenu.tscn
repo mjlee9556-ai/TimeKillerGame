@@ -1,0 +1,74 @@
+[gd_scene load_steps=3 format=3 uid://uid_main_menu]
+
+[ext_resource type="Script" path="res://src/UI/Scenes/MainMenu.cs" id="1_main_menu"]
+
+[node name="MainMenu" type="Control"]
+script = ExtResource("1_main_menu")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.08, 0.08, 0.1, 1)
+
+[node name="UIContainer" type="VBoxContainer" parent="."]
+layout_mode = 3
+anchors_preset = 15
+alignment = 2
+
+[node name="TitleContainer" type="VBoxContainer" parent="UIContainer"]
+
+[node name="GameTitle" type="Label" parent="UIContainer/TitleContainer"]
+text = "TimeKiller"
+horizontal_alignment = 1
+font_size = 64
+theme_override_font_sizes/title = 64
+custom_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="Subtitle" type="Label" parent="UIContainer/TitleContainer"]
+text = "Auto-Battler Roguelite"
+horizontal_alignment = 1
+font_size = 24
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="Spacer1" type="Control" parent="UIContainer"]
+custom_minimum_size = Vector2(0, 60)
+
+[node name="ButtonContainer" type="VBoxContainer" parent="UIContainer"]
+alignment = 2
+
+[node name="BtnNewRun" type="Button" parent="UIContainer/ButtonContainer"]
+text = "새 런 시작"
+custom_minimum_size = Vector2(300, 60)
+theme_override_font_sizes/font = 28
+
+[node name="BtnContinue" type="Button" parent="UIContainer/ButtonContainer"]
+text = "이어하기"
+custom_minimum_size = Vector2(300, 60)
+theme_override_font_sizes/font = 28
+disabled = true
+
+[node name="BtnMeta" type="Button" parent="UIContainer/ButtonContainer"]
+text = "성장 트리"
+custom_minimum_size = Vector2(300, 60)
+theme_override_font_sizes/font = 28
+
+[node name="BtnCollection" type="Button" parent="UIContainer/ButtonContainer"]
+text = "도감"
+custom_minimum_size = Vector2(300, 60)
+theme_override_font_sizes/font = 28
+
+[node name="BtnSettings" type="Button" parent="UIContainer/ButtonContainer"]
+text = "설정"
+custom_minimum_size = Vector2(300, 60)
+theme_override_font_sizes/font = 28
+
+[node name="Spacer2" type="Control" parent="UIContainer"]
+custom_minimum_size = Vector2(0, 40)
+
+[node name="VersionLabel" type="Label" parent="UIContainer"]
+text = "v0.1.0 Prototype"
+horizontal_alignment = 1
+font_size = 16
+custom_colors/font_color = Color(0.5, 0.5, 0.6, 1)

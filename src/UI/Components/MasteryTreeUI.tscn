@@ -1,0 +1,125 @@
+[gd_scene load_steps=3 format=3 uid://uid_mastery_tree_ui]
+
+[ext_resource type="Script" path="res://src/UI/Components/MasteryTreeUI.cs" id="1_mastery_tree_ui"]
+[ext_resource type="Texture2D" path="res://assets/ui/default_icon.png" id="2_default_icon"]
+
+[node name="MasteryTreeUI" type="Control"]
+script = ExtResource("1_mastery_tree_ui")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="CategoryTabs" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 10
+size = Vector2(1040, 50)
+alignment = 1
+theme_override_constants/h_separation = 10
+
+[node name="TreeScroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 20
+offset_top = 70
+offset_right = -320
+offset_bottom = -20
+scroll_deadzone = 40
+
+[node name="NodeGrid" type="GridContainer" parent="TreeScroll"]
+layout_mode = 0
+anchors_preset = 9
+size = Vector2(700, 500)
+columns = 5
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+
+[node name="DetailPanel" type="Panel" parent="."]
+layout_mode = 2
+anchors_preset = 7
+offset_left = -300
+offset_top = 70
+offset_right = -20
+offset_bottom = -20
+visible = false
+theme_override_styles/panel = StyleBoxFlat {
+bg_color = Color(0.1, 0.1, 0.15, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.3, 0.5, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+}
+
+[node name="DetailName" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 20
+size = Vector2(260, 40)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 22
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+
+[node name="DetailDesc" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 12
+offset_left = 15
+offset_top = 70
+offset_right = -15
+offset_bottom = 120
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+autowrap_mode = 1
+
+[node name="DetailCurrentLevel" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 130
+size = Vector2(260, 30)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 16
+custom_colors/font_color = Color(0.8, 0.9, 1, 1)
+
+[node name="DetailNextEffect" type="RichTextLabel" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 12
+offset_left = 15
+offset_top = 170
+offset_right = -15
+offset_bottom = 80
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.5, 1, 0.5, 1)
+bbcode_enabled = true
+autowrap_mode = 1
+
+[node name="DetailCost" type="RichTextLabel" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 260
+size = Vector2(260, 40)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 16
+bbcode_enabled = true
+
+[node name="BtnUpgrade" type="Button" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 3
+offset_left = 15
+offset_bottom = -15
+size = Vector2(120, 45)
+theme_override_font_sizes/font = 18
+text = "업그레이드"
+
+[node name="BtnMax" type="Button" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 3
+offset_right = -15
+offset_bottom = -15
+size = Vector2(120, 45)
+theme_override_font_sizes/font = 18
+text = "최대까지"

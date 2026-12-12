@@ -1,0 +1,294 @@
+{
+  "buildings": [
+    {
+      "id": "building_gold_mine",
+      "displayName": "금광",
+      "description": "지하 깊은 곳의 금맥을 채굴합니다. 골드 생산 건물의 기본입니다.",
+      "iconPath": "res://assets/buildings/gold_mine.png",
+      "category": "Production",
+      "baseCost": { "gold": 100, "essence": 0 },
+      "costMultiplier": 1.5,
+      "maxLevel": 20,
+      "baseProduction": { "resource": "Gold", "amount": 10 },
+      "productionGrowth": 1.3,
+      "requirements": {},
+      "unlockStage": "stage_01",
+      "specialEffects": []
+    },
+    {
+      "id": "building_essence_extractor",
+      "displayName": "정수 추출기",
+      "description": "몬스터의 잔해에서 마법의 정수를 추출합니다.",
+      "iconPath": "res://assets/buildings/essence_extractor.png",
+      "category": "Production",
+      "baseCost": { "gold": 500, "essence": 10 },
+      "costMultiplier": 1.6,
+      "maxLevel": 15,
+      "baseProduction": { "resource": "Essence", "amount": 2 },
+      "productionGrowth": 1.4,
+      "requirements": { "building_gold_mine": 5 },
+      "unlockStage": "stage_02",
+      "specialEffects": []
+    },
+    {
+      "id": "building_hero_guild",
+      "displayName": "영웅 길드",
+      "description": "유능한 모험가들을 모집합니다. 유닛 획득 확률과 질을 높여줍니다.",
+      "iconPath": "res://assets/buildings/hero_guild.png",
+      "category": "Utility",
+      "baseCost": { "gold": 1000, "essence": 20 },
+      "costMultiplier": 1.7,
+      "maxLevel": 10,
+      "baseProduction": { "resource": "UnitQuality", "amount": 0.05 },
+      "productionGrowth": 1.2,
+      "requirements": { "building_gold_mine": 10 },
+      "unlockStage": "stage_03",
+      "specialEffects": [
+        { "type": "ShopRarityBonus", "value": 0.02, "perLevel": true },
+        { "type": "UnitStarBonus", "value": 0.01, "perLevel": true }
+      ]
+    },
+    {
+      "id": "building_training_grounds",
+      "displayName": "훈련장",
+      "description": "유닛들을 훈련시켜 기본 스탯을 영구적으로 상승시킵니다.",
+      "iconPath": "res://assets/buildings/training_grounds.png",
+      "category": "Enhancement",
+      "baseCost": { "gold": 2000, "essence": 50 },
+      "costMultiplier": 1.5,
+      "maxLevel": 15,
+      "baseProduction": { "resource": "UnitBaseStats", "amount": 0.02 },
+      "productionGrowth": 1.25,
+      "requirements": { "building_hero_guild": 3 },
+      "unlockStage": "stage_04",
+      "specialEffects": [
+        { "type": "AllUnitHPBonus", "value": 0.03, "perLevel": true },
+        { "type": "AllUnitATKBonus", "value": 0.02, "perLevel": true }
+      ]
+    },
+    {
+      "id": "building_alchemy_lab",
+      "displayName": "연금술 연구소",
+      "description": "포션과 아이템을 제조합니다. 소비 아이템 효율 증가.",
+      "iconPath": "res://assets/buildings/alchemy_lab.png",
+      "category": "Utility",
+      "baseCost": { "gold": 1500, "essence": 100 },
+      "costMultiplier": 1.6,
+      "maxLevel": 12,
+      "baseProduction": { "resource": "PotionEfficiency", "amount": 0.1 },
+      "productionGrowth": 1.2,
+      "requirements": { "building_essence_extractor": 5 },
+      "unlockStage": "stage_04",
+      "specialEffects": [
+        { "type": "ConsumableEffectBonus", "value": 0.05, "perLevel": true },
+        { "type": "PotionDropRate", "value": 0.02, "perLevel": true }
+      ]
+    },
+    {
+      "id": "building_enchanting_tower",
+      "displayName": "마법부여 탑",
+      "description": "장비에 마법을 부여합니다. 아이템 강화 성공률 증가.",
+      "iconPath": "res://assets/buildings/enchanting_tower.png",
+      "category": "Enhancement",
+      "baseCost": { "gold": 3000, "essence": 200 },
+      "costMultiplier": 1.7,
+      "maxLevel": 10,
+      "baseProduction": { "resource": "EnchantSuccess", "amount": 0.05 },
+      "productionGrowth": 1.15,
+      "requirements": { "building_alchemy_lab": 5, "building_training_grounds": 5 },
+      "unlockStage": "stage_05",
+      "specialEffects": [
+        { "type": "EnchantSuccessRate", "value": 0.03, "perLevel": true },
+        { "type": "ItemStatBonus", "value": 0.02, "perLevel": true }
+      ]
+    },
+    {
+      "id": "building_library",
+      "displayName": "고서 도서관",
+      "description": "고대 지식을 연구합니다. 경험치 획득량과 스킬 레벨 증가.",
+      "iconPath": "res://assets/buildings/library.png",
+      "category": "Research",
+      "baseCost": { "gold": 2500, "essence": 150 },
+      "costMultiplier": 1.5,
+      "maxLevel": 15,
+      "baseProduction": { "resource": "ExpGain", "amount": 0.05 },
+      "productionGrowth": 1.2,
+      "requirements": { "building_hero_guild": 5 },
+      "unlockStage": "stage_05",
+      "specialEffects": [
+        { "type": "ExpGainBonus", "value": 0.03, "perLevel": true },
+        { "type": "SkillLevelBonus", "value": 1, "perLevel": true, "maxLevel": 3 }
+      ]
+    },
+    {
+      "id": "building_shrine",
+      "displayName": "고대 신전",
+      "description": "신에게 기도해 축복을 받습니다. 희귀 유닛 등장률 증가.",
+      "iconPath": "res://assets/buildings/shrine.png",
+      "category": "Utility",
+      "baseCost": { "gold": 5000, "essence": 500 },
+      "costMultiplier": 1.8,
+      "maxLevel": 8,
+      "baseProduction": { "resource": "BlessingPower", "amount": 1 },
+      "productionGrowth": 1.3,
+      "requirements": { "building_library": 8 },
+      "unlockStage": "stage_06",
+      "specialEffects": [
+        { "type": "RareUnitChance", "value": 0.02, "perLevel": true },
+        { "type": "LegendaryUnitChance", "value": 0.005, "perLevel": true },
+        { "type": "DivineFavor", "value": 0.05, "perLevel": true }
+      ]
+    },
+    {
+      "id": "building_barracks",
+      "displayName": "병영",
+      "description": "병사를 모집하고 관리합니다. 최대 유닛 슬롯과 벤치 크기 증가.",
+      "iconPath": "res://assets/buildings/barracks.png",
+      "category": "Utility",
+      "baseCost": { "gold": 1000, "essence": 0 },
+      "costMultiplier": 1.5,
+      "maxLevel": 10,
+      "baseProduction": { "resource": "MaxUnits", "amount": 1 },
+      "productionGrowth": 1.0,
+      "requirements": { "building_gold_mine": 3 },
+      "unlockStage": "stage_02",
+      "specialEffects": [
+        { "type": "MaxFieldSlots", "value": 1, "perLevel": true, "maxLevel": 12 },
+        { "type": "MaxBenchSlots", "value": 2, "perLevel": true }
+      ]
+    },
+    {
+      "id": "building_market",
+      "displayName": "상단",
+      "description": "상인과 교역합니다. 상점 새로고침 비용 감소, 골드 획득량 증가.",
+      "iconPath": "res://assets/buildings/market.png",
+      "category": "Economy",
+      "baseCost": { "gold": 2000, "essence": 50 },
+      "costMultiplier": 1.4,
+      "maxLevel": 12,
+      "baseProduction": { "resource": "GoldGain", "amount": 0.05 },
+      "productionGrowth": 1.2,
+      "requirements": { "building_gold_mine": 8 },
+      "unlockStage": "stage_03",
+      "specialEffects": [
+        { "type": "GoldGainBonus", "value": 0.03, "perLevel": true },
+        { "type": "ShopRefreshDiscount", "value": 0.05, "perLevel": true },
+        { "type": "SellPriceBonus", "value": 0.02, "perLevel": true }
+      ]
+    },
+    {
+      "id": "building_arena",
+      "displayName": "투기장",
+      "description": "유닛들을 실전으로 단련합니다. 전투 승리 시 추가 보상.",
+      "iconPath": "res://assets/buildings/arena.png",
+      "category": "Enhancement",
+      "baseCost": { "gold": 5000, "essence": 300 },
+      "costMultiplier": 1.6,
+      "maxLevel": 10,
+      "baseProduction": { "resource": "BattleReward", "amount": 0.1 },
+      "productionGrowth": 1.25,
+      "requirements": { "building_barracks": 5, "building_training_grounds": 5 },
+      "unlockStage": "stage_05",
+      "specialEffects": [
+        { "type": "WinGoldBonus", "value": 0.1, "perLevel": true },
+        { "type": "WinExpBonus", "value": 0.05, "perLevel": true },
+        { "type": "ArenaTokens", "value": 1, "perLevel": true }
+      ]
+    },
+    {
+      "id": "building_garden",
+      "displayName": "약초 정원",
+      "description": "희귀한 약초를 재배합니다. 치유 효과와 자연 시너지 강화.",
+      "iconPath": "res://assets/buildings/garden.png",
+      "category": "Production",
+      "baseCost": { "gold": 800, "essence": 30 },
+      "costMultiplier": 1.5,
+      "maxLevel": 12,
+      "baseProduction": { "resource": "Herbs", "amount": 5 },
+      "productionGrowth": 1.2,
+      "requirements": { "building_essence_extractor": 3 },
+      "unlockStage": "stage_03",
+      "specialEffects": [
+        { "type": "HealPowerBonus", "value": 0.05, "perLevel": true },
+        { "type": "NatureSynergyBonus", "value": 0.03, "perLevel": true },
+        { "type": "PotionAutoCraft", "value": 1, "perLevel": 3 }
+      ]
+    },
+    {
+      "id": "building_observatory",
+      "displayName": "천문대",
+      "description": "별자리를 관측해 운명을 읽습니다. 치명타와 회피 관련 버프.",
+      "iconPath": "res://assets/buildings/observatory.png",
+      "category": "Research",
+      "baseCost": { "gold": 10000, "essence": 1000 },
+      "costMultiplier": 1.8,
+      "maxLevel": 6,
+      "baseProduction": { "resource": "FatePower", "amount": 1 },
+      "productionGrowth": 1.4,
+      "requirements": { "building_shrine": 4, "building_library": 10 },
+      "unlockStage": "stage_07",
+      "specialEffects": [
+        { "type": "CritChanceAll", "value": 0.02, "perLevel": true },
+        { "type": "CritDamageAll", "value": 0.1, "perLevel": true },
+        { "type": "DodgeChanceAll", "value": 0.01, "perLevel": true },
+        { "type": "StarDustProduction", "value": 1, "perLevel": true }
+      ]
+    },
+    {
+      "id": "building_vault",
+      "displayName": "보물 금고",
+      "description": "보물을 안전하게 보관합니다. 오프라인 골드 획득량 증가, 도난 방지.",
+      "iconPath": "res://assets/buildings/vault.png",
+      "category": "Economy",
+      "baseCost": { "gold": 5000, "essence": 200 },
+      "costMultiplier": 1.5,
+      "maxLevel": 10,
+      "baseProduction": { "resource": "OfflineGold", "amount": 0.1 },
+      "productionGrowth": 1.2,
+      "requirements": { "building_market": 8 },
+      "unlockStage": "stage_06",
+      "specialEffects": [
+        { "type": "OfflineGoldBonus", "value": 0.05, "perLevel": true },
+        { "type": "MaxOfflineTime", "value": 1, "perLevel": true },
+        { "type": "TheftProtection", "value": 1.0 }
+      ]
+    },
+    {
+      "id": "building_summoning_circle",
+      "displayName": "소환진",
+      "description": "차원의 문을 열어 강력한 존재를 부릅니다. 소환 유닛 강화.",
+      "iconPath": "res://assets/buildings/summoning_circle.png",
+      "category": "Utility",
+      "baseCost": { "gold": 15000, "essence": 2000 },
+      "costMultiplier": 2.0,
+      "maxLevel": 5,
+      "baseProduction": { "resource": "SummonPower", "amount": 1 },
+      "productionGrowth": 1.5,
+      "requirements": { "building_shrine": 8, "building_observatory": 3 },
+      "unlockStage": "stage_08",
+      "specialEffects": [
+        { "type": "SummonStatBonus", "value": 0.2, "perLevel": true },
+        { "type": "MaxSummonsBonus", "value": 1, "perLevel": true },
+        { "type": "SummonDurationBonus", "value": 0.2, "perLevel": true }
+      ]
+    },
+    {
+      "id": "building_prestige_monument",
+      "displayName": "위업의 기념비",
+      "description": "당신의 위업을 기리는 기념비. 프레스티지 포인트 생산.",
+      "iconPath": "res://assets/buildings/prestige_monument.png",
+      "category": "Prestige",
+      "baseCost": { "gold": 100000, "essence": 10000 },
+      "costMultiplier": 2.0,
+      "maxLevel": 1,
+      "baseProduction": { "resource": "PrestigePoints", "amount": 1 },
+      "productionGrowth": 1.0,
+      "requirements": { "prestigeLevel": 1 },
+      "unlockStage": "stage_10",
+      "specialEffects": [
+        { "type": "PrestigePointGain", "value": 1.0 },
+        { "type": "AllProductionBonus", "value": 0.1 }
+      ]
+    }
+  ]
+}

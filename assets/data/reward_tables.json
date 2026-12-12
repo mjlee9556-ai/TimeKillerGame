@@ -1,0 +1,280 @@
+[
+  {
+    "id": "reward_stage_01",
+    "name": "잊혀진 평원 보상",
+    "entries": [
+      { "weight": 3000, "type": "Gold", "min": 10, "max": 20 },
+      { "weight": 2000, "type": "Experience", "min": 50, "max": 100 },
+      { "weight": 1500, "type": "Unit", "unit_rarity": "Common" },
+      { "weight": 1000, "type": "Unit", "unit_rarity": "Uncommon" },
+      { "weight": 500, "type": "Item", "item_rarity": "Common" },
+      { "weight": 300, "type": "Item", "item_rarity": "Uncommon" },
+      { "weight": 100, "type": "Unit", "unit_rarity": "Rare" },
+      { "weight": 50, "type": "Essence", "min": 1, "max": 3 }
+    ]
+  },
+  {
+    "id": "reward_stage_02",
+    "name": "저주받은 숲 보상",
+    "entries": [
+      { "weight": 2500, "type": "Gold", "min": 20, "max": 40 },
+      { "weight": 1500, "type": "Experience", "min": 100, "max": 200 },
+      { "weight": 1200, "type": "Unit", "unit_rarity": "Common" },
+      { "weight": 1000, "type": "Unit", "unit_rarity": "Uncommon" },
+      { "weight": 800, "type": "Unit", "unit_rarity": "Rare" },
+      { "weight": 500, "type": "Item", "item_rarity": "Common" },
+      { "weight": 400, "type": "Item", "item_rarity": "Uncommon" },
+      { "weight": 200, "type": "Item", "item_rarity": "Rare" },
+      { "weight": 150, "type": "Unit", "unit_rarity": "Epic" },
+      { "weight": 100, "type": "Essence", "min": 2, "max": 5 }
+    ]
+  },
+  {
+    "id": "reward_stage_03",
+    "name": "버려진 광산 보상",
+    "entries": [
+      { "weight": 2000, "type": "Gold", "min": 40, "max": 80 },
+      { "weight": 1500, "type": "Experience", "min": 200, "max": 400 },
+      { "weight": 1000, "type": "Unit", "unit_rarity": "Uncommon" },
+      { "weight": 1000, "type": "Unit", "unit_rarity": "Rare" },
+      { "weight": 800, "type": "Unit", "unit_rarity": "Epic" },
+      { "weight": 500, "type": "Item", "item_rarity": "Uncommon" },
+      { "weight": 400, "type": "Item", "item_rarity": "Rare" },
+      { "weight": 200, "type": "Item", "item_rarity": "Epic" },
+      { "weight": 150, "type": "Essence", "min": 5, "max": 10 },
+      { "weight": 100, "type": "UpgradeChoice" }
+    ]
+  },
+  {
+    "id": "reward_stage_04",
+    "name": "용암 동굴 보상",
+    "entries": [
+      { "weight": 1800, "type": "Gold", "min": 60, "max": 120 },
+      { "weight": 1200, "type": "Experience", "min": 300, "max": 600 },
+      { "weight": 800, "type": "Unit", "unit_rarity": "Rare" },
+      { "weight": 800, "type": "Unit", "unit_rarity": "Epic" },
+      { "weight": 500, "type": "Unit", "unit_rarity": "Legendary" },
+      { "weight": 500, "type": "Item", "item_rarity": "Rare" },
+      { "weight": 400, "type": "Item", "item_rarity": "Epic" },
+      { "weight": 200, "type": "Item", "item_rarity": "Legendary" },
+      { "weight": 200, "type": "Essence", "min": 8, "max": 15 },
+      { "weight": 150, "type": "UpgradeChoice" },
+      { "weight": 100, "type": "PrestigeCurrency", "min": 1, "max": 2 }
+    ]
+  },
+  {
+    "id": "reward_stage_05",
+    "name": "고대 유적 보상",
+    "entries": [
+      { "weight": 1500, "type": "Gold", "min": 100, "max": 200 },
+      { "weight": 1000, "type": "Experience", "min": 500, "max": 1000 },
+      { "weight": 800, "type": "Unit", "unit_rarity": "Epic" },
+      { "weight": 600, "type": "Unit", "unit_rarity": "Legendary" },
+      { "weight": 400, "type": "Unit", "unit_rarity": "Mythic" },
+      { "weight": 400, "type": "Item", "item_rarity": "Epic" },
+      { "weight": 300, "type": "Item", "item_rarity": "Legendary" },
+      { "weight": 150, "type": "Item", "item_rarity": "Mythic" },
+      { "weight": 200, "type": "Essence", "min": 10, "max": 20 },
+      { "weight": 150, "type": "UpgradeChoice" },
+      { "weight": 100, "type": "PrestigeCurrency", "min": 2, "max": 5 }
+    ]
+  },
+  {
+    "id": "reward_stage_06",
+    "name": "얼어붙은 황무지 보상",
+    "entries": [
+      { "weight": 1400, "type": "Gold", "min": 150, "max": 300 },
+      { "weight": 1000, "type": "Experience", "min": 800, "max": 1600 },
+      { "weight": 700, "type": "Unit", "unit_rarity": "Epic" },
+      { "weight": 600, "type": "Unit", "unit_rarity": "Legendary" },
+      { "weight": 400, "type": "Unit", "unit_rarity": "Mythic" },
+      { "weight": 400, "type": "Item", "item_rarity": "Epic" },
+      { "weight": 300, "type": "Item", "item_rarity": "Legendary" },
+      { "weight": 200, "type": "Item", "item_rarity": "Mythic" },
+      { "weight": 200, "type": "Essence", "min": 15, "max": 25 },
+      { "weight": 150, "type": "UpgradeChoice" },
+      { "weight": 120, "type": "PrestigeCurrency", "min": 3, "max": 8 }
+    ]
+  },
+  {
+    "id": "reward_stage_07",
+    "name": "공허의 틈 보상",
+    "entries": [
+      { "weight": 1200, "type": "Gold", "min": 200, "max": 400 },
+      { "weight": 800, "type": "Experience", "min": 1200, "max": 2400 },
+      { "weight": 600, "type": "Unit", "unit_rarity": "Legendary" },
+      { "weight": 500, "type": "Unit", "unit_rarity": "Mythic" },
+      { "weight": 400, "type": "Item", "item_rarity": "Legendary" },
+      { "weight": 300, "type": "Item", "item_rarity": "Mythic" },
+      { "weight": 200, "type": "Essence", "min": 20, "max": 40 },
+      { "weight": 150, "type": "UpgradeChoice" },
+      { "weight": 120, "type": "PrestigeCurrency", "min": 5, "max": 10 }
+    ]
+  },
+  {
+    "id": "reward_stage_08",
+    "name": "별빛 성역 보상",
+    "entries": [
+      { "weight": 1000, "type": "Gold", "min": 300, "max": 600 },
+      { "weight": 800, "type": "Experience", "min": 2000, "max": 4000 },
+      { "weight": 600, "type": "Unit", "unit_rarity": "Legendary" },
+      { "weight": 500, "type": "Unit", "unit_rarity": "Mythic" },
+      { "weight": 400, "type": "Item", "item_rarity": "Legendary" },
+      { "weight": 300, "type": "Item", "item_rarity": "Mythic" },
+      { "weight": 250, "type": "Essence", "min": 30, "max": 50 },
+      { "weight": 200, "type": "UpgradeChoice" },
+      { "weight": 150, "type": "PrestigeCurrency", "min": 8, "max": 15 }
+    ]
+  },
+  {
+    "id": "reward_stage_09",
+    "name": "시간의 끝 보상",
+    "entries": [
+      { "weight": 800, "type": "Gold", "min": 500, "max": 1000 },
+      { "weight": 700, "type": "Experience", "min": 3000, "max": 6000 },
+      { "weight": 500, "type": "Unit", "unit_rarity": "Mythic" },
+      { "weight": 400, "type": "Item", "item_rarity": "Mythic" },
+      { "weight": 300, "type": "Essence", "min": 50, "max": 100 },
+      { "weight": 200, "type": "UpgradeChoice" },
+      { "weight": 150, "type": "PrestigeCurrency", "min": 10, "max": 20 }
+    ]
+  },
+  {
+    "id": "reward_stage_10",
+    "name": "최종 결전 보상",
+    "entries": [
+      { "weight": 500, "type": "Gold", "min": 1000, "max": 2000 },
+      { "weight": 400, "type": "Experience", "min": 5000, "max": 10000 },
+      { "weight": 300, "type": "Unit", "unit_rarity": "Mythic" },
+      { "weight": 300, "type": "Item", "item_rarity": "Mythic" },
+      { "weight": 250, "type": "Essence", "min": 100, "max": 200 },
+      { "weight": 200, "type": "UpgradeChoice" },
+      { "weight": 150, "type": "PrestigeCurrency", "min": 20, "max": 50 }
+    ]
+  },
+  {
+    "id": "reward_boss_common",
+    "name": "일반 보스 보상",
+    "entries": [
+      { "weight": 2000, "type": "Gold", "min": 30, "max": 60 },
+      { "weight": 1500, "type": "Experience", "min": 100, "max": 200 },
+      { "weight": 1000, "type": "Unit", "unit_rarity": "Rare" },
+      { "weight": 600, "type": "Unit", "unit_rarity": "Epic" },
+      { "weight": 400, "type": "Item", "item_rarity": "Rare" },
+      { "weight": 300, "type": "Item", "item_rarity": "Epic" },
+      { "weight": 200, "type": "Essence", "min": 3, "max": 8 }
+    ]
+  },
+  {
+    "id": "reward_boss_elite",
+    "name": "정예 보스 보상",
+    "entries": [
+      { "weight": 1500, "type": "Gold", "min": 100, "max": 200 },
+      { "weight": 1000, "type": "Experience", "min": 300, "max": 600 },
+      { "weight": 800, "type": "Unit", "unit_rarity": "Epic" },
+      { "weight": 500, "type": "Unit", "unit_rarity": "Legendary" },
+      { "weight": 400, "type": "Item", "item_rarity": "Epic" },
+      { "weight": 300, "type": "Item", "item_rarity": "Legendary" },
+      { "weight": 200, "type": "Essence", "min": 10, "max": 20 },
+      { "weight": 150, "type": "UpgradeChoice" }
+    ]
+  },
+  {
+    "id": "reward_boss_final",
+    "name": "최종 보스 보상",
+    "entries": [
+      { "weight": 1000, "type": "Gold", "min": 500, "max": 1000 },
+      { "weight": 800, "type": "Experience", "min": 2000, "max": 4000 },
+      { "weight": 600, "type": "Unit", "unit_rarity": "Legendary" },
+      { "weight": 400, "type": "Unit", "unit_rarity": "Mythic" },
+      { "weight": 400, "type": "Item", "item_rarity": "Legendary" },
+      { "weight": 300, "type": "Item", "item_rarity": "Mythic" },
+      { "weight": 250, "type": "Essence", "min": 30, "max": 50 },
+      { "weight": 200, "type": "UpgradeChoice" },
+      { "weight": 150, "type": "PrestigeCurrency", "min": 10, "max": 25 }
+    ]
+  },
+  {
+    "id": "reward_daily_login",
+    "name": "일일 로그인 보상",
+    "entries": [
+      { "weight": 4000, "type": "Gold", "min": 50, "max": 100 },
+      { "weight": 2000, "type": "Experience", "min": 100, "max": 200 },
+      { "weight": 1500, "type": "Unit", "unit_rarity": "Common" },
+      { "weight": 1000, "type": "Unit", "unit_rarity": "Uncommon" },
+      { "weight": 800, "type": "Essence", "min": 1, "max": 3 },
+      { "weight": 500, "type": "Item", "item_rarity": "Common" },
+      { "weight": 300, "type": "Item", "item_rarity": "Uncommon" },
+      { "weight": 200, "type": "Item", "item_rarity": "Rare" }
+    ]
+  },
+  {
+    "id": "reward_achievement",
+    "name": "업적 보상",
+    "entries": [
+      { "weight": 3000, "type": "Gold", "min": 100, "max": 500 },
+      { "weight": 2000, "type": "Essence", "min": 5, "max": 20 },
+      { "weight": 1500, "type": "Unit", "unit_rarity": "Rare" },
+      { "weight": 1000, "type": "Unit", "unit_rarity": "Epic" },
+      { "weight": 800, "type": "Item", "item_rarity": "Rare" },
+      { "weight": 500, "type": "Item", "item_rarity": "Epic" },
+      { "weight": 300, "type": "PrestigeCurrency", "min": 1, "max": 5 },
+      { "weight": 200, "type": "UpgradeChoice" }
+    ]
+  },
+  {
+    "id": "reward_daily_quest",
+    "name": "일일 퀘스트 보상",
+    "entries": [
+      { "weight": 3500, "type": "Gold", "min": 50, "max": 150 },
+      { "weight": 2000, "type": "Experience", "min": 100, "max": 300 },
+      { "weight": 1500, "type": "Essence", "min": 2, "max": 5 },
+      { "weight": 1000, "type": "Item", "item_rarity": "Common" },
+      { "weight": 800, "type": "Item", "item_rarity": "Uncommon" },
+      { "weight": 500, "type": "Unit", "unit_rarity": "Uncommon" }
+    ]
+  },
+  {
+    "id": "reward_weekly_quest",
+    "name": "주간 퀘스트 보상",
+    "entries": [
+      { "weight": 2500, "type": "Gold", "min": 300, "max": 800 },
+      { "weight": 1500, "type": "Experience", "min": 500, "max": 1500 },
+      { "weight": 1200, "type": "Essence", "min": 10, "max": 30 },
+      { "weight": 1000, "type": "Unit", "unit_rarity": "Rare" },
+      { "weight": 800, "type": "Unit", "unit_rarity": "Epic" },
+      { "weight": 500, "type": "Item", "item_rarity": "Rare" },
+      { "weight": 300, "type": "Item", "item_rarity": "Epic" },
+      { "weight": 200, "type": "PrestigeCurrency", "min": 2, "max": 5 }
+    ]
+  },
+  {
+    "id": "reward_season_pass_free",
+    "name": "시즌 패스 무료 트랙",
+    "entries": [
+      { "weight": 2000, "type": "Gold", "min": 100, "max": 200 },
+      { "weight": 1500, "type": "Experience", "min": 200, "max": 400 },
+      { "weight": 1200, "type": "Essence", "min": 5, "max": 15 },
+      { "weight": 1000, "type": "Unit", "unit_rarity": "Uncommon" },
+      { "weight": 800, "type": "Item", "item_rarity": "Common" },
+      { "weight": 500, "type": "Item", "item_rarity": "Uncommon" }
+    ]
+  },
+  {
+    "id": "reward_season_pass_premium",
+    "name": "시즌 패스 프리미엄 트랙",
+    "entries": [
+      { "weight": 1500, "type": "Gold", "min": 200, "max": 500 },
+      { "weight": 1200, "type": "Experience", "min": 500, "max": 1000 },
+      { "weight": 1000, "type": "Essence", "min": 20, "max": 50 },
+      { "weight": 800, "type": "Unit", "unit_rarity": "Rare" },
+      { "weight": 600, "type": "Unit", "unit_rarity": "Epic" },
+      { "weight": 400, "type": "Unit", "unit_rarity": "Legendary" },
+      { "weight": 500, "type": "Item", "item_rarity": "Uncommon" },
+      { "weight": 400, "type": "Item", "item_rarity": "Rare" },
+      { "weight": 300, "type": "Item", "item_rarity": "Epic" },
+      { "weight": 200, "type": "PrestigeCurrency", "min": 5, "max": 15 },
+      { "weight": 150, "type": "UpgradeChoice" }
+    ]
+  }
+]

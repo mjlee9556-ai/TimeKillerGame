@@ -1,0 +1,128 @@
+[gd_scene load_steps=3 format=3 uid://uid_building_ui]
+
+[ext_resource type="Script" path="res://src/UI/Components/BuildingUI.cs" id="1_building_ui"]
+[ext_resource type="Texture2D" path="res://assets/ui/default_icon.png" id="2_default_icon"]
+
+[node name="BuildingUI" type="Control"]
+script = ExtResource("1_building_ui")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="BuildingList" type="VBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 13
+offset_left = 20
+offset_top = 20
+offset_right = -320
+offset_bottom = -20
+theme_override_constants/v_separation = 5
+
+[node name="DetailPanel" type="Panel" parent="."]
+layout_mode = 2
+anchors_preset = 7
+offset_left = -300
+offset_top = 20
+offset_right = -20
+offset_bottom = -20
+visible = false
+theme_override_styles/panel = StyleBoxFlat {
+bg_color = Color(0.1, 0.1, 0.15, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.3, 0.5, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+}
+
+[node name="DetailName" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 20
+size = Vector2(260, 40)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 22
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+
+[node name="DetailDesc" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 12
+offset_left = 15
+offset_top = 70
+offset_right = -15
+offset_bottom = 100
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+autowrap_mode = 1
+
+[node name="DetailLevel" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 110
+size = Vector2(260, 30)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 16
+custom_colors/font_color = Color(0.8, 0.9, 1, 1)
+
+[node name="DetailProduction" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 145
+size = Vector2(260, 30)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 16
+custom_colors/font_color = Color(0.3, 1, 0.5, 1)
+
+[node name="DetailEffects" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 12
+offset_left = 15
+offset_top = 180
+offset_right = -15
+offset_bottom = 100
+horizontal_alignment = 1
+theme_override_font_sizes/font = 13
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+autowrap_mode = 1
+
+[node name="DetailCost" type="RichTextLabel" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 260
+size = Vector2(260, 60)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+bbcode_enabled = true
+
+[node name="BtnUpgrade" type="Button" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 3
+offset_left = 15
+offset_bottom = -15
+size = Vector2(120, 45)
+theme_override_font_sizes/font = 18
+text = "업그레이드"
+
+[node name="BtnMax" type="Button" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 3
+offset_right = -15
+offset_bottom = -15
+size = Vector2(120, 45)
+theme_override_font_sizes/font = 18
+text = "최대까지"
+
+[node name="ProductionRateLabel" type="Label" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 10
+offset_right = -20
+size = Vector2(500, 30)
+horizontal_alignment = 2
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.8, 1, 1)
+text = "생산량: 없음"

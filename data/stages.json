@@ -1,0 +1,571 @@
+{
+  "stages": [
+    {
+      "id": "stage_01",
+      "chapter": 1,
+      "displayName": "잊혀진 평원",
+      "description": "오래전 전쟁의 흔적이 남은 평원. 약한 몬스터들이 서식한다.",
+      "backgroundPath": "res://assets/backgrounds/stage_01.png",
+      "musicTrack": "stage_01_peaceful",
+      "recommendedLevel": 1,
+      "waves": 10,
+      "bossWave": 10,
+      "enemyPool": [
+        "enemy_slime",
+        "enemy_goblin_scout",
+        "enemy_wolf",
+        "enemy_bandit"
+      ],
+      "bossPool": [
+        "enemy_slime_king",
+        "enemy_goblin_chieftain"
+      ],
+      "baseGoldReward": 15,
+      "baseExpReward": 20,
+      "baseEssenceReward": 5,
+      "dropTable": {
+        "common": ["item_iron_sword", "item_leather_armor", "item_hp_potion_small", "item_wooden_staff", "item_ring_power"],
+        "uncommon": ["item_steel_sword", "item_chainmail", "item_ring_wisdom", "item_boots_speed"],
+        "rare": ["item_mithril_blade", "item_plate_armor", "item_ring_evasion"],
+        "epic": [],
+        "legendary": [],
+        "materials": ["item_star_dust"]
+      },
+      "unlockRequirement": null
+    },
+    {
+      "id": "stage_02",
+      "chapter": 1,
+      "displayName": "어둠의 숲",
+      "description": "마물이 들끓는 숲. 밤이 되면 더 위험해진다.",
+      "backgroundPath": "res://assets/backgrounds/stage_02.png",
+      "musicTrack": "stage_02_forest",
+      "recommendedLevel": 5,
+      "waves": 10,
+      "bossWave": 10,
+      "enemyPool": [
+        "enemy_forest_spider",
+        "enemy_poison_mushroom",
+        "enemy_treant_sapling",
+        "enemy_werewolf",
+        "enemy_dark_elf"
+      ],
+      "bossPool": [
+        "enemy_spider_queen",
+        "enemy_ancient_treant"
+      ],
+      "baseGoldReward": 30,
+      "baseExpReward": 40,
+      "baseEssenceReward": 10,
+      "dropTable": {
+        "common": ["item_hp_potion_medium", "item_mp_potion_small", "item_ring_power"],
+        "uncommon": ["item_steel_sword", "item_chainmail", "item_ring_wisdom", "item_ring_evasion", "item_orb_fire"],
+        "rare": ["item_mithril_blade", "item_plate_armor", "item_cloak_shadows"],
+        "epic": ["item_archmage_staff", "item_amulet_life"],
+        "legendary": [],
+        "materials": ["item_star_dust", "item_core_essence"]
+      },
+      "unlockRequirement": { "type": "stage_clear", "stageId": "stage_01" }
+    },
+    {
+      "id": "stage_03",
+      "chapter": 1,
+      "displayName": "버려진 광산",
+      "description": "지하 깊은 곳의 광산. 광물과 몬스터가 공존한다.",
+      "backgroundPath": "res://assets/backgrounds/stage_03.png",
+      "musicTrack": "stage_03_mine",
+      "recommendedLevel": 10,
+      "waves": 12,
+      "bossWave": 12,
+      "enemyPool": [
+        "enemy_rock_golem",
+        "enemy_cave_bat",
+        "enemy_kobold_miner",
+        "enemy_crystal_spider",
+        "enemy_earth_elemental"
+      ],
+      "bossPool": [
+        "enemy_golem_lord",
+        "enemy_crystal_basilisk"
+      ],
+      "baseGoldReward": 50,
+      "baseExpReward": 70,
+      "baseEssenceReward": 20,
+      "dropTable": {
+        "common": ["item_hp_potion_medium", "item_mp_potion_small"],
+        "uncommon": ["item_steel_sword", "item_chainmail", "item_ring_power", "item_ring_wisdom"],
+        "rare": ["item_mithril_blade", "item_plate_armor", "item_ring_evasion", "item_banner_war"],
+        "epic": ["item_dragon_scale", "item_archmage_staff", "item_amulet_life"],
+        "legendary": [],
+        "materials": ["item_star_dust", "item_core_essence"]
+      },
+      "unlockRequirement": { "type": "stage_clear", "stageId": "stage_02" }
+    },
+    {
+      "id": "stage_04",
+      "chapter": 2,
+      "displayName": "얼어붙은 툰드라",
+      "description": "영원한 겨울의 땅. 추위가 생명을 갉아먹는다.",
+      "backgroundPath": "res://assets/backgrounds/stage_04.png",
+      "musicTrack": "stage_04_tundra",
+      "recommendedLevel": 15,
+      "waves": 12,
+      "bossWave": 12,
+      "enemyPool": [
+        "enemy_ice_wolf",
+        "enemy_frost_troll",
+        "enemy_yeti",
+        "enemy_ice_elemental",
+        "enemy_frozen_knight"
+      ],
+      "bossPool": [
+        "enemy_frost_wyrm",
+        "enemy_ice_queen"
+      ],
+      "baseGoldReward": 80,
+      "baseExpReward": 100,
+      "baseEssenceReward": 35,
+      "dropTable": {
+        "common": [],
+        "uncommon": ["item_hp_potion_large", "item_steel_sword", "item_chainmail"],
+        "rare": ["item_mithril_blade", "item_plate_armor", "item_ring_evasion", "item_tome_knowledge", "item_boots_speed"],
+        "epic": ["item_dragon_scale", "item_archmage_staff", "item_cloak_shadows", "item_banner_war"],
+        "legendary": [],
+        "materials": ["item_star_dust", "item_core_essence"]
+      },
+      "unlockRequirement": { "type": "stage_clear", "stageId": "stage_03" }
+    },
+    {
+      "id": "stage_05",
+      "chapter": 2,
+      "displayName": "용암 동굴",
+      "description": "용암이 흐르는 지하 동굴. 화염 정령들이 지배한다.",
+      "backgroundPath": "res://assets/backgrounds/stage_05.png",
+      "musicTrack": "stage_05_lava",
+      "recommendedLevel": 20,
+      "waves": 15,
+      "bossWave": 15,
+      "enemyPool": [
+        "enemy_fire_elemental",
+        "enemy_lava_golem",
+        "enemy_magma_drake",
+        "enemy_flame_imp",
+        "enemy_salamander"
+      ],
+      "bossPool": [
+        "enemy_infernal_drake",
+        "enemy_lava_lord"
+      ],
+      "baseGoldReward": 120,
+      "baseExpReward": 150,
+      "baseEssenceReward": 50,
+      "dropTable": {
+        "common": [],
+        "uncommon": [],
+        "rare": ["item_mithril_blade", "item_plate_armor", "item_orb_fire", "item_ring_evasion"],
+        "epic": ["item_dragon_scale", "item_archmage_staff", "item_cloak_shadows", "item_banner_war", "item_amulet_life"],
+        "legendary": ["item_excalibur"],
+        "materials": ["item_star_dust", "item_core_essence"]
+      },
+      "unlockRequirement": { "type": "stage_clear", "stageId": "stage_04" }
+    },
+    {
+      "id": "stage_06",
+      "chapter": 2,
+      "displayName": "고대 유적",
+      "description": "잊혀진 문명의 유적. 수호자들이 잠들어 있다.",
+      "backgroundPath": "res://assets/backgrounds/stage_06.png",
+      "musicTrack": "stage_06_ruins",
+      "recommendedLevel": 25,
+      "waves": 15,
+      "bossWave": 15,
+      "enemyPool": [
+        "enemy_stone_guardian",
+        "enemy_arcane_construct",
+        "enemy_spectral_knight",
+        "enemy_cursed_mage",
+        "enemy_golden_golem"
+      ],
+      "bossPool": [
+        "enemy_ancient_guardian",
+        "enemy_archmage_shade"
+      ],
+      "baseGoldReward": 180,
+      "baseExpReward": 220,
+      "baseEssenceReward": 80,
+      "dropTable": {
+        "common": [],
+        "uncommon": [],
+        "rare": ["item_mithril_blade", "item_plate_armor", "item_tome_knowledge", "item_lucky_coin"],
+        "epic": ["item_dragon_scale", "item_archmage_staff", "item_cloak_shadows", "item_banner_war", "item_amulet_life"],
+        "legendary": ["item_excalibur"],
+        "materials": ["item_star_dust", "item_core_essence"]
+      },
+      "unlockRequirement": { "type": "stage_clear", "stageId": "stage_05" }
+    },
+    {
+      "id": "stage_07",
+      "chapter": 3,
+      "displayName": "마계의 관문",
+      "description": "마계로 통하는 문. 강력한 마물들이 넘쳐흐른다.",
+      "backgroundPath": "res://assets/backgrounds/stage_07.png",
+      "musicTrack": "stage_07_demon_gate",
+      "recommendedLevel": 30,
+      "waves": 15,
+      "bossWave": 15,
+      "enemyPool": [
+        "enemy_lesser_demon",
+        "enemy_hellhound",
+        "enemy_succubus",
+        "enemy_doom_guard",
+        "enemy_felguard"
+      ],
+      "bossPool": [
+        "enemy_pit_lord",
+        "enemy_demon_prince"
+      ],
+      "baseGoldReward": 250,
+      "baseExpReward": 300,
+      "baseEssenceReward": 120,
+      "dropTable": {
+        "common": [],
+        "uncommon": [],
+        "rare": ["item_mithril_blade", "item_plate_armor", "item_orb_fire", "item_amulet_life"],
+        "epic": ["item_dragon_scale", "item_archmage_staff", "item_cloak_shadows", "item_banner_war"],
+        "legendary": ["item_excalibur"],
+        "materials": ["item_star_dust", "item_core_essence"]
+      },
+      "unlockRequirement": { "type": "stage_clear", "stageId": "stage_06" }
+    },
+    {
+      "id": "stage_08",
+      "chapter": 3,
+      "displayName": "공허의 심연",
+      "description": "현실이 붕괴된 장소. 공허의 존재들이 배회한다.",
+      "backgroundPath": "res://assets/backgrounds/stage_08.png",
+      "musicTrack": "stage_08_void",
+      "recommendedLevel": 35,
+      "waves": 18,
+      "bossWave": 18,
+      "enemyPool": [
+        "enemy_void_walker",
+        "enemy_nullifier",
+        "enemy_entropy_beast",
+        "enemy_cosmic_horror",
+        "enemy_void_dragon"
+      ],
+      "bossPool": [
+        "enemy_void_lord",
+        "enemy_entropy_avatar"
+      ],
+      "baseGoldReward": 350,
+      "baseExpReward": 450,
+      "baseEssenceReward": 200,
+      "dropTable": {
+        "common": [],
+        "uncommon": [],
+        "rare": [],
+        "epic": ["item_dragon_scale", "item_archmage_staff", "item_cloak_shadows", "item_banner_war", "item_amulet_life"],
+        "legendary": ["item_excalibur"],
+        "materials": ["item_star_dust", "item_core_essence"]
+      },
+      "unlockRequirement": { "type": "stage_clear", "stageId": "stage_07" }
+    },
+    {
+      "id": "stage_09",
+      "chapter": 3,
+      "displayName": "별의 왕좌",
+      "description": "우주의 중심. 신적인 존재가 기다리고 있다.",
+      "backgroundPath": "res://assets/backgrounds/stage_09.png",
+      "musicTrack": "stage_09_star_throne",
+      "recommendedLevel": 40,
+      "waves": 20,
+      "bossWave": 20,
+      "enemyPool": [
+        "enemy_celestial_guardian",
+        "enemy_astral_knight",
+        "enemy_star_weaver",
+        "enemy_solar_drake",
+        "enemy_constellation_avatar"
+      ],
+      "bossPool": [
+        "enemy_cosmic_archon",
+        "enemy_star_emperor"
+      ],
+      "baseGoldReward": 500,
+      "baseExpReward": 650,
+      "baseEssenceReward": 350,
+      "dropTable": {
+        "common": [],
+        "uncommon": [],
+        "rare": [],
+        "epic": ["item_dragon_scale", "item_archmage_staff", "item_cloak_shadows", "item_banner_war", "item_amulet_life"],
+        "legendary": ["item_excalibur"],
+        "materials": ["item_star_dust", "item_core_essence"]
+      },
+      "unlockRequirement": { "type": "stage_clear", "stageId": "stage_08" }
+    },
+    {
+      "id": "stage_10",
+      "chapter": 4,
+      "displayName": "종말의 전장",
+      "description": "모든 것의 끝. 진정한 강자만이 도달할 수 있다.",
+      "backgroundPath": "res://assets/backgrounds/stage_10.png",
+      "musicTrack": "stage_10_endgame",
+      "recommendedLevel": 50,
+      "waves": 25,
+      "bossWave": 25,
+      "enemyPool": [
+        "enemy_apocalypse_knight",
+        "enemy_void_archon",
+        "enemy_primordial_dragon",
+        "enemy_titan",
+        "enemy_omega_weapon"
+      ],
+      "bossPool": [
+        "enemy_the_endbringer",
+        "enemy_primordial_one"
+      ],
+      "baseGoldReward": 1000,
+      "baseExpReward": 1500,
+      "baseEssenceReward": 1000,
+      "dropTable": {
+        "common": [],
+        "uncommon": [],
+        "rare": [],
+        "epic": ["item_dragon_scale", "item_archmage_staff", "item_cloak_shadows", "item_banner_war", "item_amulet_life"],
+        "legendary": ["item_excalibur"],
+        "materials": ["item_star_dust", "item_core_essence"]
+      },
+      "unlockRequirement": { "type": "stage_clear", "stageId": "stage_09" }
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_slime",
+      "displayName": "슬라임",
+      "description": "점액질의 약한 몬스터.",
+      "level": 1,
+      "baseStats": { "maxHP": 60, "atk": 6, "atkSpeed": 1.0, "armor": 0, "magicResist": 0, "moveSpeed": 2.0, "attackRange": 1.0 },
+      "synergyIds": [],
+      "skills": [],
+      "rewards": { "gold": 2, "exp": 3, "essence": 1 },
+      "iconPath": "res://assets/enemies/slime.png"
+    },
+    {
+      "id": "enemy_goblin_scout",
+      "displayName": "고블린 정찰병",
+      "description": "작고 빠른 고블린.",
+      "level": 1,
+      "baseStats": { "maxHP": 45, "atk": 8, "atkSpeed": 1.3, "armor": 0, "magicResist": 0, "moveSpeed": 3.5, "attackRange": 1.0 },
+      "synergyIds": ["synergy_beast", "synergy_rogue"],
+      "skills": ["skill_sneak_attack"],
+      "rewards": { "gold": 3, "exp": 4, "essence": 1 },
+      "iconPath": "res://assets/enemies/goblin_scout.png"
+    },
+    {
+      "id": "enemy_wolf",
+      "displayName": "야생 늑대",
+      "description": "배고픈 늑대 무리.",
+      "level": 2,
+      "baseStats": { "maxHP": 70, "atk": 10, "atkSpeed": 1.2, "armor": 2, "magicResist": 0, "moveSpeed": 4.0, "attackRange": 1.0 },
+      "synergyIds": ["synergy_beast", "synergy_swarm"],
+      "skills": ["skill_pack_hunt"],
+      "rewards": { "gold": 3, "exp": 5, "essence": 1 },
+      "iconPath": "res://assets/enemies/wolf.png"
+    },
+    {
+      "id": "enemy_bandit",
+      "displayName": "산적",
+      "description": "도적 무리의 일원.",
+      "level": 2,
+      "baseStats": { "maxHP": 80, "atk": 12, "atkSpeed": 1.0, "armor": 3, "magicResist": 2, "moveSpeed": 3.0, "attackRange": 1.0 },
+      "synergyIds": ["synergy_human", "synergy_rogue"],
+      "skills": ["skill_ambush"],
+      "rewards": { "gold": 5, "exp": 6, "essence": 2 },
+      "iconPath": "res://assets/enemies/bandit.png"
+    },
+    {
+      "id": "enemy_slime_king",
+      "displayName": "슬라임 킹",
+      "description": "거대하고 강력한 슬라임. 분열한다.",
+      "level": 5,
+      "isBoss": true,
+      "baseStats": { "maxHP": 500, "atk": 25, "atkSpeed": 0.8, "armor": 5, "magicResist": 10, "moveSpeed": 1.5, "attackRange": 1.5 },
+      "synergyIds": [],
+      "skills": ["skill_split", "skill_acid_spray", "skill_devour"],
+      "rewards": { "gold": 50, "exp": 80, "essence": 20 },
+      "iconPath": "res://assets/enemies/slime_king.png"
+    },
+    {
+      "id": "enemy_goblin_chieftain",
+      "displayName": "고블린 족장",
+      "description": "고블린 무리의 우두머리. 부하를 부른다.",
+      "level": 5,
+      "isBoss": true,
+      "baseStats": { "maxHP": 350, "atk": 30, "atkSpeed": 1.2, "armor": 8, "magicResist": 5, "moveSpeed": 3.0, "attackRange": 1.0 },
+      "synergyIds": ["synergy_beast", "synergy_rogue", "synergy_summoner"],
+      "skills": ["skill_call_horde", "skill_poison_blade", "skill_rage"],
+      "rewards": { "gold": 50, "exp": 80, "essence": 20 },
+      "iconPath": "res://assets/enemies/goblin_chieftain.png"
+    },
+    {
+      "id": "enemy_forest_spider",
+      "displayName": "숲 거미",
+      "description": "독을 품은 거미.",
+      "level": 5,
+      "baseStats": { "maxHP": 90, "atk": 15, "atkSpeed": 1.1, "armor": 3, "magicResist": 5, "moveSpeed": 3.5, "attackRange": 1.0 },
+      "synergyIds": ["synergy_beast", "synergy_nature"],
+      "skills": ["skill_web", "skill_poison_bite"],
+      "rewards": { "gold": 6, "exp": 10, "essence": 3 },
+      "iconPath": "res://assets/enemies/forest_spider.png"
+    },
+    {
+      "id": "enemy_poison_mushroom",
+      "displayName": "독버섯 몬스터",
+      "description": "움직이는 독버섯. 포자를 날린다.",
+      "level": 6,
+      "baseStats": { "maxHP": 120, "atk": 10, "atkSpeed": 0.7, "armor": 5, "magicResist": 15, "moveSpeed": 1.5, "attackRange": 2.5 },
+      "synergyIds": ["synergy_nature", "synergy_elemental"],
+      "skills": ["skill_spore_cloud", "skill_toxic_bloom"],
+      "rewards": { "gold": 8, "exp": 12, "essence": 3 },
+      "iconPath": "res://assets/enemies/poison_mushroom.png"
+    },
+    {
+      "id": "enemy_treant_sapling",
+      "displayName": "어린 트레언트",
+      "description": "나무의 정령. 자연의 힘을 쓴다.",
+      "level": 7,
+      "baseStats": { "maxHP": 180, "atk": 18, "atkSpeed": 0.9, "armor": 10, "magicResist": 10, "moveSpeed": 2.0, "attackRange": 1.5 },
+      "synergyIds": ["synergy_nature", "synergy_elemental"],
+      "skills": ["skill_root", "skill_healing_sap"],
+      "rewards": { "gold": 10, "exp": 15, "essence": 5 },
+      "iconPath": "res://assets/enemies/treant_sapling.png"
+    },
+    {
+      "id": "enemy_werewolf",
+      "displayName": "웨어울프",
+      "description": "달밤에 변신하는 늑대인간.",
+      "level": 8,
+      "baseStats": { "maxHP": 200, "atk": 30, "atkSpeed": 1.3, "armor": 8, "magicResist": 5, "moveSpeed": 4.0, "attackRange": 1.0 },
+      "synergyIds": ["synergy_beast", "synergy_berserker", "synergy_shapeshifter"],
+      "skills": ["skill_transform", "skill_hunt", "skill_howl"],
+      "rewards": { "gold": 12, "exp": 20, "essence": 8 },
+      "iconPath": "res://assets/enemies/werewolf.png"
+    },
+    {
+      "id": "enemy_dark_elf",
+      "displayName": "다크 엘프",
+      "description": "어둠을 숭배하는 엘프. 마법과 활을 모두 쓴다.",
+      "level": 8,
+      "baseStats": { "maxHP": 140, "atk": 25, "atkSpeed": 1.2, "armor": 5, "magicResist": 20, "moveSpeed": 3.5, "attackRange": 4.0 },
+      "synergyIds": ["synergy_elf", "synergy_ranger", "synergy_mage", "synergy_dark"],
+      "skills": ["skill_shadow_arrow", "skill_dark_magic", "skill_vanish"],
+      "rewards": { "gold": 15, "exp": 22, "essence": 8 },
+      "iconPath": "res://assets/enemies/dark_elf.png"
+    },
+    {
+      "id": "enemy_spider_queen",
+      "displayName": "거미 여왕",
+      "description": "숲의 지배자. 수많은 새끼를 거느린다.",
+      "level": 10,
+      "isBoss": true,
+      "baseStats": { "maxHP": 800, "atk": 35, "atkSpeed": 1.0, "armor": 15, "magicResist": 20, "moveSpeed": 2.5, "attackRange": 2.0 },
+      "synergyIds": ["synergy_beast", "synergy_nature", "synergy_summoner", "synergy_swarm"],
+      "skills": ["skill_spawn_spiderlings", "skill_web_blast", "skill_venomous_aura", "skill_cocoon"],
+      "rewards": { "gold": 150, "exp": 250, "essence": 50 },
+      "iconPath": "res://assets/enemies/spider_queen.png"
+    },
+    {
+      "id": "enemy_ancient_treant",
+      "displayName": "고대 트레언트",
+      "description": "수천 년을 산 나무의 정령.",
+      "level": 10,
+      "isBoss": true,
+      "baseStats": { "maxHP": 1200, "atk": 30, "atkSpeed": 0.6, "armor": 30, "magicResist": 25, "moveSpeed": 1.0, "attackRange": 2.0 },
+      "synergyIds": ["synergy_nature", "synergy_elemental", "synergy_warrior"],
+      "skills": ["skill_earthquake", "skill_forest_blessing", "skill_entangle_all", "skill_ancient_bark"],
+      "rewards": { "gold": 150, "exp": 250, "essence": 50 },
+      "iconPath": "res://assets/enemies/ancient_treant.png"
+    },
+    {
+      "id": "enemy_rock_golem",
+      "displayName": "바위 골렘",
+      "description": "마법으로 움직이는 바위 덩어리.",
+      "level": 10,
+      "baseStats": { "maxHP": 300, "atk": 25, "atkSpeed": 0.7, "armor": 25, "magicResist": 10, "moveSpeed": 1.5, "attackRange": 1.0 },
+      "synergyIds": ["synergy_elemental", "synergy_warrior"],
+      "skills": ["skill_rock_throw", "skill_harden"],
+      "rewards": { "gold": 15, "exp": 25, "essence": 8 },
+      "iconPath": "res://assets/enemies/rock_golem.png"
+    },
+    {
+      "id": "enemy_cave_bat",
+      "displayName": "동굴 박쥐",
+      "description": "초음파로 사냥하는 박쥐 떼.",
+      "level": 10,
+      "baseStats": { "maxHP": 60, "atk": 12, "atkSpeed": 1.5, "armor": 0, "magicResist": 5, "moveSpeed": 5.0, "attackRange": 1.0 },
+      "synergyIds": ["synergy_beast", "synergy_flying", "synergy_swarm"],
+      "skills": ["skill_screech", "skill_swarm"],
+      "rewards": { "gold": 10, "exp": 20, "essence": 5 },
+      "iconPath": "res://assets/enemies/cave_bat.png"
+    },
+    {
+      "id": "enemy_kobold_miner",
+      "displayName": "코볼트 광부",
+      "description": "광산을 지키며 일하는 코볼트.",
+      "level": 11,
+      "baseStats": { "maxHP": 150, "atk": 22, "atkSpeed": 1.1, "armor": 10, "magicResist": 5, "moveSpeed": 2.5, "attackRange": 1.0 },
+      "synergyIds": ["synergy_beast", "synergy_warrior"],
+      "skills": ["skill_pickaxe_swing", "skill_tunnel"],
+      "rewards": { "gold": 18, "exp": 30, "essence": 10 },
+      "iconPath": "res://assets/enemies/kobold_miner.png"
+    },
+    {
+      "id": "enemy_crystal_spider",
+      "displayName": "수정 거미",
+      "description": "보석처럼 빛나는 거미. 마법에 강하다.",
+      "level": 12,
+      "baseStats": { "maxHP": 180, "atk": 20, "atkSpeed": 1.0, "armor": 15, "magicResist": 30, "moveSpeed": 3.0, "attackRange": 1.0 },
+      "synergyIds": ["synergy_beast", "synergy_elemental"],
+      "skills": ["skill_crystal_shard", "skill_reflect_magic"],
+      "rewards": { "gold": 22, "exp": 35, "essence": 12 },
+      "iconPath": "res://assets/enemies/crystal_spider.png"
+    },
+    {
+      "id": "enemy_earth_elemental",
+      "displayName": "대지의 정령",
+      "description": "대지의 힘을 빌려 싸운다.",
+      "level": 13,
+      "baseStats": { "maxHP": 400, "atk": 35, "atkSpeed": 0.8, "armor": 30, "magicResist": 20, "moveSpeed": 2.0, "attackRange": 1.5 },
+      "synergyIds": ["synergy_elemental", "synergy_warrior"],
+      "skills": ["skill_earth_spike", "skill_tectonic_slam", "skill_stone_skin"],
+      "rewards": { "gold": 30, "exp": 50, "essence": 15 },
+      "iconPath": "res://assets/enemies/earth_elemental.png"
+    },
+    {
+      "id": "enemy_golem_lord",
+      "displayName": "골렘 로드",
+      "description": "고대 문명이 만든 최강의 골렘.",
+      "level": 15,
+      "isBoss": true,
+      "baseStats": { "maxHP": 2000, "atk": 50, "atkSpeed": 0.7, "armor": 50, "magicResist": 30, "moveSpeed": 1.5, "attackRange": 2.0 },
+      "synergyIds": ["synergy_elemental", "synergy_warrior", "synergy_knight"],
+      "skills": ["skill_meteor_fist", "skill_seismic_wave", "skill_repair", "skill_core_expose"],
+      "rewards": { "gold": 300, "exp": 500, "essence": 150 },
+      "iconPath": "res://assets/enemies/golem_lord.png"
+    },
+    {
+      "id": "enemy_crystal_basilisk",
+      "displayName": "수정 바실리스크",
+      "description": "응시만으로 돌로 만든다.",
+      "level": 15,
+      "isBoss": true,
+      "baseStats": { "maxHP": 1200, "atk": 45, "atkSpeed": 0.9, "armor": 35, "magicResist": 40, "moveSpeed": 2.5, "attackRange": 2.0 },
+      "synergyIds": ["synergy_beast", "synergy_elemental"],
+      "skills": ["skill_petrify_gaze", "skill_crystal_rain", "skill_prismatic_beam", "skill_mirror_image"],
+      "rewards": { "gold": 300, "exp": 500, "essence": 150 },
+      "iconPath": "res://assets/enemies/crystal_basilisk.png"
+    }
+  ]
+}

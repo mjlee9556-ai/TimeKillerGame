@@ -1,0 +1,669 @@
+{
+  "skills": [
+    {
+      "id": "skill_fireball",
+      "displayName": "화염구",
+      "description": "거대한 불덩어리를 발사합니다. 범위 내 적에게 화염 피해를 입힙니다.",
+      "iconPath": "res://assets/skills/fireball.png",
+      "cooldown": 8.0,
+      "manaCost": 20,
+      "range": 4.0,
+      "targetType": "Enemy",
+      "damageMultiplier": 2.5,
+      "damageType": "Magic",
+      "element": "Fire",
+      "effects": [
+        { "type": "Damage", "value": 0 },
+        { "type": "AOEDamage", "radius": 1.5, "value": 0.5 },
+        { "type": "Burn", "chance": 0.3, "duration": 3, "dps": 0.2 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 1, "damageMultiplier": 2.5, "cooldown": 8.0 },
+        { "requiredUnitLevel": 3, "damageMultiplier": 3.0, "cooldown": 7.5 },
+        { "requiredUnitLevel": 5, "damageMultiplier": 3.5, "cooldown": 7.0 },
+        { "requiredUnitLevel": 7, "damageMultiplier": 4.0, "cooldown": 6.5 },
+        { "requiredUnitLevel": 9, "damageMultiplier": 5.0, "cooldown": 6.0 }
+      ]
+    },
+    {
+      "id": "skill_heal",
+      "displayName": "치유",
+      "description": "가장 HP가 낮은 아군을 치유합니다.",
+      "iconPath": "res://assets/skills/heal.png",
+      "cooldown": 6.0,
+      "manaCost": 25,
+      "range": 4.0,
+      "targetType": "Ally",
+      "damageMultiplier": 0,
+      "damageType": "Heal",
+      "element": "Holy",
+      "effects": [
+        { "type": "Heal", "target": "LowestHP", "value": 3.0 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 1, "healMultiplier": 3.0, "cooldown": 6.0 },
+        { "requiredUnitLevel": 3, "healMultiplier": 3.5, "cooldown": 5.5 },
+        { "requiredUnitLevel": 5, "healMultiplier": 4.0, "cooldown": 5.0 },
+        { "requiredUnitLevel": 7, "healMultiplier": 4.5, "cooldown": 4.5 },
+        { "requiredUnitLevel": 9, "healMultiplier": 5.5, "cooldown": 4.0 }
+      ]
+    },
+    {
+      "id": "skill_blessing",
+      "displayName": "축복",
+      "description": "아군 전체에게 방어 버프를 부여합니다.",
+      "iconPath": "res://assets/skills/blessing.png",
+      "cooldown": 15.0,
+      "manaCost": 30,
+      "range": 999,
+      "targetType": "AllAllies",
+      "damageMultiplier": 0,
+      "damageType": "Buff",
+      "element": "Holy",
+      "effects": [
+        { "type": "Buff", "stat": "armor", "value": 10, "duration": 8 },
+        { "type": "Buff", "stat": "magicResist", "value": 10, "duration": 8 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 3, "buffValue": 10, "cooldown": 15.0 },
+        { "requiredUnitLevel": 5, "buffValue": 15, "cooldown": 13.0 },
+        { "requiredUnitLevel": 7, "buffValue": 20, "cooldown": 12.0 },
+        { "requiredUnitLevel": 9, "buffValue": 30, "cooldown": 10.0 }
+      ]
+    },
+    {
+      "id": "skill_shield_wall",
+      "displayName": "방벽",
+      "description": "짧은 시간동안 방어력이 크게 상승합니다.",
+      "iconPath": "res://assets/skills/shield_wall.png",
+      "cooldown": 10.0,
+      "manaCost": 0,
+      "range": 0,
+      "targetType": "Self",
+      "damageMultiplier": 0,
+      "damageType": "Buff",
+      "element": "Physical",
+      "effects": [
+        { "type": "Buff", "stat": "armor", "value": 25, "duration": 5 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 2, "buffValue": 25, "cooldown": 10.0 },
+        { "requiredUnitLevel": 4, "buffValue": 35, "cooldown": 9.0 },
+        { "requiredUnitLevel": 6, "buffValue": 50, "cooldown": 8.0 },
+        { "requiredUnitLevel": 8, "buffValue": 75, "cooldown": 7.0 }
+      ]
+    },
+    {
+      "id": "skill_multishot",
+      "displayName": "다연발 사격",
+      "description": "3발의 화살을 빠르게 발사합니다.",
+      "iconPath": "res://assets/skills/multishot.png",
+      "cooldown": 9.0,
+      "manaCost": 15,
+      "range": 4.0,
+      "targetType": "Enemy",
+      "damageMultiplier": 1.8,
+      "damageType": "Physical",
+      "element": "Physical",
+      "effects": [
+        { "type": "MultiHit", "hits": 3, "damageMultiplier": 0.6 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 1, "hits": 3, "damageMultiplier": 1.8, "cooldown": 9.0 },
+        { "requiredUnitLevel": 3, "hits": 3, "damageMultiplier": 2.1, "cooldown": 8.5 },
+        { "requiredUnitLevel": 5, "hits": 4, "damageMultiplier": 2.4, "cooldown": 8.0 },
+        { "requiredUnitLevel": 7, "hits": 5, "damageMultiplier": 2.7, "cooldown": 7.5 },
+        { "requiredUnitLevel": 9, "hits": 6, "damageMultiplier": 3.0, "cooldown": 7.0 }
+      ]
+    },
+    {
+      "id": "skill_taunt",
+      "displayName": "도발",
+      "description": "주변 적들의 어그로를 자신에게 끕니다.",
+      "iconPath": "res://assets/skills/taunt.png",
+      "cooldown": 12.0,
+      "manaCost": 5,
+      "range": 3.0,
+      "targetType": "Area",
+      "damageMultiplier": 0,
+      "damageType": "Debuff",
+      "element": "Physical",
+      "effects": [
+        { "type": "Taunt", "duration": 3, "radius": 3.0 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 2, "duration": 3, "cooldown": 12.0 },
+        { "requiredUnitLevel": 4, "duration": 4, "cooldown": 11.0 },
+        { "requiredUnitLevel": 6, "duration": 5, "cooldown": 10.0 },
+        { "requiredUnitLevel": 8, "duration": 6, "cooldown": 9.0 }
+      ]
+    },
+    {
+      "id": "skill_iron_will",
+      "displayName": "강인한 의지",
+      "description": "피해를 받을수록 강해집니다. HP가 낮을수록 방어력이 상승합니다.",
+      "iconPath": "res://assets/skills/iron_will.png",
+      "cooldown": 20.0,
+      "manaCost": 0,
+      "range": 0,
+      "targetType": "Self",
+      "damageMultiplier": 0,
+      "damageType": "Passive",
+      "element": "Physical",
+      "effects": [
+        { "type": "PassiveBuff", "stat": "armorPerMissingHP", "value": 0.5 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 3, "armorPerMissingHP": 0.5 },
+        { "requiredUnitLevel": 5, "armorPerMissingHP": 0.75 },
+        { "requiredUnitLevel": 7, "armorPerMissingHP": 1.0 },
+        { "requiredUnitLevel": 9, "armorPerMissingHP": 1.5 }
+      ]
+    },
+    {
+      "id": "skill_backstab",
+      "displayName": "백스탭",
+      "description": "가장 후방에 있는 적을 기습합니다. 뒤에서 공격 시 치명타 확정.",
+      "iconPath": "res://assets/skills/backstab.png",
+      "cooldown": 8.0,
+      "manaCost": 10,
+      "range": 999,
+      "targetType": "Backline",
+      "damageMultiplier": 3.0,
+      "damageType": "Physical",
+      "element": "Shadow",
+      "effects": [
+        { "type": "Teleport", "target": "BehindTarget" },
+        { "type": "Damage", "value": 3.0, "guaranteedCrit": true }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 2, "damageMultiplier": 3.0, "cooldown": 8.0 },
+        { "requiredUnitLevel": 4, "damageMultiplier": 3.5, "cooldown": 7.5 },
+        { "requiredUnitLevel": 6, "damageMultiplier": 4.0, "cooldown": 7.0 },
+        { "requiredUnitLevel": 8, "damageMultiplier": 4.5, "cooldown": 6.5 }
+      ]
+    },
+    {
+      "id": "skill_shadow_step",
+      "displayName": "섀도우 스텝",
+      "description": "그림자로 이동합니다. 적의 뒤에서 나타납니다.",
+      "iconPath": "res://assets/skills/shadow_step.png",
+      "cooldown": 6.0,
+      "manaCost": 15,
+      "range": 999,
+      "targetType": "Enemy",
+      "damageMultiplier": 0,
+      "damageType": "Movement",
+      "element": "Shadow",
+      "effects": [
+        { "type": "Teleport", "target": "BehindTarget" },
+        { "type": "Stealth", "duration": 2 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 3, "cooldown": 6.0, "stealthDuration": 2 },
+        { "requiredUnitLevel": 5, "cooldown": 5.5, "stealthDuration": 2.5 },
+        { "requiredUnitLevel": 7, "cooldown": 5.0, "stealthDuration": 3 },
+        { "requiredUnitLevel": 9, "cooldown": 4.5, "stealthDuration": 4 }
+      ]
+    },
+    {
+      "id": "skill_entangle",
+      "displayName": "엉키기",
+      "description": "덩굴을 소환해 적의 움직임을 묶습니다.",
+      "iconPath": "res://assets/skills/entangle.png",
+      "cooldown": 10.0,
+      "manaCost": 20,
+      "range": 4.0,
+      "targetType": "Enemy",
+      "damageMultiplier": 1.5,
+      "damageType": "Magic",
+      "element": "Nature",
+      "effects": [
+        { "type": "Root", "duration": 3 },
+        { "type": "Damage", "value": 1.5 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 1, "duration": 3, "damageMultiplier": 1.5, "cooldown": 10.0 },
+        { "requiredUnitLevel": 3, "duration": 3.5, "damageMultiplier": 1.8, "cooldown": 9.5 },
+        { "requiredUnitLevel": 5, "duration": 4, "damageMultiplier": 2.1, "cooldown": 9.0 },
+        { "requiredUnitLevel": 7, "duration": 4.5, "damageMultiplier": 2.4, "cooldown": 8.5 },
+        { "requiredUnitLevel": 9, "duration": 5, "damageMultiplier": 2.7, "cooldown": 8.0 }
+      ]
+    },
+    {
+      "id": "skill_wild_shape",
+      "displayName": "야생 변신",
+      "description": "곰으로 변신합니다. 체력과 공격력이 상승합니다.",
+      "iconPath": "res://assets/skills/wild_shape.png",
+      "cooldown": 20.0,
+      "manaCost": 30,
+      "range": 0,
+      "targetType": "Self",
+      "damageMultiplier": 0,
+      "damageType": "Transform",
+      "element": "Nature",
+      "effects": [
+        { "type": "Transform", "form": "bear", "duration": 15 },
+        { "type": "Buff", "stat": "maxHP", "value": 0.5 },
+        { "type": "Buff", "stat": "atk", "value": 0.5 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 3, "duration": 15, "statBonus": 0.5, "cooldown": 20.0 },
+        { "requiredUnitLevel": 5, "duration": 18, "statBonus": 0.65, "cooldown": 18.0 },
+        { "requiredUnitLevel": 7, "duration": 20, "statBonus": 0.8, "cooldown": 16.0 },
+        { "requiredUnitLevel": 9, "duration": 25, "statBonus": 1.0, "cooldown": 15.0 }
+      ]
+    },
+    {
+      "id": "skill_divine_shield",
+      "displayName": "신성한 방벽",
+      "description": "아군 전체에게 보호막을 부여합니다.",
+      "iconPath": "res://assets/skills/divine_shield.png",
+      "cooldown": 12.0,
+      "manaCost": 35,
+      "range": 999,
+      "targetType": "AllAllies",
+      "damageMultiplier": 0,
+      "damageType": "Buff",
+      "element": "Holy",
+      "effects": [
+        { "type": "Shield", "value": 2.0, "duration": 8 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 2, "shieldMultiplier": 2.0, "cooldown": 12.0 },
+        { "requiredUnitLevel": 4, "shieldMultiplier": 2.5, "cooldown": 11.0 },
+        { "requiredUnitLevel": 6, "shieldMultiplier": 3.0, "cooldown": 10.0 },
+        { "requiredUnitLevel": 8, "shieldMultiplier": 3.5, "cooldown": 9.0 }
+      ]
+    },
+    {
+      "id": "skill_holy_strike",
+      "displayName": "신성 강타",
+      "description": "신성한 힘으로 무기를 강화해 강하게 내려칩니다.",
+      "iconPath": "res://assets/skills/holy_strike.png",
+      "cooldown": 7.0,
+      "manaCost": 20,
+      "range": 1.0,
+      "targetType": "Enemy",
+      "damageMultiplier": 3.5,
+      "damageType": "Holy",
+      "element": "Holy",
+      "effects": [
+        { "type": "Damage", "damageType": "Holy", "value": 3.5 },
+        { "type": "BonusVsUndead", "chance": 1.0, "value": 2.0 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 1, "damageMultiplier": 3.5, "cooldown": 7.0 },
+        { "requiredUnitLevel": 3, "damageMultiplier": 4.0, "cooldown": 6.5 },
+        { "requiredUnitLevel": 5, "damageMultiplier": 4.5, "cooldown": 6.0 },
+        { "requiredUnitLevel": 7, "damageMultiplier": 5.0, "cooldown": 5.5 },
+        { "requiredUnitLevel": 9, "damageMultiplier": 6.0, "cooldown": 5.0 }
+      ]
+    },
+    {
+      "id": "skill_aura_of_protection",
+      "displayName": "보호의 오라",
+      "description": "주변 아군에게 방어 보너스를 제공합니다.",
+      "iconPath": "res://assets/skills/aura_protection.png",
+      "cooldown": 0,
+      "manaCost": 0,
+      "range": 3.0,
+      "targetType": "PassiveAura",
+      "damageMultiplier": 0,
+      "damageType": "Passive",
+      "element": "Holy",
+      "effects": [
+        { "type": "Aura", "stat": "armor", "value": 10, "radius": 3.0 },
+        { "type": "Aura", "stat": "magicResist", "value": 10, "radius": 3.0 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 3, "auraValue": 10, "radius": 3.0 },
+        { "requiredUnitLevel": 5, "auraValue": 15, "radius": 3.5 },
+        { "requiredUnitLevel": 7, "auraValue": 20, "radius": 4.0 },
+        { "requiredUnitLevel": 9, "auraValue": 30, "radius": 5.0 }
+      ]
+    },
+    {
+      "id": "skill_dragon_breath",
+      "displayName": "용의 브레스",
+      "description": "거대한 불기둥을 뿜어 전방을 불태웁니다.",
+      "iconPath": "res://assets/skills/dragon_breath.png",
+      "cooldown": 15.0,
+      "manaCost": 50,
+      "range": 5.0,
+      "targetType": "Cone",
+      "damageMultiplier": 4.0,
+      "damageType": "Magic",
+      "element": "Fire",
+      "effects": [
+        { "type": "ConeDamage", "angle": 60, "range": 5.0, "value": 4.0 },
+        { "type": "Burn", "chance": 0.5, "duration": 5, "dps": 0.3 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 1, "damageMultiplier": 4.0, "cooldown": 15.0 },
+        { "requiredUnitLevel": 3, "damageMultiplier": 4.5, "cooldown": 14.0 },
+        { "requiredUnitLevel": 5, "damageMultiplier": 5.0, "cooldown": 13.0 },
+        { "requiredUnitLevel": 7, "damageMultiplier": 5.5, "cooldown": 12.0 },
+        { "requiredUnitLevel": 9, "damageMultiplier": 6.5, "cooldown": 11.0 }
+      ]
+    },
+    {
+      "id": "skill_wing_buffet",
+      "displayName": "날개 강타",
+      "description": "날개를 퍼덕여 주변 적을 뒤로 밀칩니다.",
+      "iconPath": "res://assets/skills/wing_buffet.png",
+      "cooldown": 10.0,
+      "manaCost": 20,
+      "range": 2.0,
+      "targetType": "Area",
+      "damageMultiplier": 2.0,
+      "damageType": "Physical",
+      "element": "Physical",
+      "effects": [
+        { "type": "AOEDamage", "radius": 2.0, "value": 2.0 },
+        { "type": "Knockback", "distance": 3.0, "direction": "Outward" }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 2, "damageMultiplier": 2.0, "cooldown": 10.0 },
+        { "requiredUnitLevel": 4, "damageMultiplier": 2.5, "cooldown": 9.0 },
+        { "requiredUnitLevel": 6, "damageMultiplier": 3.0, "cooldown": 8.0 },
+        { "requiredUnitLevel": 8, "damageMultiplier": 3.5, "cooldown": 7.0 }
+      ]
+    },
+    {
+      "id": "skill_terrifying_roar",
+      "displayName": "공포의 포효",
+      "description": "귀를 찢는 포효로 적을 공포에 빠뜨립니다.",
+      "iconPath": "res://assets/skills/terrifying_roar.png",
+      "cooldown": 18.0,
+      "manaCost": 40,
+      "range": 4.0,
+      "targetType": "Area",
+      "damageMultiplier": 0,
+      "damageType": "Debuff",
+      "element": "Physical",
+      "effects": [
+        { "type": "Fear", "duration": 3, "radius": 4.0 },
+        { "type": "Debuff", "stat": "atk", "value": 0.2, "duration": 5 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 3, "duration": 3, "cooldown": 18.0 },
+        { "requiredUnitLevel": 5, "duration": 4, "cooldown": 16.0 },
+        { "requiredUnitLevel": 7, "duration": 5, "cooldown": 14.0 },
+        { "requiredUnitLevel": 9, "duration": 6, "cooldown": 12.0 }
+      ]
+    },
+    {
+      "id": "skill_death_coil",
+      "displayName": "죽음의 코일",
+      "description": "죽음의 에너지를 발사해 피해를 입히고 자신을 회복합니다.",
+      "iconPath": "res://assets/skills/death_coil.png",
+      "cooldown": 8.0,
+      "manaCost": 25,
+      "range": 4.0,
+      "targetType": "Enemy",
+      "damageMultiplier": 3.0,
+      "damageType": "Magic",
+      "element": "Shadow",
+      "effects": [
+        { "type": "Damage", "damageType": "Shadow", "value": 3.0 },
+        { "type": "Lifesteal", "value": 0.5 },
+        { "type": "HealAlly", "value": 2.0 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 1, "damageMultiplier": 3.0, "cooldown": 8.0 },
+        { "requiredUnitLevel": 3, "damageMultiplier": 3.5, "cooldown": 7.5 },
+        { "requiredUnitLevel": 5, "damageMultiplier": 4.0, "cooldown": 7.0 },
+        { "requiredUnitLevel": 7, "damageMultiplier": 4.5, "cooldown": 6.5 },
+        { "requiredUnitLevel": 9, "damageMultiplier": 5.5, "cooldown": 6.0 }
+      ]
+    },
+    {
+      "id": "skill_raise_dead",
+      "displayName": "죽은 자 소환",
+      "description": "죽은 적을 해골로 부활시킵니다.",
+      "iconPath": "res://assets/skills/raise_dead.png",
+      "cooldown": 25.0,
+      "manaCost": 40,
+      "range": 999,
+      "targetType": "Corpse",
+      "damageMultiplier": 0,
+      "damageType": "Summon",
+      "element": "Shadow",
+      "effects": [
+        { "type": "Summon", "unitId": "unit_skeleton", "count": 1, "duration": 30 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 3, "count": 1, "cooldown": 25.0 },
+        { "requiredUnitLevel": 5, "count": 2, "cooldown": 22.0 },
+        { "requiredUnitLevel": 7, "count": 3, "cooldown": 20.0 },
+        { "requiredUnitLevel": 9, "count": 4, "cooldown": 18.0 }
+      ]
+    },
+    {
+      "id": "skill_soul_drain",
+      "displayName": "영혼 흡수",
+      "description": "적의 영혼을 흡수해 자신의 체력과 마력을 회복합니다.",
+      "iconPath": "res://assets/skills/soul_drain.png",
+      "cooldown": 12.0,
+      "manaCost": 30,
+      "range": 3.0,
+      "targetType": "Enemy",
+      "damageMultiplier": 2.5,
+      "damageType": "Magic",
+      "element": "Shadow",
+      "effects": [
+        { "type": "Damage", "value": 2.5 },
+        { "type": "DrainHP", "value": 2.0 },
+        { "type": "DrainMP", "value": 1.5 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 2, "damageMultiplier": 2.5, "cooldown": 12.0 },
+        { "requiredUnitLevel": 4, "damageMultiplier": 3.0, "cooldown": 11.0 },
+        { "requiredUnitLevel": 6, "damageMultiplier": 3.5, "cooldown": 10.0 },
+        { "requiredUnitLevel": 8, "damageMultiplier": 4.0, "cooldown": 9.0 }
+      ]
+    },
+    {
+      "id": "skill_flame_aura",
+      "displayName": "화염 오라",
+      "description": "주변 적에게 지속적인 화염 피해를 줍니다.",
+      "iconPath": "res://assets/skills/flame_aura.png",
+      "cooldown": 0,
+      "manaCost": 0,
+      "range": 2.5,
+      "targetType": "PassiveAura",
+      "damageMultiplier": 0.5,
+      "damageType": "Magic",
+      "element": "Fire",
+      "effects": [
+        { "type": "AuraDamage", "element": "Fire", "dps": 0.5, "radius": 2.5 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 3, "dps": 0.5, "radius": 2.5 },
+        { "requiredUnitLevel": 5, "dps": 0.65, "radius": 2.8 },
+        { "requiredUnitLevel": 7, "dps": 0.8, "radius": 3.0 },
+        { "requiredUnitLevel": 9, "dps": 1.0, "radius": 3.5 }
+      ]
+    },
+    {
+      "id": "skill_rebirth",
+      "displayName": "부활",
+      "description": "죽음에서 부활합니다. 주변 적을 폭발로 밀칩니다.",
+      "iconPath": "res://assets/skills/rebirth.png",
+      "cooldown": 45.0,
+      "manaCost": 0,
+      "range": 0,
+      "targetType": "Passive",
+      "damageMultiplier": 0,
+      "damageType": "Passive",
+      "element": "Fire",
+      "effects": [
+        { "type": "Rebirth", "hpPercent": 0.5, "explosionRadius": 3.0, "explosionDamage": 3.0 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 5, "hpPercent": 0.5, "cooldown": 45.0 },
+        { "requiredUnitLevel": 7, "hpPercent": 0.6, "cooldown": 40.0 },
+        { "requiredUnitLevel": 9, "hpPercent": 0.7, "cooldown": 35.0 }
+      ]
+    },
+    {
+      "id": "skill_meteor",
+      "displayName": "메테오",
+      "description": "하늘에서 거대한 운석을 소환해 적을 짓밟습니다.",
+      "iconPath": "res://assets/skills/meteor.png",
+      "cooldown": 25.0,
+      "manaCost": 80,
+      "range": 999,
+      "targetType": "Area",
+      "damageMultiplier": 6.0,
+      "damageType": "Magic",
+      "element": "Fire",
+      "effects": [
+        { "type": "AOEDamage", "radius": 3.0, "value": 6.0 },
+        { "type": "Knockback", "distance": 2.0, "direction": "Outward" },
+        { "type": "Burn", "chance": 0.5, "duration": 5, "dps": 0.3 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 5, "damageMultiplier": 6.0, "cooldown": 25.0 },
+        { "requiredUnitLevel": 7, "damageMultiplier": 7.0, "cooldown": 22.0 },
+        { "requiredUnitLevel": 9, "damageMultiplier": 8.5, "cooldown": 20.0 }
+      ]
+    },
+    {
+      "id": "skill_sneak_attack",
+      "displayName": "기습 공격",
+      "description": "은밀하게 다가가 치명적인 일격을 가합니다.",
+      "iconPath": "res://assets/skills/sneak_attack.png",
+      "cooldown": 6.0,
+      "manaCost": 0,
+      "range": 1.0,
+      "targetType": "Enemy",
+      "damageMultiplier": 2.5,
+      "damageType": "Physical",
+      "element": "Physical",
+      "effects": [
+        { "type": "Damage", "value": 2.5, "critChanceBonus": 0.5 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 1, "damageMultiplier": 2.5, "cooldown": 6.0 },
+        { "requiredUnitLevel": 3, "damageMultiplier": 2.8, "cooldown": 5.5 },
+        { "requiredUnitLevel": 5, "damageMultiplier": 3.1, "cooldown": 5.0 },
+        { "requiredUnitLevel": 7, "damageMultiplier": 3.4, "cooldown": 4.5 },
+        { "requiredUnitLevel": 9, "damageMultiplier": 3.8, "cooldown": 4.0 }
+      ]
+    },
+    {
+      "id": "skill_rage",
+      "displayName": "광폭화",
+      "description": "광기 어린 분노로 공격력이 상승합니다.",
+      "iconPath": "res://assets/skills/rage.png",
+      "cooldown": 15.0,
+      "manaCost": 0,
+      "range": 0,
+      "targetType": "Self",
+      "damageMultiplier": 0,
+      "damageType": "Buff",
+      "element": "Physical",
+      "effects": [
+        { "type": "Buff", "stat": "atk", "value": 0.5, "duration": 10 },
+        { "type": "Buff", "stat": "atkSpeed", "value": 0.3, "duration": 10 },
+        { "type": "Debuff", "stat": "armor", "value": 0.2, "duration": 10 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 2, "atkBonus": 0.5, "cooldown": 15.0 },
+        { "requiredUnitLevel": 4, "atkBonus": 0.65, "cooldown": 13.0 },
+        { "requiredUnitLevel": 6, "atkBonus": 0.8, "cooldown": 12.0 },
+        { "requiredUnitLevel": 8, "atkBonus": 1.0, "cooldown": 10.0 }
+      ]
+    },
+    {
+      "id": "skill_cleave",
+      "displayName": "휘두르기",
+      "description": "주변 모든 적을 한 번에 공격합니다.",
+      "iconPath": "res://assets/skills/cleave.png",
+      "cooldown": 9.0,
+      "manaCost": 10,
+      "range": 1.5,
+      "targetType": "Area",
+      "damageMultiplier": 2.0,
+      "damageType": "Physical",
+      "element": "Physical",
+      "effects": [
+        { "type": "AOEDamage", "radius": 1.5, "value": 2.0 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 2, "damageMultiplier": 2.0, "cooldown": 9.0 },
+        { "requiredUnitLevel": 4, "damageMultiplier": 2.3, "cooldown": 8.0 },
+        { "requiredUnitLevel": 6, "damageMultiplier": 2.6, "cooldown": 7.0 },
+        { "requiredUnitLevel": 8, "damageMultiplier": 3.0, "cooldown": 6.0 }
+      ]
+    },
+    {
+      "id": "skill_rapid_fire",
+      "displayName": "연사",
+      "description": "놀라운 속도로 화살을 쏘아냅니다.",
+      "iconPath": "res://assets/skills/rapid_fire.png",
+      "cooldown": 8.0,
+      "manaCost": 20,
+      "range": 4.5,
+      "targetType": "Enemy",
+      "damageMultiplier": 2.2,
+      "damageType": "Physical",
+      "element": "Physical",
+      "effects": [
+        { "type": "MultiHit", "hits": 5, "damageMultiplier": 0.44 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 2, "hits": 5, "damageMultiplier": 2.2, "cooldown": 8.0 },
+        { "requiredUnitLevel": 4, "hits": 6, "damageMultiplier": 2.5, "cooldown": 7.5 },
+        { "requiredUnitLevel": 6, "hits": 7, "damageMultiplier": 2.8, "cooldown": 7.0 },
+        { "requiredUnitLevel": 8, "hits": 8, "damageMultiplier": 3.1, "cooldown": 6.5 }
+      ]
+    },
+    {
+      "id": "skill_wind_walk",
+      "displayName": "바람 걷기",
+      "description": "바람처럼 이동하며 회피와 이동속도가 상승합니다.",
+      "iconPath": "res://assets/skills/wind_walk.png",
+      "cooldown": 12.0,
+      "manaCost": 15,
+      "range": 0,
+      "targetType": "Self",
+      "damageMultiplier": 0,
+      "damageType": "Buff",
+      "element": "Wind",
+      "effects": [
+        { "type": "Buff", "stat": "moveSpeed", "value": 1.0, "duration": 8 },
+        { "type": "Buff", "stat": "dodgeChance", "value": 0.3, "duration": 8 }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 3, "dodgeBonus": 0.3, "cooldown": 12.0 },
+        { "requiredUnitLevel": 5, "dodgeBonus": 0.4, "cooldown": 11.0 },
+        { "requiredUnitLevel": 7, "dodgeBonus": 0.5, "cooldown": 10.0 },
+        { "requiredUnitLevel": 9, "dodgeBonus": 0.6, "cooldown": 9.0 }
+      ]
+    },
+    {
+      "id": "skill_divine_intervention",
+      "displayName": "신의 개입",
+      "description": "절체절명의 위기에 아군 전체를 보호합니다.",
+      "iconPath": "res://assets/skills/divine_intervention.png",
+      "cooldown": 60.0,
+      "manaCost": 100,
+      "range": 999,
+      "targetType": "AllAllies",
+      "damageMultiplier": 0,
+      "damageType": "Heal",
+      "element": "Holy",
+      "effects": [
+        { "type": "HealAll", "value": 5.0 },
+        { "type": "Invulnerability", "duration": 3 },
+        { "type": "Cleanse", "target": "All" }
+      ],
+      "levels": [
+        { "requiredUnitLevel": 9, "healMultiplier": 5.0, "cooldown": 60.0 }
+      ]
+    }
+  ]
+}

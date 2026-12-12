@@ -1,0 +1,140 @@
+[gd_scene load_steps=2 format=3 uid://uid_item_collection_ui]
+
+[ext_resource type="Script" path="res://src/UI/Components/ItemCollectionUI.cs" id="1_item_collection_ui"]
+
+[node name="ItemCollectionUI" type="Control"]
+script = ExtResource("1_item_collection_ui")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="FilterTabs" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 10
+size = Vector2(1280, 40)
+theme_override_constants/h_separation = 5
+
+[node name="SearchBox" type="LineEdit" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 1000
+offset_top = 10
+size = Vector2(260, 35)
+placeholder_text = "아이템 검색..."
+theme_override_font_sizes/font = 14
+
+[node name="GridScroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 10
+offset_top = 60
+offset_right = -10
+offset_bottom = -300
+
+[node name="ItemGrid" type="GridContainer" parent="GridScroll"]
+layout_mode = 3
+anchors_preset = 15
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="DetailPanel" type="Panel" parent="."]
+layout_mode = 2
+anchors_preset = 8
+offset_top = -280
+offset_right = -10
+offset_bottom = -10
+size = Vector2(350, 270)
+visible = false
+
+[node name="PanelStyle" type="StyleBoxFlat" parent="DetailPanel/theme_override_styleboxes/panel"]
+bg_color = Color(0.1, 0.1, 0.15, 0.95)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.3, 0.3, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="DetailIcon" type="TextureRect" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 1
+offset_left = 15
+offset_top = 15
+size = Vector2(80, 80)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="DetailName" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 105
+offset_top = 15
+size = Vector2(230, 30)
+theme_override_font_sizes/font = 18
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="DetailType" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 105
+offset_top = 45
+size = Vector2(100, 25)
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.8, 1, 1)
+horizontal_alignment = 0
+
+[node name="DetailRarity" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 210
+offset_top = 45
+size = Vector2(125, 25)
+theme_override_font_sizes/font = 14
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DetailStats" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 15
+offset_top = 80
+size = Vector2(320, 80)
+theme_override_font_sizes/font = 11
+custom_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+horizontal_alignment = 0
+autowrap_mode = 1
+
+[node name="DetailSetBonus" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 15
+offset_top = 165
+size = Vector2(320, 20)
+theme_override_font_sizes/font = 11
+custom_colors/font_color = Color(0.5, 1, 0.5, 1)
+horizontal_alignment = 0
+
+[node name="DetailDescription" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 15
+offset_top = 190
+size = Vector2(320, 60)
+theme_override_font_sizes/font = 10
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+horizontal_alignment = 0
+autowrap_mode = 1
+
+[node name="OwnedCountLabel" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 15
+offset_top = 255
+size = Vector2(320, 20)
+theme_override_font_sizes/font = 12
+horizontal_alignment = 0

@@ -1,0 +1,84 @@
+[gd_scene load_steps=3 format=3 uid://uid_unit_slot]
+
+[ext_resource type="Script" path="res://src/UI/Components/UnitSlot.cs" id="1_unit_slot"]
+
+[node name="UnitSlot" type="Control"]
+script = ExtResource("1_unit_slot")
+layout_mode = 3
+anchors_preset = 15
+custom_minimum_size = Vector2(120, 120)
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 3
+anchors_preset = 15
+panel_offset = Vector2(4, 4)
+theme_override_styles/panel = SubResource("1_panel_style")
+
+[node name="UnitIcon" type="TextureRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+offset_left = 10
+offset_top = 10
+offset_right = -10
+offset_bottom = -50
+stretch_mode = 2
+
+[node name="UnitInfo" type="VBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 3
+offset_top = 80
+size = Vector2(120, 30)
+theme_override_constants/v_separation = 2
+
+[node name="UnitName" type="Label" parent="UnitInfo"]
+text = ""
+horizontal_alignment = 1
+font_size = 14
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="UnitLevel" type="Label" parent="UnitInfo"]
+text = ""
+horizontal_alignment = 1
+font_size = 12
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="HPBar" type="ProgressBar" parent="."]
+layout_mode = 2
+anchors_preset = 3
+offset_top = 110
+size = Vector2(110, 8)
+min_value = 0
+max_value = 100
+value = 100
+
+[node name="StarContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 12
+offset_top = 4
+size = Vector2(112, 16)
+alignment = 1
+theme_override_constants/h_separation = 1
+
+[node name="HighlightRect" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(1, 1, 0.3, 0.3)
+visible = false
+
+[node name="SynergyGlow" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(1, 0.9, 0.3, 0.4)
+visible = false
+
+[sub_resource type="StyleBoxFlat" id="1_panel_style"]
+bg_color = Color(0.15, 0.15, 0.18, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.3, 0.3, 0.35, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8

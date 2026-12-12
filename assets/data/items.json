@@ -1,0 +1,485 @@
+{
+  "items": [
+    {
+      "id": "item_iron_sword",
+      "displayName": "철검",
+      "description": "평범한 철로 만든 검. 공격력이 상승한다.",
+      "rarity": "Common",
+      "itemType": "Weapon",
+      "iconPath": "res://assets/items/iron_sword.png",
+      "stats": {
+        "atk": 10,
+        "atkSpeed": 0.1
+      },
+      "price": 50,
+      "maxStack": 1,
+      "equipSlot": "Weapon",
+      "tags": ["physical", "basic"]
+    },
+    {
+      "id": "item_steel_sword",
+      "displayName": "강철 검",
+      "description": "잘 벼려진 강철 검. 무겁지만 강력하다.",
+      "rarity": "Uncommon",
+      "itemType": "Weapon",
+      "iconPath": "res://assets/items/steel_sword.png",
+      "stats": {
+        "atk": 25,
+        "atkSpeed": 0.05,
+        "critChance": 0.05
+      },
+      "price": 150,
+      "maxStack": 1,
+      "equipSlot": "Weapon",
+      "tags": ["physical", "quality"]
+    },
+    {
+      "id": "item_mithril_blade",
+      "displayName": "미스릴 블레이드",
+      "description": "가벼우면서도 단단한 미스릴로 만든 검.",
+      "rarity": "Rare",
+      "itemType": "Weapon",
+      "iconPath": "res://assets/items/mithril_blade.png",
+      "stats": {
+        "atk": 45,
+        "atkSpeed": 0.2,
+        "critChance": 0.1,
+        "critDamage": 0.2
+      },
+      "price": 400,
+      "maxStack": 1,
+      "equipSlot": "Weapon",
+      "tags": ["physical", "magic", "rare"]
+    },
+    {
+      "id": "item_excalibur",
+      "displayName": "엑스칼리버",
+      "description": "전설의 성검. 신성한 힘이 깃들어 있다.",
+      "rarity": "Legendary",
+      "itemType": "Weapon",
+      "iconPath": "res://assets/items/excalibur.png",
+      "stats": {
+        "atk": 80,
+        "atkSpeed": 0.15,
+        "critChance": 0.15,
+        "critDamage": 0.5,
+        "armorPen": 20
+      },
+      "uniqueEffect": "holy_strike",
+      "price": 2000,
+      "maxStack": 1,
+      "equipSlot": "Weapon",
+      "tags": ["physical", "holy", "legendary", "unique"]
+    },
+    {
+      "id": "item_wooden_staff",
+      "displayName": "나무 지팡이",
+      "description": "마법사의 입문용 지팡이. 마법력이 약간 상승한다.",
+      "rarity": "Common",
+      "itemType": "Weapon",
+      "iconPath": "res://assets/items/wooden_staff.png",
+      "stats": {
+        "spellPower": 10,
+        "manaRegen": 2
+      },
+      "price": 50,
+      "maxStack": 1,
+      "equipSlot": "Weapon",
+      "tags": ["magic", "basic"]
+    },
+    {
+      "id": "item_archmage_staff",
+      "displayName": "대마법사의 지팡이",
+      "description": "고위 마법사가 사용하던 지팡이. 강력한 마력이 담겨 있다.",
+      "rarity": "Epic",
+      "itemType": "Weapon",
+      "iconPath": "res://assets/items/archmage_staff.png",
+      "stats": {
+        "spellPower": 60,
+        "manaRegen": 10,
+        "cooldownReduction": 0.15,
+        "magicPen": 15
+      },
+      "uniqueEffect": "arcane_surge",
+      "price": 1000,
+      "maxStack": 1,
+      "equipSlot": "Weapon",
+      "tags": ["magic", "epic", "unique"]
+    },
+    {
+      "id": "item_leather_armor",
+      "displayName": "가죽 갑옷",
+      "description": "가볍고 편안한 가죽 갑옷. 기본적인 방어를 제공한다.",
+      "rarity": "Common",
+      "itemType": "Armor",
+      "iconPath": "res://assets/items/leather_armor.png",
+      "stats": {
+        "armor": 8,
+        "maxHP": 20
+      },
+      "price": 50,
+      "maxStack": 1,
+      "equipSlot": "Armor",
+      "tags": ["physical", "basic"]
+    },
+    {
+      "id": "item_chainmail",
+      "displayName": "사슬 갑옷",
+      "description": "금속 고리로 엮은 갑옷. 베기 공격에 강하다.",
+      "rarity": "Uncommon",
+      "itemType": "Armor",
+      "iconPath": "res://assets/items/chainmail.png",
+      "stats": {
+        "armor": 20,
+        "maxHP": 50,
+        "physicalReduction": 0.05
+      },
+      "price": 150,
+      "maxStack": 1,
+      "equipSlot": "Armor",
+      "tags": ["physical", "quality"]
+    },
+    {
+      "id": "item_plate_armor",
+      "displayName": "판금 갑옷",
+      "description": "두꺼운 금속판으로 만든 무거운 갑옷. 최상급 방어력.",
+      "rarity": "Rare",
+      "itemType": "Armor",
+      "iconPath": "res://assets/items/plate_armor.png",
+      "stats": {
+        "armor": 40,
+        "maxHP": 100,
+        "physicalReduction": 0.1,
+        "moveSpeed": -0.5
+      },
+      "price": 400,
+      "maxStack": 1,
+      "equipSlot": "Armor",
+      "tags": ["physical", "heavy", "rare"]
+    },
+    {
+      "id": "item_dragon_scale",
+      "displayName": "용 비늘 갑옷",
+      "description": "고룡의 비늘로 만든 전설의 갑옷. 화염에 면역에 가깝다.",
+      "rarity": "Legendary",
+      "itemType": "Armor",
+      "iconPath": "res://assets/items/dragon_scale.png",
+      "stats": {
+        "armor": 60,
+        "maxHP": 200,
+        "magicResist": 40,
+        "fireResist": 0.5,
+        "physicalReduction": 0.15
+      },
+      "uniqueEffect": "dragon_skin",
+      "price": 2000,
+      "maxStack": 1,
+      "equipSlot": "Armor",
+      "tags": ["physical", "magic", "fire", "legendary", "unique"]
+    },
+    {
+      "id": "item_cloak_shadows",
+      "displayName": "그림자 망토",
+      "description": "어둠에 녹아드는 망토. 회피와 치명타가 상승한다.",
+      "rarity": "Epic",
+      "itemType": "Armor",
+      "iconPath": "res://assets/items/cloak_shadows.png",
+      "stats": {
+        "armor": 15,
+        "maxHP": 50,
+        "dodgeChance": 0.15,
+        "critChance": 0.1,
+        "moveSpeed": 1.0
+      },
+      "uniqueEffect": "shadow_step",
+      "price": 1000,
+      "maxStack": 1,
+      "equipSlot": "Armor",
+      "tags": ["physical", "shadow", "epic", "unique"]
+    },
+    {
+      "id": "item_hp_potion_small",
+      "displayName": "작은 체력 포션",
+      "description": "HP를 50 회복한다.",
+      "rarity": "Common",
+      "itemType": "Consumable",
+      "iconPath": "res://assets/items/hp_potion_small.png",
+      "stats": {
+        "healHP": 50
+      },
+      "price": 10,
+      "maxStack": 99,
+      "equipSlot": "None",
+      "tags": ["heal", "consumable", "basic"]
+    },
+    {
+      "id": "item_hp_potion_medium",
+      "displayName": "중형 체력 포션",
+      "description": "HP를 150 회복한다.",
+      "rarity": "Uncommon",
+      "itemType": "Consumable",
+      "iconPath": "res://assets/items/hp_potion_medium.png",
+      "stats": {
+        "healHP": 150
+      },
+      "price": 30,
+      "maxStack": 99,
+      "equipSlot": "None",
+      "tags": ["heal", "consumable"]
+    },
+    {
+      "id": "item_hp_potion_large",
+      "displayName": "대형 체력 포션",
+      "description": "HP를 400 회복한다.",
+      "rarity": "Rare",
+      "itemType": "Consumable",
+      "iconPath": "res://assets/items/hp_potion_large.png",
+      "stats": {
+        "healHP": 400
+      },
+      "price": 100,
+      "maxStack": 99,
+      "equipSlot": "None",
+      "tags": ["heal", "consumable", "rare"]
+    },
+    {
+      "id": "item_mp_potion_small",
+      "displayName": "작은 마나 포션",
+      "description": "마나를 30 회복한다.",
+      "rarity": "Common",
+      "itemType": "Consumable",
+      "iconPath": "res://assets/items/mp_potion_small.png",
+      "stats": {
+        "healMP": 30
+      },
+      "price": 15,
+      "maxStack": 99,
+      "equipSlot": "None",
+      "tags": ["mana", "consumable", "basic"]
+    },
+    {
+      "id": "item_scroll_identify",
+      "displayName": "감정의 두루마리",
+      "description": "미확인 아이템의 정체를 밝혀준다.",
+      "rarity": "Uncommon",
+      "itemType": "Consumable",
+      "iconPath": "res://assets/items/scroll_identify.png",
+      "stats": {},
+      "price": 50,
+      "maxStack": 20,
+      "equipSlot": "None",
+      "tags": ["utility", "consumable"]
+    },
+    {
+      "id": "item_scroll_teleport",
+      "displayName": "순간이동 두루마리",
+      "description": "사용 시 무작위 위치로 순간이동한다.",
+      "rarity": "Rare",
+      "itemType": "Consumable",
+      "iconPath": "res://assets/items/scroll_teleport.png",
+      "stats": {},
+      "price": 200,
+      "maxStack": 10,
+      "equipSlot": "None",
+      "tags": ["utility", "movement", "consumable", "rare"]
+    },
+    {
+      "id": "item_ring_power",
+      "displayName": "힘의 반지",
+      "description": "착용자의 근력을 강화한다.",
+      "rarity": "Uncommon",
+      "itemType": "Accessory",
+      "iconPath": "res://assets/items/ring_power.png",
+      "stats": {
+        "atk": 15,
+        "maxHP": 30
+      },
+      "price": 200,
+      "maxStack": 1,
+      "equipSlot": "Accessory",
+      "tags": ["physical", "stat"]
+    },
+    {
+      "id": "item_ring_wisdom",
+      "displayName": "지혜의 반지",
+      "description": "마법력과 마나 재생을 증가시킨다.",
+      "rarity": "Uncommon",
+      "itemType": "Accessory",
+      "iconPath": "res://assets/items/ring_wisdom.png",
+      "stats": {
+        "spellPower": 15,
+        "manaRegen": 5,
+        "magicResist": 10
+      },
+      "price": 200,
+      "maxStack": 1,
+      "equipSlot": "Accessory",
+      "tags": ["magic", "stat"]
+    },
+    {
+      "id": "item_ring_evasion",
+      "displayName": "회피의 반지",
+      "description": "공격을 피할 확률을 높여준다.",
+      "rarity": "Rare",
+      "itemType": "Accessory",
+      "iconPath": "res://assets/items/ring_evasion.png",
+      "stats": {
+        "dodgeChance": 0.1,
+        "moveSpeed": 0.5,
+        "critChance": 0.05
+      },
+      "price": 500,
+      "maxStack": 1,
+      "equipSlot": "Accessory",
+      "tags": ["physical", "evasion", "rare"]
+    },
+    {
+      "id": "item_amulet_life",
+      "displayName": "생명의 아뮬렛",
+      "description": "생명력을 크게 증가시키고 재생력을 부여한다.",
+      "rarity": "Epic",
+      "itemType": "Accessory",
+      "iconPath": "res://assets/items/amulet_life.png",
+      "stats": {
+        "maxHP": 200,
+        "hpRegen": 10,
+        "armor": 10,
+        "magicResist": 10
+      },
+      "uniqueEffect": "second_wind",
+      "price": 1500,
+      "maxStack": 1,
+      "equipSlot": "Accessory",
+      "tags": ["survival", "epic", "unique"]
+    },
+    {
+      "id": "item_boots_speed",
+      "displayName": "신속의 장화",
+      "description": "이동 속도와 공격 속도를 증가시킨다.",
+      "rarity": "Uncommon",
+      "itemType": "Accessory",
+      "iconPath": "res://assets/items/boots_speed.png",
+      "stats": {
+        "moveSpeed": 1.5,
+        "atkSpeed": 0.15,
+        "dodgeChance": 0.05
+      },
+      "price": 250,
+      "maxStack": 1,
+      "equipSlot": "Accessory",
+      "tags": ["speed", "utility"]
+    },
+    {
+      "id": "item_orb_fire",
+      "displayName": "화염의 구슬",
+      "description": "불꽃이 타오르는 구슬. 화염 마법을 강화한다.",
+      "rarity": "Rare",
+      "itemType": "Accessory",
+      "iconPath": "res://assets/items/orb_fire.png",
+      "stats": {
+        "spellPower": 20,
+        "fireDamage": 0.25,
+        "fireResist": 20
+      },
+      "uniqueEffect": "burning_aura",
+      "price": 600,
+      "maxStack": 1,
+      "equipSlot": "Accessory",
+      "tags": ["fire", "magic", "rare", "unique"]
+    },
+    {
+      "id": "item_banner_war",
+      "displayName": "전쟁의 깃발",
+      "description": "아군 전체의 사기를 북돋는다. 전사 계열 버프.",
+      "rarity": "Epic",
+      "itemType": "Accessory",
+      "iconPath": "res://assets/items/banner_war.png",
+      "stats": {
+        "atk": 30,
+        "atkSpeed": 0.1,
+        "armor": 15,
+        "maxHP": 100
+      },
+      "uniqueEffect": "war_cry",
+      "price": 1200,
+      "maxStack": 1,
+      "equipSlot": "Accessory",
+      "tags": ["warrior", "team_buff", "epic", "unique"]
+    },
+    {
+      "id": "item_tome_knowledge",
+      "displayName": "지식의 서",
+      "description": "경험치 획득량과 레벨업 속도를 증가시킨다.",
+      "rarity": "Rare",
+      "itemType": "Accessory",
+      "iconPath": "res://assets/items/tome_knowledge.png",
+      "stats": {
+        "expGain": 0.25,
+        "spellPower": 10,
+        "cooldownReduction": 0.1
+      },
+      "price": 800,
+      "maxStack": 1,
+      "equipSlot": "Accessory",
+      "tags": ["exp", "magic", "rare"]
+    },
+    {
+      "id": "item_gold_magnet",
+      "displayName": "황금 자석",
+      "description": "골드 획득량을 증가시킨다.",
+      "rarity": "Uncommon",
+      "itemType": "Accessory",
+      "iconPath": "res://assets/items/gold_magnet.png",
+      "stats": {
+        "goldGain": 0.3
+      },
+      "price": 300,
+      "maxStack": 1,
+      "equipSlot": "Accessory",
+      "tags": ["economy", "utility"]
+    },
+    {
+      "id": "item_lucky_coin",
+      "displayName": "행운의 동전",
+      "description": "치명타 확률과 아이템 드랍률을 약간 증가시킨다.",
+      "rarity": "Rare",
+      "itemType": "Accessory",
+      "iconPath": "res://assets/items/lucky_coin.png",
+      "stats": {
+        "critChance": 0.08,
+        "critDamage": 0.2,
+        "dropRate": 0.15
+      },
+      "price": 700,
+      "maxStack": 1,
+      "equipSlot": "Accessory",
+      "tags": ["luck", "rare"]
+    },
+    {
+      "id": "item_core_essence",
+      "displayName": "정수의 핵",
+      "description": "고대 정수가 응축된 핵. 영구 능력치 상승에 사용.",
+      "rarity": "Legendary",
+      "itemType": "Material",
+      "iconPath": "res://assets/items/core_essence.png",
+      "stats": {},
+      "price": 5000,
+      "maxStack": 10,
+      "equipSlot": "None",
+      "tags": ["material", "essence", "legendary", "upgrade"]
+    },
+    {
+      "id": "item_star_dust",
+      "displayName": "별의 가루",
+      "description": "별에서 떨어진 가루. 유닛 별 승급에 필요.",
+      "rarity": "Epic",
+      "itemType": "Material",
+      "iconPath": "res://assets/items/star_dust.png",
+      "stats": {},
+      "price": 1000,
+      "maxStack": 50,
+      "equipSlot": "None",
+      "tags": ["material", "star_upgrade", "epic"]
+    }
+  ]
+}

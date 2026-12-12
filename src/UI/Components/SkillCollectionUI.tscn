@@ -1,0 +1,149 @@
+[gd_scene load_steps=3 format=3 uid://uid_skill_collection_ui]
+
+[ext_resource type="Script" path="res://src/UI/Components/SkillCollectionUI.cs" id="1_skill_collection_ui"]
+[ext_resource type="Texture2D" path="res://assets/ui/default_icon.png" id="2_default_icon"]
+
+[node name="SkillCollectionUI" type="Control"]
+script = ExtResource("1_skill_collection_ui")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.05, 0.05, 0.07, 1)
+
+[node name="FilterTabs" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 15
+size = Vector2(1040, 40)
+theme_override_constants/h_separation = 5
+
+[node name="SearchBox" type="LineEdit" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 10
+offset_top = 65
+size = Vector2(1060, 35)
+placeholder_text = "스킬 검색..."
+theme_override_font_sizes/font = 16
+
+[node name="GridScroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 10
+offset_top = 110
+offset_right = -370
+offset_bottom = -10
+scroll_deadzone = 40
+
+[node name="SkillGrid" type="GridContainer" parent="GridScroll"]
+layout_mode = 0
+anchors_preset = 9
+size = Vector2(660, 800)
+columns = 5
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+
+[node name="DetailPanel" type="Panel" parent="."]
+layout_mode = 2
+anchors_preset = 4
+offset_left = -350
+offset_top = 110
+size = Vector2(350, 600)
+offset_bottom = -10
+visible = false
+theme_override_styles/panel = StyleBoxFlat {
+bg_color = Color(0.1, 0.1, 0.15, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.3, 0.5, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+}
+
+[node name="DetailIcon" type="TextureRect" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 20
+size = Vector2(80, 80)
+texture = ExtResource("2_default_icon")
+
+[node name="DetailName" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 110
+size = Vector2(310, 35)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+autowrap_mode = 1
+
+[node name="DetailType" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 150
+size = Vector2(310, 25)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.3, 0.7, 1, 1)
+
+[node name="DetailRarity" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 180
+size = Vector2(310, 25)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="DetailDescription" type="RichTextLabel" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 15
+offset_top = 220
+offset_right = -15
+offset_bottom = 100
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+bbcode_enabled = true
+autowrap_mode = 1
+
+[node name="DetailScaling" type="RichTextLabel" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 15
+offset_top = 300
+offset_right = -15
+offset_bottom = -80
+horizontal_alignment = 1
+theme_override_font_sizes/font = 13
+custom_colors/font_color = Color(0.6, 0.9, 0.6, 1)
+bbcode_enabled = true
+autowrap_mode = 1
+
+[node name="OwnedLevelLabel" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 3
+offset_left = 15
+offset_bottom = -60
+size = Vector2(320, 25)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.3, 1, 0.5, 1)
+
+[node name="BtnUpgrade" type="Button" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 3
+offset_left = 50
+offset_bottom = -20
+size = Vector2(250, 40)
+theme_override_font_sizes/font = 16
+text = "업그레이드 (100 에센스)"
+visible = false

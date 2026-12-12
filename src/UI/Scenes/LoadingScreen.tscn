@@ -1,0 +1,108 @@
+[gd_scene load_steps=2 format=3 uid://uid_loading_screen]
+
+[ext_resource type="Script" path="res://src/UI/Scenes/LoadingScreen.cs" id="1_loading_screen"]
+
+[node name="LoadingScreen" type="Control"]
+script = ExtResource("1_loading_screen")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.05, 0.05, 0.07, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 3
+anchors_preset = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+alignment = 2
+theme_override_constants/v_separation = 20
+
+[node name="GameTitle" type="Label" parent="CenterContainer/VBoxContainer"]
+text = "TimeKiller"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 48
+custom_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer"]
+text = "Auto-Battler Roguelite"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(400, 20)
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+
+[node name="ProgressLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+text = "로딩 중... 0%"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 16
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="TipPanel" type="Panel" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(400, 80)
+
+[node name="PanelStyle" type="StyleBoxFlat" parent="CenterContainer/VBoxContainer/TipPanel/theme_override_styleboxes/panel"]
+bg_color = Color(0.1, 0.1, 0.15, 0.8)
+border_width_top = 1
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.3, 0.3, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="TipIcon" type="Label" parent="CenterContainer/VBoxContainer/TipPanel"]
+layout_mode = 2
+anchors_preset = 1
+offset_left = 15
+offset_top = 15
+size = Vector2(30, 30)
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font = 24
+text = "💡"
+
+[node name="TipLabel" type="Label" parent="CenterContainer/VBoxContainer/TipPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 55
+offset_top = 10
+offset_right = -10
+size = Vector2(335, 60)
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.9, 0.9, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 1
+text = "팁: 같은 유닛 3개를 합치면 레벨이 올라갑니다!"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/animation = {
+"length": 2.0,
+"loop": true,
+"step": 0.1,
+"tracks": [
+{
+"type": "value",
+"path": NodePath("ProgressBar:modulate:a"),
+"interp": 1,
+"loop_wrap": true,
+"imported": false,
+"enabled": true,
+"keys": {
+"times": [0, 1, 2],
+"transitions": [1, 1, 1],
+"update": 0,
+"values": [1, 0.5, 1]
+}
+}
+]
+}

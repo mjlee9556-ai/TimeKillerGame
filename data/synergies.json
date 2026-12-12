@@ -1,0 +1,885 @@
+{
+  "synergies": [
+    {
+      "id": "synergy_human",
+      "displayName": "인류의 결속",
+      "description": "인간 유닛들이 서로를 신뢰하며 싸운다.",
+      "iconPath": "res://assets/synergies/human.png",
+      "type": "Race",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "maxHP": 0.15,
+            "atk": 0.1,
+            "armor": 3,
+            "magicResist": 3
+          },
+          "description": "인간 2명: HP +15%, 공격력 +10%, 방어력/마법저항 +3"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "maxHP": 0.3,
+            "atk": 0.2,
+            "armor": 8,
+            "magicResist": 8,
+            "hpRegen": 2
+          },
+          "description": "인간 4명: HP +30%, 공격력 +20%, 방어력/마법저항 +8, 초당 HP 회복 +2"
+        },
+        {
+          "tier": 3,
+          "requiredCount": 6,
+          "bonuses": {
+            "maxHP": 0.5,
+            "atk": 0.35,
+            "armor": 15,
+            "magicResist": 15,
+            "hpRegen": 5,
+            "healReceived": 0.25
+          },
+          "description": "인간 6명: HP +50%, 공격력 +35%, 방어력/마법저항 +15, 초당 HP 회복 +5, 받는 치유 +25%"
+        }
+      ]
+    },
+    {
+      "id": "synergy_elf",
+      "displayName": "숲의 가호",
+      "description": "엘프들은 자연의 힘을 빌려 싸운다.",
+      "iconPath": "res://assets/synergies/elf.png",
+      "type": "Race",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "dodgeChance": 0.1,
+            "moveSpeed": 0.5,
+            "spellPower": 0.1
+          },
+          "description": "엘프 2명: 회피 +10%, 이동속도 +0.5, 주문력 +10%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "dodgeChance": 0.2,
+            "moveSpeed": 1.0,
+            "spellPower": 0.25,
+            "hpRegen": 3,
+            "manaRegen": 5
+          },
+          "description": "엘프 4명: 회피 +20%, 이동속도 +1.0, 주문력 +25%, HP/마나 회복 +3/5"
+        },
+        {
+          "tier": 3,
+          "requiredCount": 6,
+          "bonuses": {
+            "dodgeChance": 0.3,
+            "moveSpeed": 1.5,
+            "spellPower": 0.4,
+            "hpRegen": 6,
+            "manaRegen": 10,
+            "natureDamage": 0.3
+          },
+          "description": "엘프 6명: 회피 +30%, 이동속도 +1.5, 주문력 +40%, HP/마나 회복 +6/10, 자연 피해 +30%"
+        }
+      ]
+    },
+    {
+      "id": "synergy_beast",
+      "displayName": "야성의 본능",
+      "description": "짐승들은 본능적으로 서로를 돕는다.",
+      "iconPath": "res://assets/synergies/beast.png",
+      "type": "Race",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "atkSpeed": 0.15,
+            "critChance": 0.05,
+            "moveSpeed": 0.5
+          },
+          "description": "짐승 2명: 공격속도 +15%, 치명타 +5%, 이동속도 +0.5"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "atkSpeed": 0.3,
+            "critChance": 0.1,
+            "moveSpeed": 1.0,
+            "maxHP": 0.2,
+            "lifesteal": 0.1
+          },
+          "description": "짐승 4명: 공격속도 +30%, 치명타 +10%, 이동속도 +1.0, HP +20%, 흡혈 +10%"
+        },
+        {
+          "tier": 3,
+          "requiredCount": 6,
+          "bonuses": {
+            "atkSpeed": 0.5,
+            "critChance": 0.15,
+            "moveSpeed": 1.5,
+            "maxHP": 0.35,
+            "lifesteal": 0.2,
+            "feralRage": true
+          },
+          "description": "짐승 6명: 공격속도 +50%, 치명타 +15%, 이동속도 +1.5, HP +35%, 흡혈 +20%, 광폭화 발동"
+        }
+      ]
+    },
+    {
+      "id": "synergy_undead",
+      "displayName": "죽음의 군세",
+      "description": "언데드들은 죽음의 힘으로 강해진다.",
+      "iconPath": "res://assets/synergies/undead.png",
+      "type": "Race",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "magicResist": 15,
+            "poisonImmune": true,
+            "hpRegen": -2
+          },
+          "description": "언데드 2명: 마법저항 +15, 독 면역, HP 회복 -2"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "magicResist": 30,
+            "poisonImmune": true,
+            "hpRegen": 0,
+            "lifeSteal": 0.15,
+            "onKillRaiseSkeleton": 0.2
+          },
+          "description": "언데드 4명: 마법저항 +30, 독 면역, 흡혈 +15%, 처치 시 20% 확률로 해골 소환"
+        },
+        {
+          "tier": 3,
+          "requiredCount": 6,
+          "bonuses": {
+            "magicResist": 50,
+            "poisonImmune": true,
+            "hpRegen": 5,
+            "lifeSteal": 0.25,
+            "onKillRaiseSkeleton": 0.4,
+            "deathImmunity": 1
+          },
+          "description": "언데드 6명: 마법저항 +50, 독 면역, HP 회복 +5, 흡혈 +25%, 처치 시 40% 해골 소환, 전투당 1회 사망 무시"
+        }
+      ]
+    },
+    {
+      "id": "synergy_dragon",
+      "displayName": "용의 위엄",
+      "description": "용족의 압도적인 존재감.",
+      "iconPath": "res://assets/synergies/dragon.png",
+      "type": "Race",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 1,
+          "bonuses": {
+            "maxHP": 0.3,
+            "armor": 20,
+            "magicResist": 20,
+            "fireResist": 0.5
+          },
+          "description": "용 1명: HP +30%, 방어력/마법저항 +20, 화염 저항 +50%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 2,
+          "bonuses": {
+            "maxHP": 0.5,
+            "armor": 40,
+            "magicResist": 40,
+            "fireResist": 0.75,
+            "atk": 0.3,
+            "terrorAura": true
+          },
+          "description": "용 2명: HP +50%, 방어력/마법저항 +40, 화염 저항 +75%, 공격력 +30%, 공포 오라"
+        }
+      ]
+    },
+    {
+      "id": "synergy_elemental",
+      "displayName": "원소의 공명",
+      "description": "원소 존재들이 서로 공명하며 힘을 나눈다.",
+      "iconPath": "res://assets/synergies/elemental.png",
+      "type": "Race",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "spellPower": 0.2,
+            "magicResist": 15,
+            "elementalDamage": 0.15
+          },
+          "description": "원소 2명: 주문력 +20%, 마법저항 +15, 원소 피해 +15%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "spellPower": 0.4,
+            "magicResist": 30,
+            "elementalDamage": 0.3,
+            "manaRegen": 8,
+            "cooldownReduction": 0.1
+          },
+          "description": "원소 4명: 주문력 +40%, 마법저항 +30, 원소 피해 +30%, 마나 회복 +8, 쿨타임 -10%"
+        }
+      ]
+    },
+    {
+      "id": "synergy_warrior",
+      "displayName": "전사의 긍지",
+      "description": "전사들은 전장에서 서로를 지킨다.",
+      "iconPath": "res://assets/synergies/warrior.png",
+      "type": "Class",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "armor": 10,
+            "maxHP": 0.15
+          },
+          "description": "전사 2명: 방어력 +10, HP +15%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "armor": 25,
+            "maxHP": 0.3,
+            "physicalReduction": 0.1,
+            "tauntDuration": 1.5
+          },
+          "description": "전사 4명: 방어력 +25, HP +30%, 물리 피해 감소 +10%, 도발 지속시간 +1.5초"
+        },
+        {
+          "tier": 3,
+          "requiredCount": 6,
+          "bonuses": {
+            "armor": 45,
+            "maxHP": 0.5,
+            "physicalReduction": 0.2,
+            "tauntDuration": 3.0,
+            "counterAttack": 0.3
+          },
+          "description": "전사 6명: 방어력 +45, HP +50%, 물리 피해 감소 +20%, 도발 지속시간 +3초, 반격 30% 확률"
+        }
+      ]
+    },
+    {
+      "id": "synergy_ranger",
+      "displayName": "정예 궁수단",
+      "description": "궁수들은 집중 사격으로 적을 압도한다.",
+      "iconPath": "res://assets/synergies/ranger.png",
+      "type": "Class",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "atkSpeed": 0.2,
+            "attackRange": 0.5
+          },
+          "description": "궁수 2명: 공격속도 +20%, 사거리 +0.5"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "atkSpeed": 0.4,
+            "attackRange": 1.0,
+            "critChance": 0.1,
+            "pierceCount": 1
+          },
+          "description": "궁수 4명: 공격속도 +40%, 사거리 +1.0, 치명타 +10%, 관통 +1"
+        },
+        {
+          "tier": 3,
+          "requiredCount": 6,
+          "bonuses": {
+            "atkSpeed": 0.6,
+            "attackRange": 1.5,
+            "critChance": 0.2,
+            "pierceCount": 2,
+            "multishotChance": 0.25
+          },
+          "description": "궁수 6명: 공격속도 +60%, 사거리 +1.5, 치명타 +20%, 관통 +2, 연사 25% 확률"
+        }
+      ]
+    },
+    {
+      "id": "synergy_mage",
+      "displayName": "마법사 협회",
+      "description": "마법사들의 주문이 서로 공명한다.",
+      "iconPath": "res://assets/synergies/mage.png",
+      "type": "Class",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "spellPower": 0.2,
+            "manaRegen": 5
+          },
+          "description": "마법사 2명: 주문력 +20%, 마나 회복 +5"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "spellPower": 0.4,
+            "manaRegen": 12,
+            "cooldownReduction": 0.15,
+            "magicPen": 15
+          },
+          "description": "마법사 4명: 주문력 +40%, 마나 회복 +12, 쿨타임 -15%, 마법 관통 +15"
+        },
+        {
+          "tier": 3,
+          "requiredCount": 6,
+          "bonuses": {
+            "spellPower": 0.6,
+            "manaRegen": 20,
+            "cooldownReduction": 0.25,
+            "magicPen": 30,
+            "spellEcho": 0.2
+          },
+          "description": "마법사 6명: 주문력 +60%, 마나 회복 +20, 쿨타임 -25%, 마법 관통 +30, 주문 메아리 20%"
+        }
+      ]
+    },
+    {
+      "id": "synergy_rogue",
+      "displayName": "그림자 길드",
+      "description": "도적들은 그림자에서 치명타를 노린다.",
+      "iconPath": "res://assets/synergies/rogue.png",
+      "type": "Class",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "critChance": 0.1,
+            "critDamage": 0.25,
+            "dodgeChance": 0.05
+          },
+          "description": "도적 2명: 치명타 +10%, 치명타 피해 +25%, 회피 +5%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "critChance": 0.2,
+            "critDamage": 0.5,
+            "dodgeChance": 0.1,
+            "firstStrike": true,
+            "poisonOnHit": 0.15
+          },
+          "description": "도적 4명: 치명타 +20%, 치명타 피해 +50%, 회피 +10%, 선제공격, 독 15% 확률"
+        },
+        {
+          "tier": 3,
+          "requiredCount": 6,
+          "bonuses": {
+            "critChance": 0.3,
+            "critDamage": 0.75,
+            "dodgeChance": 0.15,
+            "firstStrike": true,
+            "poisonOnHit": 0.3,
+            "assassinate": 0.1
+          },
+          "description": "도적 6명: 치명타 +30%, 치명타 피해 +75%, 회피 +15%, 선제공격, 독 30% 확률, 처형 10% 확률"
+        }
+      ]
+    },
+    {
+      "id": "synergy_support",
+      "displayName": "수호자의 축복",
+      "description": "지원형 유닛들이 아군을 강화한다.",
+      "iconPath": "res://assets/synergies/support.png",
+      "type": "Class",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "healPower": 0.25,
+            "shieldPower": 0.25,
+            "buffDuration": 0.2
+          },
+          "description": "지원 2명: 치유/보호막 +25%, 버프 지속시간 +20%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "healPower": 0.5,
+            "shieldPower": 0.5,
+            "buffDuration": 0.4,
+            "aoeHealRadius": 2.0,
+            "cleanseInterval": 5.0
+          },
+          "description": "지원 4명: 치유/보호막 +50%, 버프 지속시간 +40%, 범위 치유 반경 +2, 5초마다 정화"
+        }
+      ]
+    },
+    {
+      "id": "synergy_knight",
+      "displayName": "기사단의 명예",
+      "description": "기사들은 명예를 걸고 싸운다.",
+      "iconPath": "res://assets/synergies/knight.png",
+      "type": "Class",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "armor": 15,
+            "magicResist": 15,
+            "blockChance": 0.15
+          },
+          "description": "기사 2명: 방어력/마법저항 +15, 막기 +15%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "armor": 35,
+            "magicResist": 35,
+            "blockChance": 0.3,
+            "blockAmount": 0.5,
+            "guardianAura": true
+          },
+          "description": "기사 4명: 방어력/마법저항 +35, 막기 +30%, 막기량 50%, 수호 오라"
+        }
+      ]
+    },
+    {
+      "id": "synergy_assassin",
+      "displayName": "암살자의 표적",
+      "description": "암살자들은 약점을 꿰뚫는다.",
+      "iconPath": "res://assets/synergies/assassin.png",
+      "type": "Class",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "critChance": 0.15,
+            "armorPen": 10,
+            "moveSpeed": 0.5
+          },
+          "description": "암살자 2명: 치명타 +15%, 방어 관통 +10, 이동속도 +0.5"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "critChance": 0.3,
+            "armorPen": 25,
+            "moveSpeed": 1.0,
+            "trueDamage": 0.15,
+            "stealthOnKill": 1.0
+          },
+          "description": "암살자 4명: 치명타 +30%, 방어 관통 +25, 이동속도 +1.0, 고정 피해 15%, 처치 시 은신 1초"
+        }
+      ]
+    },
+    {
+      "id": "synergy_berserker",
+      "displayName": "광전사의 분노",
+      "description": "분노할수록 강해지는 전사들.",
+      "iconPath": "res://assets/synergies/berserker.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "atkPerMissingHP": 0.3,
+            "lifesteal": 0.1
+          },
+          "description": "광전사 2명: 잃은 HP당 공격력 +30%, 흡혈 +10%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "atkPerMissingHP": 0.5,
+            "lifesteal": 0.2,
+            "maxHP": 0.3,
+            "executeThreshold": 0.2
+          },
+          "description": "광전사 4명: 잃은 HP당 공격력 +50%, 흡혈 +20%, HP +30%, 처형 20% 미만"
+        }
+      ]
+    },
+    {
+      "id": "synergy_healer",
+      "displayName": "치유의 손길",
+      "description": "치유사들이 생명을 지킨다.",
+      "iconPath": "res://assets/synergies/healer.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "healPower": 0.3,
+            "maxHP": 0.1,
+            "hpRegen": 5
+          },
+          "description": "치유사 2명: 치유력 +30%, HP +10%, HP 회복 +5"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "healPower": 0.6,
+            "maxHP": 0.2,
+            "hpRegen": 12,
+            "reviveChance": 0.1,
+            "overhealShield": 0.5
+          },
+          "description": "치유사 4명: 치유력 +60%, HP +20%, HP 회복 +12, 부활 10% 확률, 과치유 보호막 50%"
+        }
+      ]
+    },
+    {
+      "id": "synergy_shapeshifter",
+      "displayName": "변신술사",
+      "description": "자유자재로 형태를 바꾼다.",
+      "iconPath": "res://assets/synergies/shapeshifter.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "transformStats": 0.5,
+            "transformDuration": 10
+          },
+          "description": "변신 2명: 변신 스탯 +50%, 지속시간 10초"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "transformStats": 1.0,
+            "transformDuration": 20,
+            "adaptiveResist": 0.25,
+            "onTransformHeal": 0.2
+          },
+          "description": "변신 4명: 변신 스탯 +100%, 지속시간 20초, 적응 저항 +25%, 변신 시 치유 20%"
+        }
+      ]
+    },
+    {
+      "id": "synergy_holy",
+      "displayName": "신성한 빛",
+      "description": "신성한 힘으로 악을 심판한다.",
+      "iconPath": "res://assets/synergies/holy.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "healPower": 0.2,
+            "damageVsUndead": 0.3,
+            "damageVsDemon": 0.3,
+            "cleanseOnHeal": 0.2
+          },
+          "description": "신성 2명: 치유력 +20%, 언데드/악마 피해 +30%, 치유 시 20% 정화"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "healPower": 0.4,
+            "damageVsUndead": 0.5,
+            "damageVsDemon": 0.5,
+            "cleanseOnHeal": 0.4,
+            "holyAura": true,
+            "resurrection": 1
+          },
+          "description": "신성 4명: 치유력 +40%, 언데드/악마 피해 +50%, 치유 시 40% 정화, 신성 오라, 전투당 1회 부활"
+        }
+      ]
+    },
+    {
+      "id": "synergy_dark",
+      "displayName": "어둠의 힘",
+      "description": "어둠이 힘을 부여한다.",
+      "iconPath": "res://assets/synergies/dark.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "spellPower": 0.2,
+            "lifeSteal": 0.1,
+            "fearChance": 0.1
+          },
+          "description": "어둠 2명: 주문력 +20%, 흡혈 +10%, 공포 10% 확률"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "spellPower": 0.4,
+            "lifeSteal": 0.2,
+            "fearChance": 0.2,
+            "shadowDamage": 0.25,
+            "soulHarvest": 0.05
+          },
+          "description": "어둠 4명: 주문력 +40%, 흡혈 +20%, 공포 20%, 암흑 피해 +25%, 영혼 수확 5%"
+        }
+      ]
+    },
+    {
+      "id": "synergy_nature",
+      "displayName": "자연의 조화",
+      "description": "자연과 하나되어 싸운다.",
+      "iconPath": "res://assets/synergies/nature.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "hpRegen": 5,
+            "manaRegen": 3,
+            "poisonDamage": 0.15,
+            "rootChance": 0.1
+          },
+          "description": "자연 2명: HP 회복 +5, 마나 회복 +3, 독 피해 +15%, 속박 10%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "hpRegen": 12,
+            "manaRegen": 8,
+            "poisonDamage": 0.3,
+            "rootChance": 0.2,
+            "thorns": 0.2,
+            "entangleAOE": true
+          },
+          "description": "자연 4명: HP 회복 +12, 마나 회복 +8, 독 피해 +30%, 속박 20%, 가시 20%, 범위 속박"
+        }
+      ]
+    },
+    {
+      "id": "synergy_fire",
+      "displayName": "불꽃의 심장",
+      "description": "불타오르는 열정으로 적을 태운다.",
+      "iconPath": "res://assets/synergies/fire.png",
+      "type": "Element",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "fireDamage": 0.25,
+            "burnChance": 0.2,
+            "fireResist": 20
+          },
+          "description": "불꽃 2명: 화염 피해 +25%, 발화 20%, 화염 저항 +20"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "fireDamage": 0.5,
+            "burnChance": 0.4,
+            "fireResist": 40,
+            "burnDamage": 0.5,
+            "explosionOnDeath": true
+          },
+          "description": "불꽃 4명: 화염 피해 +50%, 발화 40%, 화염 저항 +40, 화상 피해 +50%, 사망 시 폭발"
+        }
+      ]
+    },
+    {
+      "id": "synergy_flying",
+      "displayName": "하늘의 지배자",
+      "description": "비행 유닛들은 지상 공격을 회피한다.",
+      "iconPath": "res://assets/synergies/flying.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "dodgeVsMelee": 0.5,
+            "moveSpeed": 1.0,
+            "attackRange": 0.5
+          },
+          "description": "비행 2명: 근접 회피 +50%, 이동속도 +1.0, 사거리 +0.5"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "dodgeVsMelee": 0.75,
+            "moveSpeed": 2.0,
+            "attackRange": 1.0,
+            "diveAttack": true,
+            "untargetableByMelee": true
+          },
+          "description": "비행 4명: 근접 회피 +75%, 이동속도 +2.0, 사거리 +1.0, 급강하 공격, 근접 대상 불가"
+        }
+      ]
+    },
+    {
+      "id": "synergy_rebirth",
+      "displayName": "불사조의 축복",
+      "description": "죽음에서 되돌아오는 힘.",
+      "iconPath": "res://assets/synergies/rebirth.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 1,
+          "bonuses": {
+            "rebirthChance": 0.5,
+            "rebirthHP": 0.3
+          },
+          "description": "부활 1명: 부활 50% 확률, 부활 시 HP 30%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 2,
+          "bonuses": {
+            "rebirthChance": 1.0,
+            "rebirthHP": 0.5,
+            "rebirthBuff": true,
+            "teamRebirthChance": 0.25
+          },
+          "description": "부활 2명: 부활 100% 확률, 부활 시 HP 50% + 버프, 아군 부활 25% 확률"
+        }
+      ]
+    },
+    {
+      "id": "synergy_swarm",
+      "displayName": "군집 본능",
+      "description": "숫자가 힘이다.",
+      "iconPath": "res://assets/synergies/swarm.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 3,
+          "bonuses": {
+            "atkSpeed": 0.15,
+            "moveSpeed": 0.3,
+            "maxHP": 0.1
+          },
+          "description": "군집 3명: 공격속도 +15%, 이동속도 +0.3, HP +10%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 5,
+          "bonuses": {
+            "atkSpeed": 0.3,
+            "moveSpeed": 0.6,
+            "maxHP": 0.2,
+            "overwhelm": 0.2
+          },
+          "description": "군집 5명: 공격속도 +30%, 이동속도 +0.6, HP +20%, 압도 20%"
+        },
+        {
+          "tier": 3,
+          "requiredCount": 7,
+          "bonuses": {
+            "atkSpeed": 0.5,
+            "moveSpeed": 1.0,
+            "maxHP": 0.35,
+            "overwhelm": 0.4,
+            "endlessSwarm": true
+          },
+          "description": "군집 7명: 공격속도 +50%, 이동속도 +1.0, HP +35%, 압도 40%, 끝없는 군집"
+        }
+      ]
+    },
+    {
+      "id": "synergy_summoner",
+      "displayName": "소환사의 계약",
+      "description": "소환수들이 주인을 따른다.",
+      "iconPath": "res://assets/synergies/summoner.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 2,
+          "bonuses": {
+            "summonHP": 0.2,
+            "summonATK": 0.2,
+            "maxSummons": 1
+          },
+          "description": "소환 2명: 소환체 HP/공격력 +20%, 최대 소환수 +1"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 4,
+          "bonuses": {
+            "summonHP": 0.4,
+            "summonATK": 0.4,
+            "maxSummons": 3,
+            "summonOnDeath": true,
+            "sharedStats": 0.3
+          },
+          "description": "소환 4명: 소환체 HP/공격력 +40%, 최대 소환수 +3, 사망 시 소환, 스탯 공유 30%"
+        }
+      ]
+    },
+    {
+      "id": "synergy_peasant",
+      "displayName": "민초의 힘",
+      "description": "평범한 사람들이 모이면 강해진다.",
+      "iconPath": "res://assets/synergies/peasant.png",
+      "type": "Trait",
+      "tiers": [
+        {
+          "tier": 1,
+          "requiredCount": 3,
+          "bonuses": {
+            "goldGain": 0.1,
+            "expGain": 0.1,
+            "atk": 0.05
+          },
+          "description": "농민 3명: 골드/경험치 +10%, 공격력 +5%"
+        },
+        {
+          "tier": 2,
+          "requiredCount": 5,
+          "bonuses": {
+            "goldGain": 0.25,
+            "expGain": 0.25,
+            "atk": 0.15,
+            "upgradeChance": 0.1
+          },
+          "description": "농민 5명: 골드/경험치 +25%, 공격력 +15%, 승급 10% 확률"
+        }
+      ]
+    }
+  ]
+}

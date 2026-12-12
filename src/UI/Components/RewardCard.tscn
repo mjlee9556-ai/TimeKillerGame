@@ -1,0 +1,174 @@
+[gd_scene load_steps=3 format=3 uid://uid_reward_card]
+
+[ext_resource type="Script" path="res://src/UI/Components/RewardCard.cs" id="1_reward_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/default_icon.png" id="2_default_icon"]
+
+[node name="RewardCard" type="Control"]
+script = ExtResource("1_reward_card")
+layout_mode = 0
+anchors_preset = 0
+size = Vector2(280, 400)
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 3
+anchors_preset = 15
+panel_offset = Vector2(10, 10)
+theme_override_styles/panel = StyleBoxFlat {
+bg_color = Color(0.15, 0.15, 0.2, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.3, 0.3, 0.4, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(0, 4)
+shadow_size = 8
+}
+
+[node name="RarityGlow" type="ColorRect" parent="Background"]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.2, 1, 0.2, 0.3)
+mouse_filter = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background"]
+layout_mode = 3
+anchors_preset = 15
+offset_left = 15
+offset_top = 15
+offset_right = -15
+offset_bottom = -15
+theme_override_constants/v_separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(120, 120)
+expand_mode = 2
+stretch_mode = 1
+texture = ExtResource("2_default_icon")
+
+[node name="NameLabel" type="Label" parent="VBoxContainer"]
+text = "보상 이름"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 1, 1, 1)
+custom_colors/outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+autowrap_mode = 1
+
+[node name="DescLabel" type="RichTextLabel" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+bbcode_enabled = true
+autowrap_mode = 1
+scroll_active = false
+
+[node name="Spacer" type="Control" parent="VBoxContainer"]
+v_size_flags = 1
+
+[node name="TypeLabel" type="Label" parent="VBoxContainer"]
+text = "일반 보상"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 12
+custom_colors/font_color = Color(0.6, 0.7, 0.8, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims = {
+"appear": {
+length: 0.4
+loop: false
+step: 0.016666666666666666
+tracks: [
+{
+type: "transform"
+path: NodePath("Background")
+interp: 1
+loop_wrap: true
+imported: false
+enabled: true
+keys: {
+times: PackedFloat32Array(0.0, 0.4)
+transitions: PackedFloat32Array(1.0, 1.0)
+eases: PackedFloat32Array(2.0, 2.0)
+values: [[0.8, 0.8, 0, 0, 1, 1], [1, 1, 0, 0, 1, 1]]
+}
+},
+{
+type: "value"
+path: NodePath("Background:modulate:a")
+interp: 1
+loop_wrap: true
+imported: false
+enabled: true
+keys: {
+times: PackedFloat32Array(0.0, 0.4)
+transitions: PackedFloat32Array(1.0, 1.0)
+eases: PackedFloat32Array(2.0, 2.0)
+values: [0.0, 1.0]
+}
+}
+]
+}
+"select": {
+length: 0.2
+loop: false
+step: 0.016666666666666666
+tracks: [
+{
+type: "transform"
+path: NodePath("Background")
+interp: 1
+loop_wrap: true
+imported: false
+enabled: true
+keys: {
+times: PackedFloat32Array(0.0, 0.1, 0.2)
+transitions: PackedFloat32Array(1.0, 1.0, 1.0)
+eases: PackedFloat32Array(2.0, 2.0, 2.0)
+values: [[1, 1, 0, 0, 1, 1], [1.05, 1.05, 0, 0, 1, 1], [1, 1, 0, 0, 1, 1]]
+}
+},
+{
+type: "value"
+path: NodePath("RarityGlow:color:a")
+interp: 1
+loop_wrap: true
+imported: false
+enabled: true
+keys: {
+times: PackedFloat32Array(0.0, 0.1, 0.2)
+transitions: PackedFloat32Array(1.0, 1.0, 1.0)
+eases: PackedFloat32Array(2.0, 2.0, 2.0)
+values: [0.3, 0.8, 0.3]
+}
+}
+]
+}
+"reroll": {
+length: 0.3
+loop: false
+step: 0.016666666666666666
+tracks: [
+{
+type: "value"
+path: NodePath("Background:modulate:a")
+interp: 1
+loop_wrap: true
+imported: false
+enabled: true
+keys: {
+times: PackedFloat32Array(0.0, 0.15, 0.3)
+transitions: PackedFloat32Array(1.0, 1.0, 1.0)
+eases: PackedFloat32Array(2.0, 2.0, 2.0)
+values: [1.0, 0.5, 1.0]
+}
+}
+]
+}
+}

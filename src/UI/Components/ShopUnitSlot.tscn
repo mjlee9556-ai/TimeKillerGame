@@ -1,0 +1,97 @@
+[gd_scene load_steps=3 format=3 uid://uid_shop_unit_slot]
+
+[ext_resource type="Script" path="res://src/UI/Components/ShopUnitSlot.cs" id="1_shop_unit_slot"]
+
+[node name="ShopUnitSlot" type="Control"]
+script = ExtResource("1_shop_unit_slot")
+layout_mode = 3
+anchors_preset = 15
+custom_minimum_size = Vector2(240, 140)
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 3
+anchors_preset = 15
+panel_offset = Vector2(4, 4)
+theme_override_styles/panel = SubResource("1_panel_style")
+
+[node name="RarityGlow" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+visible = false
+
+[node name="UnitIcon" type="TextureRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+offset_left = 10
+offset_top = 10
+offset_right = -10
+offset_bottom = -70
+stretch_mode = 2
+
+[node name="UnitInfo" type="VBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 3
+offset_top = 85
+size = Vector2(230, 30)
+theme_override_constants/v_separation = 2
+
+[node name="UnitName" type="Label" parent="UnitInfo"]
+text = ""
+horizontal_alignment = 1
+font_size = 16
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="UnitLevel" type="Label" parent="UnitInfo"]
+text = ""
+horizontal_alignment = 1
+font_size = 12
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="CostLabel" type="Label" parent="."]
+layout_mode = 2
+anchors_preset = 3
+offset_top = 115
+size = Vector2(120, 24)
+horizontal_alignment = 1
+font_size = 18
+custom_colors/font_color = Color(1, 0.85, 0.1, 1)
+
+[node name="RarityLabel" type="Label" parent="."]
+layout_mode = 2
+anchors_preset = 12
+offset_left = 10
+offset_top = 115
+size = Vector2(100, 24)
+horizontal_alignment = 0
+font_size = 12
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="BuyButton" type="Button" parent="."]
+layout_mode = 2
+anchors_preset = 15
+offset_left = 130
+offset_top = 115
+size = Vector2(100, 28)
+text = "구매"
+theme_override_font_sizes/font = 14
+theme_override_constants/h_separation = 4
+
+[node name="SynergyTags" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 3
+offset_top = 115
+size = Vector2(220, 24)
+theme_override_constants/h_separation = 4
+visible = false
+
+[sub_resource type="StyleBoxFlat" id="1_panel_style"]
+bg_color = Color(0.12, 0.12, 0.15, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.25, 0.25, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8

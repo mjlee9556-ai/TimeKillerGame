@@ -1,0 +1,502 @@
+[gd_scene load_steps=2 format=3 uid://uid_settings_menu]
+
+[ext_resource type="Script" path="res://src/UI/Scenes/SettingsMenu.cs" id="1_settings_menu"]
+
+[node name="SettingsMenu" type="Control"]
+script = ExtResource("1_settings_menu")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.05, 0.05, 0.07, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 15
+size = Vector2(1280, 50)
+theme_override_constants/h_separation = 10
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+anchors_preset = 1
+offset_left = 20
+offset_top = 10
+size = Vector2(300, 35)
+horizontal_alignment = 0
+theme_override_font_sizes/font = 28
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+text = "설정"
+
+[node name="TabContainer" type="TabContainer" parent="."]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 10
+offset_top = 80
+offset_right = -10
+offset_bottom = -70
+theme_override_constants/tab_separation = 15
+theme_override_font_sizes/font = 16
+
+[node name="AudioTab" type="VBoxContainer" parent="TabContainer"]
+layout_mode = 2
+anchors_preset = 15
+theme_override_constants/v_separation = 15
+
+[node name="AudioTitle" type="Label" parent="TabContainer/AudioTab"]
+text = "오디오 설정"
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="MasterVolumeContainer" type="HBoxContainer" parent="TabContainer/AudioTab"]
+theme_override_constants/h_separation = 15
+
+[node name="MasterVolumeLabel" type="Label" parent="TabContainer/AudioTab/MasterVolumeContainer"]
+text = "마스터 볼륨"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="MasterVolumeSlider" type="HSlider" parent="TabContainer/AudioTab/MasterVolumeContainer"]
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(400, 30)
+
+[node name="MasterVolumeValue" type="Label" parent="TabContainer/AudioTab/MasterVolumeContainer"]
+text = "100%"
+custom_minimum_size = Vector2(60, 30)
+theme_override_font_sizes/font = 16
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MusicVolumeContainer" type="HBoxContainer" parent="TabContainer/AudioTab"]
+theme_override_constants/h_separation = 15
+
+[node name="MusicVolumeLabel" type="Label" parent="TabContainer/AudioTab/MusicVolumeContainer"]
+text = "음악 볼륨"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="MusicVolumeSlider" type="HSlider" parent="TabContainer/AudioTab/MusicVolumeContainer"]
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.8
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(400, 30)
+
+[node name="MusicVolumeValue" type="Label" parent="TabContainer/AudioTab/MusicVolumeContainer"]
+text = "80%"
+custom_minimum_size = Vector2(60, 30)
+theme_override_font_sizes/font = 16
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SFXVolumeContainer" type="HBoxContainer" parent="TabContainer/AudioTab"]
+theme_override_constants/h_separation = 15
+
+[node name="SFXVolumeLabel" type="Label" parent="TabContainer/AudioTab/SFXVolumeContainer"]
+text = "효과음 볼륨"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="SFXVolumeSlider" type="HSlider" parent="TabContainer/AudioTab/SFXVolumeContainer"]
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(400, 30)
+
+[node name="SFXVolumeValue" type="Label" parent="TabContainer/AudioTab/SFXVolumeContainer"]
+text = "100%"
+custom_minimum_size = Vector2(60, 30)
+theme_override_font_sizes/font = 16
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="UIVolumeContainer" type="HBoxContainer" parent="TabContainer/AudioTab"]
+theme_override_constants/h_separation = 15
+
+[node name="UIVolumeLabel" type="Label" parent="TabContainer/AudioTab/UIVolumeContainer"]
+text = "UI 볼륨"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="UIVolumeSlider" type="HSlider" parent="TabContainer/AudioTab/UIVolumeContainer"]
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(400, 30)
+
+[node name="UIVolumeValue" type="Label" parent="TabContainer/AudioTab/UIVolumeContainer"]
+text = "100%"
+custom_minimum_size = Vector2(60, 30)
+theme_override_font_sizes/font = 16
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MuteContainer" type="HBoxContainer" parent="TabContainer/AudioTab"]
+theme_override_constants/h_separation = 15
+
+[node name="MuteLabel" type="Label" parent="TabContainer/AudioTab/MuteContainer"]
+text = "음소거"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="MuteCheck" type="CheckButton" parent="TabContainer/AudioTab/MuteContainer"]
+custom_minimum_size = Vector2(60, 30)
+
+[node name="GraphicsTab" type="VBoxContainer" parent="TabContainer"]
+layout_mode = 2
+anchors_preset = 15
+theme_override_constants/v_separation = 15
+
+[node name="GraphicsTitle" type="Label" parent="TabContainer/GraphicsTab"]
+text = "그래픽 설정"
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="ResolutionContainer" type="HBoxContainer" parent="TabContainer/GraphicsTab"]
+theme_override_constants/h_separation = 15
+
+[node name="ResolutionLabel" type="Label" parent="TabContainer/GraphicsTab/ResolutionContainer"]
+text = "해상도"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="ResolutionOption" type="OptionButton" parent="TabContainer/GraphicsTab/ResolutionContainer"]
+custom_minimum_size = Vector2(300, 35)
+
+[node name="QualityContainer" type="HBoxContainer" parent="TabContainer/GraphicsTab"]
+theme_override_constants/h_separation = 15
+
+[node name="QualityLabel" type="Label" parent="TabContainer/GraphicsTab/QualityContainer"]
+text = "화질"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="QualityOption" type="OptionButton" parent="TabContainer/GraphicsTab/QualityContainer"]
+custom_minimum_size = Vector2(300, 35)
+
+[node name="FullscreenContainer" type="HBoxContainer" parent="TabContainer/GraphicsTab"]
+theme_override_constants/h_separation = 15
+
+[node name="FullscreenLabel" type="Label" parent="TabContainer/GraphicsTab/FullscreenContainer"]
+text = "전체 화면"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="FullscreenCheck" type="CheckButton" parent="TabContainer/GraphicsTab/FullscreenContainer"]
+button_pressed = true
+custom_minimum_size = Vector2(60, 30)
+
+[node name="VSyncContainer" type="HBoxContainer" parent="TabContainer/GraphicsTab"]
+theme_override_constants/h_separation = 15
+
+[node name="VSyncLabel" type="Label" parent="TabContainer/GraphicsTab/VSyncContainer"]
+text = "수직 동기화 (V-Sync)"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="VSyncCheck" type="CheckButton" parent="TabContainer/GraphicsTab/VSyncContainer"]
+button_pressed = true
+custom_minimum_size = Vector2(60, 30)
+
+[node name="FPSLimitContainer" type="HBoxContainer" parent="TabContainer/GraphicsTab"]
+theme_override_constants/h_separation = 15
+
+[node name="FPSLimitLabel" type="Label" parent="TabContainer/GraphicsTab/FPSLimitContainer"]
+text = "FPS 제한"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="FPSLimitSlider" type="HSlider" parent="TabContainer/GraphicsTab/FPSLimitContainer"]
+min_value = 30.0
+max_value = 144.0
+step = 1.0
+value = 60.0
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(400, 30)
+
+[node name="FPSLimitValue" type="Label" parent="TabContainer/GraphicsTab/FPSLimitContainer"]
+text = "60"
+custom_minimum_size = Vector2(60, 30)
+theme_override_font_sizes/font = 16
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ParticlesContainer" type="HBoxContainer" parent="TabContainer/GraphicsTab"]
+theme_override_constants/h_separation = 15
+
+[node name="ParticlesLabel" type="Label" parent="TabContainer/GraphicsTab/ParticlesContainer"]
+text = "파티클 효과"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="ParticlesCheck" type="CheckButton" parent="TabContainer/GraphicsTab/ParticlesContainer"]
+button_pressed = true
+custom_minimum_size = Vector2(60, 30)
+
+[node name="ScreenShakeContainer" type="HBoxContainer" parent="TabContainer/GraphicsTab"]
+theme_override_constants/h_separation = 15
+
+[node name="ScreenShakeLabel" type="Label" parent="TabContainer/GraphicsTab/ScreenShakeContainer"]
+text = "화면 흔들림"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="ScreenShakeCheck" type="CheckButton" parent="TabContainer/GraphicsTab/ScreenShakeContainer"]
+button_pressed = true
+custom_minimum_size = Vector2(60, 30)
+
+[node name="DamageNumbersContainer" type="HBoxContainer" parent="TabContainer/GraphicsTab"]
+theme_override_constants/h_separation = 15
+
+[node name="DamageNumbersLabel" type="Label" parent="TabContainer/GraphicsTab/DamageNumbersContainer"]
+text = "데미지 숫자 표시"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="DamageNumbersCheck" type="CheckButton" parent="TabContainer/GraphicsTab/DamageNumbersContainer"]
+button_pressed = true
+custom_minimum_size = Vector2(60, 30)
+
+[node name="GameplayTab" type="VBoxContainer" parent="TabContainer"]
+layout_mode = 2
+anchors_preset = 15
+theme_override_constants/v_separation = 15
+
+[node name="GameplayTitle" type="Label" parent="TabContainer/GameplayTab"]
+text = "게임플레이 설정"
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="AutoBattleContainer" type="HBoxContainer" parent="TabContainer/GameplayTab"]
+theme_override_constants/h_separation = 15
+
+[node name="AutoBattleLabel" type="Label" parent="TabContainer/GameplayTab/AutoBattleContainer"]
+text = "자동 전투"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+tooltip_text = "전투 시 자동으로 스킬 사용 및 타겟팅"
+
+[node name="AutoBattleCheck" type="CheckButton" parent="TabContainer/GameplayTab/AutoBattleContainer"]
+custom_minimum_size = Vector2(60, 30)
+
+[node name="AutoSkipContainer" type="HBoxContainer" parent="TabContainer/GameplayTab"]
+theme_override_constants/h_separation = 15
+
+[node name="AutoSkipLabel" type="Label" parent="TabContainer/GameplayTab/AutoSkipContainer"]
+text = "자동 스킵"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+tooltip_text = "보상 선택, 레벨업 등 자동으로 진행"
+
+[node name="AutoSkipCheck" type="CheckButton" parent="TabContainer/GameplayTab/AutoSkipContainer"]
+custom_minimum_size = Vector2(60, 30)
+
+[node name="ConfirmActionsContainer" type="HBoxContainer" parent="TabContainer/GameplayTab"]
+theme_override_constants/h_separation = 15
+
+[node name="ConfirmActionsLabel" type="Label" parent="TabContainer/GameplayTab/ConfirmActionsContainer"]
+text = "중요 행동 확인"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+tooltip_text = "판매, 해체, 프리미엄 구매 시 확인 창 표시"
+
+[node name="ConfirmActionsCheck" type="CheckButton" parent="TabContainer/GameplayTab/ConfirmActionsContainer"]
+button_pressed = true
+custom_minimum_size = Vector2(60, 30)
+
+[node name="ShowTipsContainer" type="HBoxContainer" parent="TabContainer/GameplayTab"]
+theme_override_constants/h_separation = 15
+
+[node name="ShowTipsLabel" type="Label" parent="TabContainer/GameplayTab/ShowTipsContainer"]
+text = "도움말 표시"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+tooltip_text = "게임 내 튜토리얼 팁 표시"
+
+[node name="ShowTipsCheck" type="CheckButton" parent="TabContainer/GameplayTab/ShowTipsContainer"]
+button_pressed = true
+custom_minimum_size = Vector2(60, 30)
+
+[node name="LanguageContainer" type="HBoxContainer" parent="TabContainer/GameplayTab"]
+theme_override_constants/h_separation = 15
+
+[node name="LanguageLabel" type="Label" parent="TabContainer/GameplayTab/LanguageContainer"]
+text = "언어"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+
+[node name="LanguageOption" type="OptionButton" parent="TabContainer/GameplayTab/LanguageContainer"]
+custom_minimum_size = Vector2(300, 35)
+
+[node name="CloudSaveContainer" type="HBoxContainer" parent="TabContainer/GameplayTab"]
+theme_override_constants/h_separation = 15
+
+[node name="CloudSaveLabel" type="Label" parent="TabContainer/GameplayTab/CloudSaveContainer"]
+text = "클라우드 저장"
+custom_minimum_size = Vector2(150, 30)
+theme_override_font_sizes/font = 16
+vertical_alignment = 1
+tooltip_text = "진행도를 클라우드에 자동 동기화"
+
+[node name="CloudSaveCheck" type="CheckButton" parent="TabContainer/GameplayTab/CloudSaveContainer"]
+button_pressed = true
+custom_minimum_size = Vector2(60, 30)
+
+[node name="AccountTab" type="VBoxContainer" parent="TabContainer"]
+layout_mode = 2
+anchors_preset = 15
+theme_override_constants/v_separation = 15
+
+[node name="AccountTitle" type="Label" parent="TabContainer/AccountTab"]
+text = "계정 연동"
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="AccountLabel" type="Label" parent="TabContainer/AccountTab"]
+text = "연동된 계정: 없음"
+theme_override_font_sizes/font = 16
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+custom_minimum_size = Vector2(0, 35)
+
+[node name="AccountButtons" type="HBoxContainer" parent="TabContainer/AccountTab"]
+theme_override_constants/h_separation = 10
+
+[node name="BtnLinkGoogle" type="Button" parent="TabContainer/AccountTab/AccountButtons"]
+text = "Google 연동"
+custom_minimum_size = Vector2(150, 40)
+theme_override_font_sizes/font = 14
+
+[node name="BtnLinkApple" type="Button" parent="TabContainer/AccountTab/AccountButtons"]
+text = "Apple 연동"
+custom_minimum_size = Vector2(150, 40)
+theme_override_font_sizes/font = 14
+
+[node name="BtnLinkSteam" type="Button" parent="TabContainer/AccountTab/AccountButtons"]
+text = "Steam 연동"
+custom_minimum_size = Vector2(150, 40)
+theme_override_font_sizes/font = 14
+
+[node name="BtnLinkGameCenter" type="Button" parent="TabContainer/AccountTab/AccountButtons"]
+text = "Game Center 연동"
+custom_minimum_size = Vector2(150, 40)
+theme_override_font_sizes/font = 14
+
+[node name="BtnUnlink" type="Button" parent="TabContainer/AccountTab/AccountButtons"]
+text = "연동 해제"
+custom_minimum_size = Vector2(150, 40)
+theme_override_font_sizes/font = 14
+visible = false
+
+[node name="CloudStatusLabel" type="Label" parent="TabContainer/AccountTab"]
+text = "클라우드 동기화: 비활성화됨"
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+custom_minimum_size = Vector2(0, 30)
+
+[node name="DataTab" type="VBoxContainer" parent="TabContainer"]
+layout_mode = 2
+anchors_preset = 15
+theme_override_constants/v_separation = 15
+
+[node name="DataTitle" type="Label" parent="TabContainer/DataTab"]
+text = "데이터 관리"
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="DataButtons" type="VBoxContainer" parent="TabContainer/DataTab"]
+theme_override_constants/v_separation = 10
+
+[node name="BtnExportSave" type="Button" parent="TabContainer/DataTab/DataButtons"]
+text = "세이브 데이터 내보내기 (클립보드)"
+custom_minimum_size = Vector2(400, 45)
+theme_override_font_sizes/font = 16
+
+[node name="BtnImportSave" type="Button" parent="TabContainer/DataTab/DataButtons"]
+text = "세이브 데이터 가져오기"
+custom_minimum_size = Vector2(400, 45)
+theme_override_font_sizes/font = 16
+
+[node name="BtnClearCache" type="Button" parent="TabContainer/DataTab/DataButtons"]
+text = "캐시 삭제"
+custom_minimum_size = Vector2(400, 45)
+theme_override_font_sizes/font = 16
+
+[node name="BtnResetProgress" type="Button" parent="TabContainer/DataTab/DataButtons"]
+text = "모든 진행도 초기화 (위험)"
+custom_minimum_size = Vector2(400, 45)
+theme_override_font_sizes/font = 16
+custom_colors/font_color = Color(1, 0.3, 0.3, 1)
+
+[node name="DataInfoLabel" type="Label" parent="TabContainer/DataTab"]
+text = "데이터 크기: 0 MB  |  마지막 저장: 없음"
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+custom_minimum_size = Vector2(0, 30)
+
+[node name="BottomBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 2
+offset_top = -60
+size = Vector2(1280, 50)
+theme_override_constants/h_separation = 10
+
+[node name="BtnReset" type="Button" parent="BottomBar"]
+layout_mode = 2
+anchors_preset = 1
+offset_left = 20
+offset_top = 5
+size = Vector2(120, 40)
+theme_override_font_sizes/font = 16
+text = "기본값"
+
+[node name="BtnSave" type="Button" parent="BottomBar"]
+layout_mode = 2
+anchors_preset = 4
+offset_left = -240
+offset_top = 5
+size = Vector2(100, 40)
+theme_override_font_sizes/font = 16
+text = "저장"
+
+[node name="BtnClose" type="Button" parent="BottomBar"]
+layout_mode = 2
+anchors_preset = 4
+offset_left = -120
+offset_top = 5
+size = Vector2(100, 40)
+theme_override_font_sizes/font = 16
+text = "닫기"

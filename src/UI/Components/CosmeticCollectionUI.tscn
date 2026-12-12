@@ -1,0 +1,156 @@
+[gd_scene load_steps=3 format=3 uid://uid_cosmetic_collection_ui]
+
+[ext_resource type="Script" path="res://src/UI/Components/CosmeticCollectionUI.cs" id="1_cosmetic_collection_ui"]
+[ext_resource type="Texture2D" path="res://assets/ui/default_icon.png" id="2_default_icon"]
+
+[node name="CosmeticCollectionUI" type="Control"]
+script = ExtResource("1_cosmetic_collection_ui")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.05, 0.05, 0.07, 1)
+
+[node name="FilterTabs" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 15
+size = Vector2(1200, 40)
+theme_override_constants/h_separation = 5
+
+[node name="SearchBox" type="LineEdit" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 10
+offset_top = 65
+size = Vector2(1280, 35)
+placeholder_text = "코스메틱 검색..."
+theme_override_font_sizes/font = 16
+
+[node name="GridScroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 10
+offset_top = 110
+offset_right = -370
+offset_bottom = -10
+scroll_deadzone = 40
+
+[node name="CosmeticGrid" type="GridContainer" parent="GridScroll"]
+layout_mode = 0
+anchors_preset = 9
+size = Vector2(880, 800)
+columns = 6
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+
+[node name="DetailPanel" type="Panel" parent="."]
+layout_mode = 2
+anchors_preset = 4
+offset_left = -350
+offset_top = 110
+size = Vector2(350, 600)
+offset_bottom = -10
+visible = false
+theme_override_styles/panel = StyleBoxFlat {
+bg_color = Color(0.1, 0.1, 0.15, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.3, 0.5, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+}
+
+[node name="DetailIcon" type="TextureRect" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 20
+size = Vector2(100, 100)
+texture = ExtResource("2_default_icon")
+
+[node name="DetailName" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 130
+size = Vector2(310, 35)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+autowrap_mode = 1
+
+[node name="DetailType" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 170
+size = Vector2(310, 25)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.3, 0.7, 1, 1)
+
+[node name="DetailRarity" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 200
+size = Vector2(310, 25)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="DetailDescription" type="RichTextLabel" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 15
+offset_top = 240
+offset_right = -15
+offset_bottom = 100
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+bbcode_enabled = true
+autowrap_mode = 1
+
+[node name="DetailSource" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 3
+offset_left = 15
+offset_bottom = -140
+size = Vector2(320, 25)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 12
+custom_colors/font_color = Color(0.6, 0.8, 0.6, 1)
+
+[node name="OwnedStatusLabel" type="Label" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 3
+offset_left = 15
+offset_bottom = -110
+size = Vector2(320, 25)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.3, 1, 0.5, 1)
+
+[node name="BtnEquip" type="Button" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 3
+offset_left = 50
+offset_bottom = -70
+size = Vector2(250, 45)
+theme_override_font_sizes/font = 16
+text = "착용"
+visible = false
+
+[node name="BtnPreview" type="Button" parent="DetailPanel"]
+layout_mode = 2
+anchors_preset = 3
+offset_left = 50
+offset_bottom = -15
+size = Vector2(250, 45)
+theme_override_font_sizes/font = 16
+text = "프리뷰"
+visible = false

@@ -1,0 +1,326 @@
+[gd_scene load_steps=2 format=3 uid://uid_run_end_screen]
+
+[ext_resource type="Script" path="res://src/UI/Scenes/RunEndScreen.cs" id="1_run_end_screen"]
+
+[node name="RunEndScreen" type="Control"]
+script = ExtResource("1_run_end_screen")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.05, 0.05, 0.07, 0.95)
+
+[node name="ResultContainer" type="VBoxContainer" parent="."]
+layout_mode = 3
+anchors_preset = 15
+alignment = 2
+theme_override_constants/v_separation = 20
+
+[node name="VictoryContainer" type="VBoxContainer" parent="ResultContainer"]
+layout_mode = 2
+anchors_preset = 14
+alignment = 2
+theme_override_constants/v_separation = 10
+visible = false
+
+[node name="VictoryIcon" type="TextureRect" parent="ResultContainer/VictoryContainer"]
+layout_mode = 2
+anchors_preset = 10
+size = Vector2(120, 120)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="VictoryLabel" type="Label" parent="ResultContainer/VictoryContainer"]
+text = "스테이지 클리어!"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 32
+custom_colors/font_color = Color(0.2, 1, 0.3, 1)
+
+[node name="DefeatContainer" type="VBoxContainer" parent="ResultContainer"]
+layout_mode = 2
+anchors_preset = 14
+alignment = 2
+theme_override_constants/v_separation = 10
+visible = false
+
+[node name="DefeatIcon" type="TextureRect" parent="ResultContainer/DefeatContainer"]
+layout_mode = 2
+anchors_preset = 10
+size = Vector2(120, 120)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="DefeatLabel" type="Label" parent="ResultContainer/DefeatContainer"]
+text = "도전 실패..."
+horizontal_alignment = 1
+theme_override_font_sizes/font = 32
+custom_colors/font_color = Color(1, 0.3, 0.3, 1)
+
+[node name="ResultTitle" type="Label" parent="ResultContainer"]
+text = "결과"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 48
+custom_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="StatsPanel" type="Panel" parent="ResultContainer"]
+layout_mode = 2
+anchors_preset = 14
+size = Vector2(600, 180)
+theme_override_constants/v_separation = 10
+
+[node name="PanelStyle" type="StyleBoxFlat" parent="ResultContainer/StatsPanel/theme_override_styleboxes/panel"]
+bg_color = Color(0.1, 0.1, 0.15, 0.9)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.3, 0.3, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="StatsTitle" type="Label" parent="ResultContainer/StatsPanel"]
+text = "전투 기록"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="StatsGrid" type="GridContainer" parent="ResultContainer/StatsPanel"]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 20
+offset_top = 50
+offset_right = -20
+offset_bottom = -20
+columns = 4
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+
+[node name="WaveReached" type="VBoxContainer" parent="ResultContainer/StatsPanel/StatsGrid"]
+alignment = 2
+theme_override_constants/v_separation = 5
+
+[node name="WaveReachedLabel" type="Label" parent="ResultContainer/StatsPanel/StatsGrid/WaveReached"]
+text = "도달 웨이브"
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="ResultContainer/StatsPanel/StatsGrid/WaveReached"]
+text = "0"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 28
+custom_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="TimeElapsed" type="VBoxContainer" parent="ResultContainer/StatsPanel/StatsGrid"]
+alignment = 2
+theme_override_constants/v_separation = 5
+
+[node name="TimeElapsedLabel" type="Label" parent="ResultContainer/StatsPanel/StatsGrid/TimeElapsed"]
+text = "소요 시간"
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="ResultContainer/StatsPanel/StatsGrid/TimeElapsed"]
+text = "0:00"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 28
+custom_colors/font_color = Color(0.7, 1, 0.7, 1)
+
+[node name="EnemiesKilled" type="VBoxContainer" parent="ResultContainer/StatsPanel/StatsGrid"]
+alignment = 2
+theme_override_constants/v_separation = 5
+
+[node name="EnemiesKilledLabel" type="Label" parent="ResultContainer/StatsPanel/StatsGrid/EnemiesKilled"]
+text = "처치 수"
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="ResultContainer/StatsPanel/StatsGrid/EnemiesKilled"]
+text = "0"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 28
+custom_colors/font_color = Color(1, 0.5, 0.2, 1)
+
+[node name="UnitsLost" type="VBoxContainer" parent="ResultContainer/StatsPanel/StatsGrid"]
+alignment = 2
+theme_override_constants/v_separation = 5
+
+[node name="UnitsLostLabel" type="Label" parent="ResultContainer/StatsPanel/StatsGrid/UnitsLost"]
+text = "전사자"
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="ResultContainer/StatsPanel/StatsGrid/UnitsLost"]
+text = "0"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 28
+custom_colors/font_color = Color(1, 0.3, 0.3, 1)
+
+[node name="RewardsPanel" type="Panel" parent="ResultContainer"]
+layout_mode = 2
+anchors_preset = 14
+size = Vector2(600, 220)
+theme_override_constants/v_separation = 10
+
+[node name="PanelStyle" type="StyleBoxFlat" parent="ResultContainer/RewardsPanel/theme_override_styleboxes/panel"]
+bg_color = Color(0.1, 0.1, 0.15, 0.9)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.3, 0.3, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="RewardsTitle" type="Label" parent="ResultContainer/RewardsPanel"]
+text = "획득 보상"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="MainRewards" type="HBoxContainer" parent="ResultContainer/RewardsPanel"]
+layout_mode = 2
+anchors_preset = 14
+alignment = 2
+theme_override_constants/h_separation = 30
+
+[node name="GoldEarned" type="VBoxContainer" parent="ResultContainer/RewardsPanel/MainRewards"]
+alignment = 2
+theme_override_constants/v_separation = 5
+
+[node name="GoldIcon" type="TextureRect" parent="ResultContainer/RewardsPanel/MainRewards/GoldEarned"]
+size = Vector2(48, 48)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="GoldLabel" type="Label" parent="ResultContainer/RewardsPanel/MainRewards/GoldEarned"]
+text = "골드"
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="ResultContainer/RewardsPanel/MainRewards/GoldEarned"]
+text = "+0"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 24
+custom_colors/font_color = Color(1, 0.85, 0.1, 1)
+
+[node name="EssenceEarned" type="VBoxContainer" parent="ResultContainer/RewardsPanel/MainRewards"]
+alignment = 2
+theme_override_constants/v_separation = 5
+
+[node name="EssenceIcon" type="TextureRect" parent="ResultContainer/RewardsPanel/MainRewards/EssenceEarned"]
+size = Vector2(48, 48)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="EssenceLabel" type="Label" parent="ResultContainer/RewardsPanel/MainRewards/EssenceEarned"]
+text = "에센스"
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="ResultContainer/RewardsPanel/MainRewards/EssenceEarned"]
+text = "+0"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 24
+custom_colors/font_color = Color(0.5, 0.8, 1, 1)
+
+[node name="ExpEarned" type="VBoxContainer" parent="ResultContainer/RewardsPanel/MainRewards"]
+alignment = 2
+theme_override_constants/v_separation = 5
+
+[node name="ExpIcon" type="TextureRect" parent="ResultContainer/RewardsPanel/MainRewards/ExpEarned"]
+size = Vector2(48, 48)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="ExpLabel" type="Label" parent="ResultContainer/RewardsPanel/MainRewards/ExpEarned"]
+text = "경험치"
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="ResultContainer/RewardsPanel/MainRewards/ExpEarned"]
+text = "+0"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 24
+custom_colors/font_color = Color(0.2, 1, 0.5, 1)
+
+[node name="AdditionalRewards" type="VBoxContainer" parent="ResultContainer/RewardsPanel"]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 20
+offset_top = 120
+offset_right = -20
+offset_bottom = -20
+theme_override_constants/v_separation = 5
+
+[node name="LevelUpPanel" type="Panel" parent="ResultContainer"]
+layout_mode = 2
+anchors_preset = 14
+size = Vector2(600, 100)
+
+[node name="PanelStyle" type="StyleBoxFlat" parent="ResultContainer/LevelUpPanel/theme_override_styleboxes/panel"]
+bg_color = Color(0.15, 0.1, 0.1, 0.9)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.5, 0.3, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="LevelUpLabel" type="Label" parent="ResultContainer/LevelUpPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 5
+size = Vector2(580, 30)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 18
+custom_colors/font_color = Color(1, 0.85, 0.2, 1)
+
+[node name="ExpProgressBar" type="ProgressBar" parent="ResultContainer/LevelUpPanel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 50
+offset_top = 40
+offset_right = -50
+offset_bottom = -20
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+
+[node name="ButtonContainer" type="HBoxContainer" parent="ResultContainer"]
+layout_mode = 2
+anchors_preset = 14
+alignment = 2
+theme_override_constants/h_separation = 20
+
+[node name="BtnContinue" type="Button" parent="ResultContainer/ButtonContainer"]
+text = "다음 스테이지"
+custom_minimum_size = Vector2(180, 50)
+theme_override_font_sizes/font = 18
+
+[node name="BtnMeta" type="Button" parent="ResultContainer/ButtonContainer"]
+text = "성장 트리"
+custom_minimum_size = Vector2(180, 50)
+theme_override_font_sizes/font = 18
+
+[node name="BtnMainMenu" type="Button" parent="ResultContainer/ButtonContainer"]
+text = "메인 메뉴"
+custom_minimum_size = Vector2(180, 50)
+theme_override_font_sizes/font = 18

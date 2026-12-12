@@ -1,0 +1,100 @@
+[gd_scene load_steps=5 format=3 uid://uid_meta_progression]
+
+[ext_resource type="Script" path="res://src/UI/Scenes/MetaProgression.cs" id="1_meta_progression"]
+[ext_resource type="PackedScene" path="res://src/UI/Components/MasteryTreeUI.tscn" id="2_mastery_tree"]
+[ext_resource type="PackedScene" path="res://src/UI/Components/BuildingUI.tscn" id="3_building_ui"]
+[ext_resource type="PackedScene" path="res://src/UI/Components/PrestigeUI.tscn" id="4_prestige_ui"]
+[ext_resource type="PackedScene" path="res://src/UI/Components/SeasonPassUI.tscn" id="5_season_pass"]
+
+[node name="MetaProgression" type="Control"]
+script = ExtResource("1_meta_progression")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.03, 0.03, 0.05, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 10
+size = Vector2(1060, 60)
+theme_override_constants/h_separation = 20
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+text = "메타 진행도"
+custom_minimum_size = Vector2(200, 40)
+theme_override_font_sizes/font = 28
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+
+[node name="Spacer1" type="Control" parent="TopBar"]
+h_size_flags = 3
+
+[node name="ResourceContainer" type="HBoxContainer" parent="TopBar"]
+theme_override_constants/h_separation = 30
+
+[node name="GoldContainer" type="HBoxContainer" parent="TopBar/ResourceContainer"]
+theme_override_constants/h_separation = 5
+
+[node name="GoldIcon" type="TextureRect" parent="TopBar/ResourceContainer/GoldContainer"]
+custom_minimum_size = Vector2(24, 24)
+expand_mode = 2
+
+[node name="GoldLabel" type="Label" parent="TopBar/ResourceContainer/GoldContainer"]
+text = "0"
+custom_minimum_size = Vector2(100, 30)
+theme_override_font_sizes/font = 18
+custom_colors/font_color = Color(1, 0.85, 0.1, 1)
+
+[node name="EssenceContainer" type="HBoxContainer" parent="TopBar/ResourceContainer"]
+theme_override_constants/h_separation = 5
+
+[node name="EssenceIcon" type="TextureRect" parent="TopBar/ResourceContainer/EssenceContainer"]
+custom_minimum_size = Vector2(24, 24)
+expand_mode = 2
+
+[node name="EssenceLabel" type="Label" parent="TopBar/ResourceContainer/EssenceContainer"]
+text = "0"
+custom_minimum_size = Vector2(100, 30)
+theme_override_font_sizes/font = 18
+custom_colors/font_color = Color(0.5, 0.3, 1, 1)
+
+[node name="PrestigePointContainer" type="HBoxContainer" parent="TopBar/ResourceContainer"]
+theme_override_constants/h_separation = 5
+
+[node name="PrestigePointIcon" type="TextureRect" parent="TopBar/ResourceContainer/PrestigePointContainer"]
+custom_minimum_size = Vector2(24, 24)
+expand_mode = 2
+
+[node name="PrestigePointLabel" type="Label" parent="TopBar/ResourceContainer/PrestigePointContainer"]
+text = "0"
+custom_minimum_size = Vector2(100, 30)
+theme_override_font_sizes/font = 18
+custom_colors/font_color = Color(1, 0.5, 0.2, 1)
+
+[node name="BtnClose" type="Button" parent="TopBar"]
+text = "닫기"
+custom_minimum_size = Vector2(80, 40)
+theme_override_font_sizes/font = 18
+
+[node name="TabContainer" type="TabContainer" parent="."]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 20
+offset_top = 80
+offset_right = -20
+offset_bottom = -20
+
+[node name="MasteryTab" type="Control" parent="TabContainer"]
+title = "마스터리"
+
+[node name="BuildingTab" type="Control" parent="TabContainer"]
+title = "건물"
+
+[node name="PrestigeTab" type="Control" parent="TabContainer"]
+title = "프레스티지"
+
+[node name="SeasonTab" type="Control" parent="TabContainer"]
+title = "시즌 패스"

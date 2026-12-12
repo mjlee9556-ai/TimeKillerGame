@@ -1,0 +1,92 @@
+{
+  "seasons": [
+    {
+      "id": "season_01",
+      "displayName": "시즌 1: 잊혀진 왕국의 부활",
+      "description": "고대 왕국의 비밀을 파헤치며 잃어버린 보물을 찾아라!",
+      "iconPath": "res://assets/seasons/season_01.png",
+      "startDate": "2024-01-01T00:00:00Z",
+      "endDate": "2024-03-31T23:59:59Z",
+      "maxLevel": 50,
+      "xpPerLevel": 1000,
+      "xpGrowth": 1.05,
+      "freeTrackRewards": [
+        { "level": 1, "rewards": [{ "type": "Gold", "id": "gold", "amount": 1000 }] },
+        { "level": 2, "rewards": [{ "type": "Item", "id": "item_hp_potion_small", "amount": 5 }] },
+        { "level": 3, "rewards": [{ "type": "Gold", "id": "gold", "amount": 2000 }] },
+        { "level": 4, "rewards": [{ "type": "Item", "id": "item_mp_potion_small", "amount": 3 }] },
+        { "level": 5, "rewards": [{ "type": "Essence", "id": "essence", "amount": 50 }, { "type": "Item", "id": "item_iron_sword", "amount": 1 }] },
+        { "level": 6, "rewards": [{ "type": "Gold", "id": "gold", "amount": 3000 }] },
+        { "level": 7, "rewards": [{ "type": "Item", "id": "item_leather_armor", "amount": 1 }] },
+        { "level": 8, "rewards": [{ "type": "Gold", "id": "gold", "amount": 4000 }] },
+        { "level": 9, "rewards": [{ "type": "Item", "id": "item_hp_potion_medium", "amount": 3 }] },
+        { "level": 10, "rewards": [{ "type": "Essence", "id": "essence", "amount": 100 }, { "type": "Item", "id": "item_steel_sword", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_frame_bronze", "amount": 1 }] },
+        { "level": 15, "rewards": [{ "type": "Gold", "id": "gold", "amount": 10000 }, { "type": "Essence", "id": "essence", "amount": 200 }] },
+        { "level": 20, "rewards": [{ "type": "Essence", "id": "essence", "amount": 500 }, { "type": "Item", "id": "item_chainmail", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_emote_victory", "amount": 1 }] },
+        { "level": 25, "rewards": [{ "type": "Gold", "id": "gold", "amount": 25000 }, { "type": "Item", "id": "item_mithril_blade", "amount": 1 }] },
+        { "level": 30, "rewards": [{ "type": "Essence", "id": "essence", "amount": 1000 }, { "type": "Item", "id": "item_plate_armor", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_frame_silver", "amount": 1 }] },
+        { "level": 35, "rewards": [{ "type": "Gold", "id": "gold", "amount": 50000 }, { "type": "Item", "id": "item_star_dust", "amount": 10 }] },
+        { "level": 40, "rewards": [{ "type": "Essence", "id": "essence", "amount": 2000 }, { "type": "Item", "id": "item_archmage_staff", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_portal_season1", "amount": 1 }] },
+        { "level": 45, "rewards": [{ "type": "Gold", "id": "gold", "amount": 100000 }, { "type": "Essence", "id": "essence", "amount": 3000 }] },
+        { "level": 50, "rewards": [{ "type": "Essence", "id": "essence", "amount": 5000 }, { "type": "Item", "id": "item_dragon_scale", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_avatar_season1_champion", "amount": 1 }, { "type": "Title", "id": "title_forgotten_king", "amount": 1 }] }
+      ],
+      "premiumTrackRewards": [
+        { "level": 1, "rewards": [{ "type": "Gold", "id": "gold", "amount": 2000 }, { "type": "Item", "id": "item_hp_potion_small", "amount": 10 }] },
+        { "level": 2, "rewards": [{ "type": "Essence", "id": "essence", "amount": 20 }, { "type": "Item", "id": "item_mp_potion_small", "amount": 5 }] },
+        { "level": 3, "rewards": [{ "type": "Gold", "id": "gold", "amount": 4000 }, { "type": "Item", "id": "item_ring_power", "amount": 1 }] },
+        { "level": 4, "rewards": [{ "type": "Essence", "id": "essence", "amount": 40 }, { "type": "Item", "id": "item_ring_wisdom", "amount": 1 }] },
+        { "level": 5, "rewards": [{ "type": "Gold", "id": "gold", "amount": 5000 }, { "type": "Essence", "id": "essence", "amount": 100 }, { "type": "Item", "id": "item_steel_sword", "amount": 1 }, { "type": "Unit", "id": "unit_footman", "amount": 1 }] },
+        { "level": 6, "rewards": [{ "type": "Gold", "id": "gold", "amount": 6000 }, { "type": "Item", "id": "item_hp_potion_medium", "amount": 5 }] },
+        { "level": 7, "rewards": [{ "type": "Essence", "id": "essence", "amount": 80 }, { "type": "Item", "id": "item_chainmail", "amount": 1 }] },
+        { "level": 8, "rewards": [{ "type": "Gold", "id": "gold", "amount": 8000 }, { "type": "Item", "id": "item_boots_speed", "amount": 1 }] },
+        { "level": 9, "rewards": [{ "type": "Essence", "id": "essence", "amount": 120 }, { "type": "Item", "id": "item_orb_fire", "amount": 1 }] },
+        { "level": 10, "rewards": [{ "type": "Gold", "id": "gold", "amount": 10000 }, { "type": "Essence", "id": "essence", "amount": 200 }, { "type": "Item", "id": "item_mithril_blade", "amount": 1 }, { "type": "Unit", "id": "unit_archer", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_frame_gold", "amount": 1 }] },
+        { "level": 15, "rewards": [{ "type": "Gold", "id": "gold", "amount": 20000 }, { "type": "Essence", "id": "essence", "amount": 500 }, { "type": "Unit", "id": "unit_mage", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_emote_laugh", "amount": 1 }] },
+        { "level": 20, "rewards": [{ "type": "Gold", "id": "gold", "amount": 40000 }, { "type": "Essence", "id": "essence", "amount": 1000 }, { "type": "Item", "id": "item_excalibur", "amount": 1 }, { "type": "Unit", "id": "unit_knight", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_frame_platinum", "amount": 1 }] },
+        { "level": 25, "rewards": [{ "type": "Gold", "id": "gold", "amount": 60000 }, { "type": "Essence", "id": "essence", "amount": 2000 }, { "type": "Item", "id": "item_archmage_staff", "amount": 1 }, { "type": "Unit", "id": "unit_druid", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_pet_fairy", "amount": 1 }] },
+        { "level": 30, "rewards": [{ "type": "Gold", "id": "gold", "amount": 100000 }, { "type": "Essence", "id": "essence", "amount": 3000 }, { "type": "Item", "id": "item_dragon_scale", "amount": 1 }, { "type": "Unit", "id": "unit_paladin", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_portal_season1_premium", "amount": 1 }] },
+        { "level": 35, "rewards": [{ "type": "Gold", "id": "gold", "amount": 150000 }, { "type": "Essence", "id": "essence", "amount": 5000 }, { "type": "Item", "id": "item_cloak_shadows", "amount": 1 }, { "type": "Unit", "id": "unit_assassin", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_emote_thumbs_up", "amount": 1 }] },
+        { "level": 40, "rewards": [{ "type": "Gold", "id": "gold", "amount": 250000 }, { "type": "Essence", "id": "essence", "amount": 8000 }, { "type": "Item", "id": "item_amulet_life", "amount": 1 }, { "type": "Unit", "id": "unit_dragon", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_skin_dragon_knight", "amount": 1 }] },
+        { "level": 45, "rewards": [{ "type": "Gold", "id": "gold", "amount": 400000 }, { "type": "Essence", "id": "essence", "amount": 12000 }, { "type": "Item", "id": "item_core_essence", "amount": 5 }, { "type": "Unit", "id": "unit_lich", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_avatar_season1_legend", "amount": 1 }] },
+        { "level": 50, "rewards": [{ "type": "Gold", "id": "gold", "amount": 1000000 }, { "type": "Essence", "id": "essence", "amount": 25000 }, { "type": "Item", "id": "item_core_essence", "amount": 10 }, { "type": "Unit", "id": "unit_phoenix", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_frame_diamond", "amount": 1 }, { "type": "Title", "id": "title_season1_grandmaster", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_background_season1", "amount": 1 }] }
+      ]
+    },
+    {
+      "id": "season_02",
+      "displayName": "시즌 2: 마계의 침공",
+      "description": "마계의 문이 열렸다. 악마들을 물리치고 세계를 구하라!",
+      "iconPath": "res://assets/seasons/season_02.png",
+      "startDate": "2024-04-01T00:00:00Z",
+      "endDate": "2024-06-30T23:59:59Z",
+      "maxLevel": 50,
+      "xpPerLevel": 1000,
+      "xpGrowth": 1.05,
+      "freeTrackRewards": [
+        { "level": 1, "rewards": [{ "type": "Gold", "id": "gold", "amount": 1500 }] },
+        { "level": 5, "rewards": [{ "type": "Essence", "id": "essence", "amount": 100 }, { "type": "Item", "id": "item_steel_sword", "amount": 1 }] },
+        { "level": 10, "rewards": [{ "type": "Essence", "id": "essence", "amount": 200 }, { "type": "Item", "id": "item_chainmail", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_frame_bronze_2", "amount": 1 }] },
+        { "level": 15, "rewards": [{ "type": "Gold", "id": "gold", "amount": 15000 }, { "type": "Essence", "id": "essence", "amount": 300 }] },
+        { "level": 20, "rewards": [{ "type": "Essence", "id": "essence", "amount": 600 }, { "type": "Item", "id": "item_plate_armor", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_emote_fire", "amount": 1 }] },
+        { "level": 25, "rewards": [{ "type": "Gold", "id": "gold", "amount": 35000 }, { "type": "Item", "id": "item_mithril_blade", "amount": 1 }] },
+        { "level": 30, "rewards": [{ "type": "Essence", "id": "essence", "amount": 1200 }, { "type": "Item", "id": "item_archmage_staff", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_frame_silver_2", "amount": 1 }] },
+        { "level": 35, "rewards": [{ "type": "Gold", "id": "gold", "amount": 70000 }, { "type": "Item", "id": "item_star_dust", "amount": 15 }] },
+        { "level": 40, "rewards": [{ "type": "Essence", "id": "essence", "amount": 2500 }, { "type": "Item", "id": "item_dragon_scale", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_portal_season2", "amount": 1 }] },
+        { "level": 45, "rewards": [{ "type": "Gold", "id": "gold", "amount": 150000 }, { "type": "Essence", "id": "essence", "amount": 4000 }] },
+        { "level": 50, "rewards": [{ "type": "Essence", "id": "essence", "amount": 6000 }, { "type": "Item", "id": "item_excalibur", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_avatar_season2_champion", "amount": 1 }, { "type": "Title", "id": "title_demon_slayer", "amount": 1 }] }
+      ],
+      "premiumTrackRewards": [
+        { "level": 1, "rewards": [{ "type": "Gold", "id": "gold", "amount": 3000 }, { "type": "Item", "id": "item_hp_potion_medium", "amount": 10 }] },
+        { "level": 5, "rewards": [{ "type": "Gold", "id": "gold", "amount": 8000 }, { "type": "Essence", "id": "essence", "amount": 200 }, { "type": "Unit", "id": "unit_priest", "amount": 1 }] },
+        { "level": 10, "rewards": [{ "type": "Gold", "id": "gold", "amount": 15000 }, { "type": "Essence", "id": "essence", "amount": 400 }, { "type": "Item", "id": "item_mithril_blade", "amount": 1 }, { "type": "Unit", "id": "unit_elf_archer", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_frame_gold_2", "amount": 1 }] },
+        { "level": 15, "rewards": [{ "type": "Gold", "id": "gold", "amount": 30000 }, { "type": "Essence", "id": "essence", "amount": 800 }, { "type": "Unit", "id": "unit_orc", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_emote_shrug", "amount": 1 }] },
+        { "level": 20, "rewards": [{ "type": "Gold", "id": "gold", "amount": 60000 }, { "type": "Essence", "id": "essence", "amount": 1500 }, { "type": "Item", "id": "item_excalibur", "amount": 1 }, { "type": "Unit", "id": "unit_paladin", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_frame_platinum_2", "amount": 1 }] },
+        { "level": 25, "rewards": [{ "type": "Gold", "id": "gold", "amount": 100000 }, { "type": "Essence", "id": "essence", "amount": 3000 }, { "type": "Item", "id": "item_dragon_scale", "amount": 1 }, { "type": "Unit", "id": "unit_druid", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_pet_imp", "amount": 1 }] },
+        { "level": 30, "rewards": [{ "type": "Gold", "id": "gold", "amount": 150000 }, { "type": "Essence", "id": "essence", "amount": 5000 }, { "type": "Item", "id": "item_cloak_shadows", "amount": 1 }, { "type": "Unit", "id": "unit_dragon", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_portal_season2_premium", "amount": 1 }] },
+        { "level": 35, "rewards": [{ "type": "Gold", "id": "gold", "amount": 250000 }, { "type": "Essence", "id": "essence", "amount": 8000 }, { "type": "Item", "id": "item_amulet_life", "amount": 1 }, { "type": "Unit", "id": "unit_assassin", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_emote_dance", "amount": 1 }] },
+        { "level": 40, "rewards": [{ "type": "Gold", "id": "gold", "amount": 400000 }, { "type": "Essence", "id": "essence", "amount": 12000 }, { "type": "Item", "id": "item_core_essence", "amount": 5 }, { "type": "Unit", "id": "unit_lich", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_skin_demon_hunter", "amount": 1 }] },
+        { "level": 45, "rewards": [{ "type": "Gold", "id": "gold", "amount": 600000 }, { "type": "Essence", "id": "essence", "amount": 18000 }, { "type": "Item", "id": "item_core_essence", "amount": 10 }, { "type": "Unit", "id": "unit_phoenix", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_avatar_season2_legend", "amount": 1 }] },
+        { "level": 50, "rewards": [{ "type": "Gold", "id": "gold", "amount": 2000000 }, { "type": "Essence", "id": "essence", "amount": 50000 }, { "type": "Item", "id": "item_core_essence", "amount": 20 }, { "type": "Unit", "id": "unit_phoenix", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_frame_diamond_2", "amount": 1 }, { "type": "Title", "id": "title_season2_grandmaster", "amount": 1 }, { "type": "Cosmetic", "id": "cosmetic_background_season2", "amount": 1 }] }
+      ]
+    }
+  ]
+}

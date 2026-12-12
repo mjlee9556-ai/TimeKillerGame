@@ -1,0 +1,320 @@
+[gd_scene load_steps=5 format=3 uid://uid_run_prep]
+
+[ext_resource type="Script" path="res://src/UI/Scenes/RunPreparation.cs" id="1_run_prep"]
+
+[node name="RunPreparation" type="Control"]
+script = ExtResource("1_run_prep")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 9
+size = Vector2(1080, 80)
+custom_minimum_size = Vector2(0, 80)
+theme_override_constants/h_separation = 20
+
+[node name="StageInfo" type="Label" parent="TopBar"]
+text = "1-1 잊혀진 평원"
+custom_minimum_size = Vector2(300, 40)
+theme_override_font_sizes/font = 24
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="SpacerTop1" type="Control" parent="TopBar"]
+custom_minimum_size = Vector2(100, 0)
+h_size_flags = 3
+
+[node name="ResourceDisplay" type="HBoxContainer" parent="TopBar"]
+theme_override_constants/h_separation = 30
+
+[node name="GoldDisplay" type="HBoxContainer" parent="TopBar/ResourceDisplay"]
+
+[node name="GoldIcon" type="TextureRect" parent="TopBar/ResourceDisplay/GoldDisplay"]
+custom_minimum_size = Vector2(32, 32)
+
+[node name="GoldLabel" type="Label" parent="TopBar/ResourceDisplay/GoldDisplay"]
+text = "10"
+custom_minimum_size = Vector2(80, 40)
+theme_override_font_sizes/font = 24
+custom_colors/font_color = Color(1, 0.85, 0.1, 1)
+
+[node name="EssenceDisplay" type="HBoxContainer" parent="TopBar/ResourceDisplay"]
+
+[node name="EssenceIcon" type="TextureRect" parent="TopBar/ResourceDisplay/EssenceDisplay"]
+custom_minimum_size = Vector2(32, 32)
+
+[node name="EssenceLabel" type="Label" parent="TopBar/ResourceDisplay/EssenceDisplay"]
+text = "0"
+custom_minimum_size = Vector2(80, 40)
+theme_override_font_sizes/font = 24
+custom_colors/font_color = Color(0.5, 0.3, 1, 1)
+
+[node name="LevelDisplay" type="HBoxContainer" parent="TopBar/ResourceDisplay"]
+
+[node name="LevelLabel" type="Label" parent="TopBar/ResourceDisplay/LevelDisplay"]
+text = "Lv.1"
+custom_minimum_size = Vector2(80, 40)
+theme_override_font_sizes/font = 24
+custom_colors/font_color = Color(0.3, 1, 0.5, 1)
+
+[node name="ExpBar" type="ProgressBar" parent="TopBar/ResourceDisplay/LevelDisplay"]
+custom_minimum_size = Vector2(150, 16)
+min_value = 0
+max_value = 100
+value = 0
+
+[node name="SpacerTop2" type="Control" parent="TopBar"]
+custom_minimum_size = Vector2(100, 0)
+h_size_flags = 3
+
+[node name="SpeedControls" type="HBoxContainer" parent="TopBar"]
+theme_override_constants/h_separation = 10
+
+[node name="BtnSpeed1x" type="Button" parent="TopBar/SpeedControls"]
+text = "1x"
+custom_minimum_size = Vector2(50, 40)
+toggle_mode = true
+pressed = true
+
+[node name="BtnSpeed2x" type="Button" parent="TopBar/SpeedControls"]
+text = "2x"
+custom_minimum_size = Vector2(50, 40)
+toggle_mode = true
+
+[node name="BtnSpeed4x" type="Button" parent="TopBar/SpeedControls"]
+text = "4x"
+custom_minimum_size = Vector2(50, 40)
+toggle_mode = true
+
+[node name="BtnSpeed8x" type="Button" parent="TopBar/SpeedControls"]
+text = "8x"
+custom_minimum_size = Vector2(50, 40)
+toggle_mode = true
+
+[node name="BtnMenu" type="Button" parent="TopBar"]
+text = "메뉴"
+custom_minimum_size = Vector2(80, 40)
+
+[node name="MainContent" type="HBoxContainer" parent="."]
+layout_mode = 3
+anchors_preset = 15
+offset_top = 90
+offset_bottom = 160
+theme_override_constants/h_separation = 10
+
+[node name="LeftPanel" type="VBoxContainer" parent="MainContent"]
+custom_minimum_size = Vector2(540, 0)
+v_size_flags = 3
+
+[node name="FieldArea" type="Panel" parent="MainContent/LeftPanel"]
+v_size_flags = 3
+panel_offset = Vector2(8, 8)
+
+[node name="FieldGrid" type="GridContainer" parent="MainContent/LeftPanel/FieldArea"]
+columns = 4
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+
+[node name="Slot_0" type="UnitSlot" parent="MainContent/LeftPanel/FieldArea/FieldGrid"]
+custom_minimum_size = Vector2(120, 120)
+
+[node name="Slot_1" type="UnitSlot" parent="MainContent/LeftPanel/FieldArea/FieldGrid"]
+custom_minimum_size = Vector2(120, 120)
+
+[node name="Slot_2" type="UnitSlot" parent="MainContent/LeftPanel/FieldArea/FieldGrid"]
+custom_minimum_size = Vector2(120, 120)
+
+[node name="Slot_3" type="UnitSlot" parent="MainContent/LeftPanel/FieldArea/FieldGrid"]
+custom_minimum_size = Vector2(120, 120)
+
+[node name="Slot_4" type="UnitSlot" parent="MainContent/LeftPanel/FieldArea/FieldGrid"]
+custom_minimum_size = Vector2(120, 120)
+
+[node name="Slot_5" type="UnitSlot" parent="MainContent/LeftPanel/FieldArea/FieldGrid"]
+custom_minimum_size = Vector2(120, 120)
+
+[node name="Slot_6" type="UnitSlot" parent="MainContent/LeftPanel/FieldArea/FieldGrid"]
+custom_minimum_size = Vector2(120, 120)
+
+[node name="Slot_7" type="UnitSlot" parent="MainContent/LeftPanel/FieldArea/FieldGrid"]
+custom_minimum_size = Vector2(120, 120)
+
+[node name="Slot_8" type="UnitSlot" parent="MainContent/LeftPanel/FieldArea/FieldGrid"]
+custom_minimum_size = Vector2(120, 120)
+
+[node name="Slot_9" type="UnitSlot" parent="MainContent/LeftPanel/FieldArea/FieldGrid"]
+custom_minimum_size = Vector2(120, 120)
+
+[node name="SynergyDisplay" type="VBoxContainer" parent="MainContent/LeftPanel"]
+custom_minimum_size = Vector2(0, 120)
+theme_override_constants/v_separation = 4
+
+[node name="SynergyTitle" type="Label" parent="MainContent/LeftPanel/SynergyDisplay"]
+text = "활성 시너지"
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="SynergyList" type="VBoxContainer" parent="MainContent/LeftPanel/SynergyDisplay"]
+theme_override_constants/v_separation = 2
+
+[node name="RightPanel" type="VBoxContainer" parent="MainContent"]
+custom_minimum_size = Vector2(520, 0)
+v_size_flags = 3
+
+[node name="TabBar" type="HBoxContainer" parent="MainContent/RightPanel"]
+custom_minimum_size = Vector2(0, 50)
+theme_override_constants/h_separation = 4
+
+[node name="TabShop" type="Button" parent="MainContent/RightPanel/TabBar"]
+text = "상점"
+custom_minimum_size = Vector2(120, 48)
+toggle_mode = true
+pressed = true
+theme_override_font_sizes/font = 22
+
+[node name="TabBench" type="Button" parent="MainContent/RightPanel/TabBar"]
+text = "벤치"
+custom_minimum_size = Vector2(120, 48)
+toggle_mode = true
+theme_override_font_sizes/font = 22
+
+[node name="TabItems" type="Button" parent="MainContent/RightPanel/TabBar"]
+text = "아이템"
+custom_minimum_size = Vector2(120, 48)
+toggle_mode = true
+theme_override_font_sizes/font = 22
+
+[node name="TabUpgrades" type="Button" parent="MainContent/RightPanel/TabBar"]
+text = "업그레이드"
+custom_minimum_size = Vector2(120, 48)
+toggle_mode = true
+theme_override_font_sizes/font = 22
+
+[node name="TabContent" type="Panel" parent="MainContent/RightPanel"]
+v_size_flags = 3
+panel_offset = Vector2(8, 8)
+
+[node name="ShopContainer" type="VBoxContainer" parent="MainContent/RightPanel/TabContent"]
+v_size_flags = 3
+
+[node name="ShopHeader" type="HBoxContainer" parent="MainContent/RightPanel/TabContent/ShopContainer"]
+custom_minimum_size = Vector2(0, 40)
+
+[node name="ShopRefreshBtn" type="Button" parent="MainContent/RightPanel/TabContent/ShopContainer/ShopHeader"]
+text = "새로고침 (2)"
+custom_minimum_size = Vector2(140, 40)
+theme_override_font_sizes/font = 18
+
+[node name="ShopLockBtn" type="Button" parent="MainContent/RightPanel/TabContent/ShopContainer/ShopHeader"]
+text = "고정"
+custom_minimum_size = Vector2(80, 40)
+toggle_mode = true
+theme_override_font_sizes/font = 18
+
+[node name="ShopGrid" type="GridContainer" parent="MainContent/RightPanel/TabContent/ShopContainer"]
+columns = 2
+v_size_flags = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="BenchContainer" type="VBoxContainer" parent="MainContent/RightPanel/TabContent"]
+v_size_flags = 3
+visible = false
+
+[node name="BenchLabel" type="Label" parent="MainContent/RightPanel/TabContent/BenchContainer"]
+text = "벤치 (대기열)"
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="BenchGrid" type="GridContainer" parent="MainContent/RightPanel/TabContent/BenchContainer"]
+columns = 3
+v_size_flags = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="ItemsContainer" type="VBoxContainer" parent="MainContent/RightPanel/TabContent"]
+v_size_flags = 3
+visible = false
+
+[node name="ItemsLabel" type="Label" parent="MainContent/RightPanel/TabContent/ItemsContainer"]
+text = "인벤토리"
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="ItemsGrid" type="GridContainer" parent="MainContent/RightPanel/TabContent/ItemsContainer"]
+columns = 4
+v_size_flags = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="UpgradesContainer" type="VBoxContainer" parent="MainContent/RightPanel/TabContent"]
+v_size_flags = 3
+visible = false
+
+[node name="UpgradesLabel" type="Label" parent="MainContent/RightPanel/TabContent/UpgradesContainer"]
+text = "런타임 업그레이드"
+theme_override_font_sizes/font = 20
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="UpgradesList" type="VBoxContainer" parent="MainContent/RightPanel/TabContent/UpgradesContainer"]
+v_size_flags = 3
+theme_override_constants/v_separation = 8
+
+[node name="BottomBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 3
+offset_bottom = -10
+size = Vector2(1080, 100)
+theme_override_constants/h_separation = 20
+
+[node name="WaveInfo" type="VBoxContainer" parent="BottomBar"]
+custom_minimum_size = Vector2(200, 80)
+
+[node name="WaveLabel" type="Label" parent="BottomBar/WaveInfo"]
+text = "Wave 1 / 10"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 28
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="WinStreakLabel" type="Label" parent="BottomBar/WaveInfo"]
+text = "연승: 0"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 18
+custom_colors/font_color = Color(0.3, 1, 0.5, 1)
+
+[node name="SpacerBot1" type="Control" parent="BottomBar"]
+h_size_flags = 3
+
+[node name="BtnStartCombat" type="Button" parent="BottomBar"]
+text = "전투 시작"
+custom_minimum_size = Vector2(200, 80)
+theme_override_font_sizes/font = 32
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="BtnAutoBattle" type="Button" parent="BottomBar"]
+text = "자동 전투"
+custom_minimum_size = Vector2(150, 80)
+theme_override_font_sizes/font = 24
+
+[node name="SpacerBot2" type="Control" parent="BottomBar"]
+h_size_flags = 3
+
+[node name="StatSummary" type="VBoxContainer" parent="BottomBar"]
+custom_minimum_size = Vector2(200, 80)
+
+[node name="TotalPowerLabel" type="Label" parent="BottomBar/StatSummary"]
+text = "전력: 0"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 18
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="UnitCountLabel" type="Label" parent="BottomBar/StatSummary"]
+text = "유닛: 0/10"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 16
+custom_colors/font_color = Color(0.6, 0.6, 0.7, 1)

@@ -1,0 +1,160 @@
+[gd_scene load_steps=2 format=3 uid://uid_shop_scene]
+
+[ext_resource type="Script" path="res://src/UI/Scenes/ShopScene.cs" id="1_shop_scene"]
+
+[node name="ShopScene" type="Control"]
+script = ExtResource("1_shop_scene")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.05, 0.05, 0.07, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 9
+offset_top = 15
+size = Vector2(1280, 60)
+theme_override_constants/h_separation = 20
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+text = "상점"
+custom_minimum_size = Vector2(200, 40)
+theme_override_font_sizes/font = 28
+custom_colors/font_color = Color(1, 0.95, 0.3, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ShopTabs" type="HBoxContainer" parent="TopBar"]
+theme_override_constants/h_separation = 10
+
+[node name="UnitTab" type="Button" parent="TopBar/ShopTabs"]
+text = "유닛"
+toggle_mode = true
+button_pressed = true
+custom_minimum_size = Vector2(120, 40)
+theme_override_font_sizes/font = 16
+
+[node name="ItemTab" type="Button" parent="TopBar/ShopTabs"]
+text = "아이템"
+toggle_mode = true
+custom_minimum_size = Vector2(120, 40)
+theme_override_font_sizes/font = 16
+
+[node name="GoldContainer" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+anchors_preset = 4
+theme_override_constants/h_separation = 10
+
+[node name="GoldIcon" type="TextureRect" parent="TopBar/GoldContainer"]
+size = Vector2(32, 32)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="GoldLabel" type="Label" parent="TopBar/GoldContainer"]
+text = "0"
+custom_minimum_size = Vector2(100, 40)
+theme_override_font_sizes/font = 24
+custom_colors/font_color = Color(1, 0.85, 0.1, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ShopContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 20
+offset_top = 90
+offset_right = -20
+offset_bottom = -100
+
+[node name="UnitShopScroll" type="ScrollContainer" parent="ShopContainer"]
+layout_mode = 3
+anchors_preset = 15
+horizontal_scroll_mode = 0
+
+[node name="UnitShopGrid" type="GridContainer" parent="ShopContainer/UnitShopScroll"]
+layout_mode = 3
+anchors_preset = 15
+columns = 5
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="ItemShopScroll" type="ScrollContainer" parent="ShopContainer"]
+layout_mode = 3
+anchors_preset = 15
+horizontal_scroll_mode = 0
+visible = false
+
+[node name="ItemShopGrid" type="GridContainer" parent="ShopContainer/ItemShopScroll"]
+layout_mode = 3
+anchors_preset = 15
+columns = 5
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="BottomBar" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 2
+offset_top = -80
+size = Vector2(1280, 70)
+theme_override_constants/h_separation = 20
+
+[node name="BtnReroll" type="Button" parent="BottomBar"]
+text = "새로고침"
+custom_minimum_size = Vector2(160, 50)
+theme_override_font_sizes/font = 18
+
+[node name="RerollCostLabel" type="Label" parent="BottomBar/BtnReroll"]
+layout_mode = 2
+anchors_preset = 12
+offset_left = -40
+offset_top = -25
+size = Vector2(40, 20)
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(1, 0.85, 0.1, 1)
+
+[node name="GoldIconReroll" type="TextureRect" parent="BottomBar/BtnReroll"]
+layout_mode = 2
+anchors_preset = 12
+offset_left = -60
+offset_top = -25
+size = Vector2(20, 20)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="BtnLock" type="Button" parent="BottomBar"]
+text = "잠금 (슬롯당 1G)"
+custom_minimum_size = Vector2(200, 50)
+theme_override_font_sizes/font = 16
+
+[node name="LockCostLabel" type="Label" parent="BottomBar/BtnLock"]
+layout_mode = 2
+anchors_preset = 12
+offset_left = -40
+offset_top = -25
+size = Vector2(40, 20)
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font = 14
+custom_colors/font_color = Color(1, 0.85, 0.1, 1)
+
+[node name="GoldIconLock" type="TextureRect" parent="BottomBar/BtnLock"]
+layout_mode = 2
+anchors_preset = 12
+offset_left = -60
+offset_top = -25
+size = Vector2(20, 20)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="Spacer" type="Control" parent="BottomBar"]
+size_flags_horizontal = 3
+
+[node name="BtnClose" type="Button" parent="BottomBar"]
+text = "닫기"
+custom_minimum_size = Vector2(120, 50)
+theme_override_font_sizes/font = 18

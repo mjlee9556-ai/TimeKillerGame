@@ -1,0 +1,194 @@
+[gd_scene load_steps=4 format=3 uid://uid_combat_scene]
+
+[ext_resource type="Script" path="res://src/UI/Scenes/CombatScene.cs" id="1_combat_scene"]
+[ext_resource type="PackedScene" path="res://src/UI/Components/CombatUnit.tscn" id="2_combat_unit"]
+
+[node name="CombatScene" type="Control"]
+script = ExtResource("1_combat_scene")
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="Battlefield" type="Node2D" parent="."]
+layout_mode = 3
+anchors_preset = 15
+
+[node name="PlayerField" type="Node2D" parent="Battlefield"]
+layout_mode = 2
+anchors_preset = 3
+offset_left = 50
+offset_top = 100
+offset_right = -590
+offset_bottom = -100
+
+[node name="EnemyField" type="Node2D" parent="Battlefield"]
+layout_mode = 2
+anchors_preset = 3
+offset_left = 590
+offset_top = 100
+offset_right = -50
+offset_bottom = -100
+
+[node name="UITop" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 9
+size = Vector2(1080, 80)
+custom_minimum_size = Vector2(0, 80)
+theme_override_constants/h_separation = 20
+
+[node name="WaveLabel" type="Label" parent="UITop"]
+text = "Wave 1"
+custom_minimum_size = Vector2(150, 40)
+theme_override_font_sizes/font = 28
+horizontal_alignment = 1
+custom_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="TimerLabel" type="Label" parent="UITop"]
+text = "00:00"
+custom_minimum_size = Vector2(100, 40)
+theme_override_font_sizes/font = 28
+horizontal_alignment = 1
+custom_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="SpeedDisplay" type="Label" parent="UITop"]
+text = "1x"
+custom_minimum_size = Vector2(60, 40)
+theme_override_font_sizes/font = 24
+horizontal_alignment = 1
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+
+[node name="SpacerTop" type="Control" parent="UITop"]
+h_size_flags = 3
+
+[node name="PlayerPortrait" type="HBoxContainer" parent="UITop"]
+theme_override_constants/h_separation = 10
+
+[node name="PlayerHPBar" type="ProgressBar" parent="UITop/PlayerPortrait"]
+custom_minimum_size = Vector2(200, 20)
+min_value = 0
+max_value = 100
+value = 100
+
+[node name="PlayerHPLabel" type="Label" parent="UITop/PlayerPortrait"]
+text = "100/100"
+custom_minimum_size = Vector2(80, 20)
+theme_override_font_sizes/font = 14
+horizontal_alignment = 1
+
+[node name="EnemyPortrait" type="HBoxContainer" parent="UITop"]
+theme_override_constants/h_separation = 10
+
+[node name="EnemyHPBar" type="ProgressBar" parent="UITop/EnemyPortrait"]
+custom_minimum_size = Vector2(200, 20)
+min_value = 0
+max_value = 100
+value = 100
+
+[node name="EnemyHPLabel" type="Label" parent="UITop/EnemyPortrait"]
+text = "100/100"
+custom_minimum_size = Vector2(80, 20)
+theme_override_font_sizes/font = 14
+horizontal_alignment = 1
+
+[node name="UIBottom" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 3
+offset_bottom = -10
+size = Vector2(1080, 100)
+theme_override_constants/h_separation = 20
+
+[node name="BtnSpeed1x" type="Button" parent="UIBottom"]
+text = "1x"
+custom_minimum_size = Vector2(60, 50)
+toggle_mode = true
+pressed = true
+
+[node name="BtnSpeed2x" type="Button" parent="UIBottom"]
+text = "2x"
+custom_minimum_size = Vector2(60, 50)
+toggle_mode = true
+
+[node name="BtnSpeed4x" type="Button" parent="UIBottom"]
+text = "4x"
+custom_minimum_size = Vector2(60, 50)
+toggle_mode = true
+
+[node name="BtnSpeed8x" type="Button" parent="UIBottom"]
+text = "8x"
+custom_minimum_size = Vector2(60, 50)
+toggle_mode = true
+
+[node name="SpacerBot1" type="Control" parent="UIBottom"]
+h_size_flags = 3
+
+[node name="BtnAuto" type="Button" parent="UIBottom"]
+text = "자동"
+custom_minimum_size = Vector2(100, 50)
+toggle_mode = true
+theme_override_font_sizes/font = 18
+
+[node name="BtnSkip" type="Button" parent="UIBottom"]
+text = "스킵"
+custom_minimum_size = Vector2(100, 50)
+theme_override_font_sizes/font = 18
+
+[node name="SpacerBot2" type="Control" parent="UIBottom"]
+h_size_flags = 3
+
+[node name="CombatLog" type="RichTextLabel" parent="."]
+layout_mode = 2
+anchors_preset = 1
+offset_left = 10
+offset_top = 100
+offset_right = -10
+offset_bottom = -120
+size = Vector2(200, 700)
+custom_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+theme_override_font_sizes/font = 14
+bbcode_enabled = true
+scroll_active = true
+
+[node name="ResultPopup" type="Panel" parent="."]
+layout_mode = 3
+anchors_preset = 15
+visible = false
+panel_offset = Vector2(200, 150)
+
+[node name="ResultTitle" type="Label" parent="ResultPopup"]
+text = "승리!"
+layout_mode = 2
+anchors_preset = 9
+offset_top = 20
+size = Vector2(680, 60)
+horizontal_alignment = 1
+theme_override_font_sizes/font = 48
+custom_colors/font_color = Color(0.3, 1, 0.5, 1)
+
+[node name="ResultRewards" type="VBoxContainer" parent="ResultPopup"]
+layout_mode = 2
+anchors_preset = 14
+offset_top = 100
+size = Vector2(680, 200)
+theme_override_constants/v_separation = 10
+alignment = 1
+
+[node name="ResultRewardsLabel" type="Label" parent="ResultPopup/ResultRewards"]
+text = "획득 보상"
+theme_override_font_sizes/font = 24
+custom_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="ResultRewardsList" type="HBoxContainer" parent="ResultPopup/ResultRewards"]
+alignment = 1
+theme_override_constants/h_separation = 20
+
+[node name="BtnContinue" type="Button" parent="ResultPopup"]
+text = "계속"
+layout_mode = 2
+anchors_preset = 3
+offset_bottom = -20
+size = Vector2(200, 60)
+theme_override_font_sizes/font = 24

@@ -1,0 +1,127 @@
+[gd_scene load_steps=2 format=3 uid://uid_shop_item_slot]
+
+[ext_resource type="Script" path="res://src/UI/Components/ShopItemSlot.cs" id="1_shop_item_slot"]
+
+[node name="ShopItemSlot" type="Control"]
+script = ExtResource("1_shop_item_slot")
+layout_mode = 3
+anchors_preset = 15
+custom_minimum_size = Vector2(180, 280)
+
+[node name="RarityGlow" type="TextureRect" parent="."]
+layout_mode = 2
+anchors_preset = 15
+offset_left = -5
+offset_top = -5
+offset_right = 5
+offset_bottom = 5
+expand_mode = 2
+stretch_mode = 1
+visible = false
+modulate = Color(1, 1, 1, 0.3)
+
+[node name="Frame" type="Panel" parent="."]
+layout_mode = 3
+anchors_preset = 15
+
+[node name="PanelStyle" type="StyleBoxFlat" parent="Frame/theme_override_styleboxes/panel"]
+bg_color = Color(0.12, 0.12, 0.15, 0.95)
+border_width_top = 2
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.3, 0.3, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="LockButton" type="CheckButton" parent="."]
+layout_mode = 2
+anchors_preset = 5
+offset_left = -30
+offset_top = -10
+size = Vector2(28, 28)
+theme_override_constants/h_separation = 4
+
+[node name="Icon" type="TextureRect" parent="Frame"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 15
+offset_top = 15
+size = Vector2(64, 64)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="Info" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+anchors_preset = 14
+offset_left = 15
+offset_top = 90
+offset_right = -15
+offset_bottom = -100
+theme_override_constants/v_separation = 4
+
+[node name="NameLabel" type="Label" parent="Frame/Info"]
+text = "아이템 이름"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 14
+autowrap_mode = 1
+
+[node name="TypeLabel" type="Label" parent="Frame/Info"]
+text = "타입"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 11
+custom_colors/font_color = Color(0.7, 0.8, 1, 1)
+
+[node name="RarityLabel" type="Label" parent="Frame/Info"]
+text = "희귀도"
+horizontal_alignment = 1
+theme_override_font_sizes/font = 11
+custom_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="DescriptionLabel" type="Label" parent="Frame"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 15
+offset_top = 180
+offset_right = -15
+size = Vector2(150, 40)
+theme_override_font_sizes/font = 10
+custom_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="TagsContainer" type="HBoxContainer" parent="Frame"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = 10
+offset_top = 225
+offset_right = -10
+size = Vector2(160, 22)
+theme_override_constants/h_separation = 3
+alignment = 2
+
+[node name="CostContainer" type="HBoxContainer" parent="Frame"]
+layout_mode = 2
+anchors_preset = 2
+offset_top = -55
+size = Vector2(150, 45)
+theme_override_constants/h_separation = 5
+alignment = 2
+
+[node name="GoldIcon" type="TextureRect" parent="Frame/CostContainer"]
+size = Vector2(24, 24)
+expand_mode = 2
+stretch_mode = 1
+
+[node name="CostLabel" type="Label" parent="Frame/CostContainer"]
+text = "0"
+vertical_alignment = 1
+theme_override_font_sizes/font = 18
+custom_colors/font_color = Color(1, 0.85, 0.1, 1)
+
+[node name="BuyButton" type="Button" parent="Frame/CostContainer"]
+text = "구매"
+custom_minimum_size = Vector2(60, 30)
+theme_override_font_sizes/font = 12

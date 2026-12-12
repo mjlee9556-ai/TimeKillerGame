@@ -1,0 +1,211 @@
+==========================================================
+TimeKillerGame - 프로젝트 진행 상황 정리
+==========================================================
+
+작성일: 2026-12-12
+작업 위치: D:\Product\_Something\TimeKillerGame
+
+==========================================================
+1. 프로젝트 개요
+==========================================================
+- 게임 유형: 하이브리드 캐주얼 로그라이트 (오토배틀러 + 아이들 + 덱빌더)
+- 타겟 플랫폼: Google Play, Apple App Store, Steam, GOG
+- 엔진: Godot 4.3+ (C# / .NET 8)
+- 핵심 설계 원칙:
+  * 데이터 주도 설계 (JSON/CSV)
+  * 이벤트 기반 아키텍처
+  * 오브젝트 풀링
+  * 세이브/로드 + 클라우드 동기화
+  * 비 P2W 수익화 (배틀패스, 코스메틱만)
+  * 크로스 플랫폼 입력 추상화
+  * 메타 진행 시스템 (마스터리, 프레스티지, 시즌패스, 건물)
+
+==========================================================
+2. 완료된 핵심 시스템 (src/)
+==========================================================
+
+[Core]
+├── GameEvents.cs          - 전역 이벤트 버스 (싱글톤)
+├── GameConfig.cs          - 게임 상수 및 런타임 설정
+├── SceneManager.cs        - 비동기 씬 로딩, 오버레이 관리
+├── InputManager.cs        - 크로스 플랫폼 입력 추상화 (터치/마우스/게임패드/키보드)
+├── AudioManager.cs        - 오디오 관리 (BGM, SFX, 풀링)
+├── PoolManager.cs         - 오브젝트 풀링 시스템
+├── StoreManager.cs        - 비 P2W 수익화 (코스메틱만: 스킨, 이모트, 프레임, 배경, 시즌패스 프리미엄)
+└── DataManager.cs         - 모든 게임 데이터 JSON 로드/관리 (수정 완료)
+
+[Data]
+├── SaveManager.cs         - 세이브/로드 + 클라우드 동기화 추상화
+│   └── ICloudProvider (Steam/GooglePlay/GameCenter/Null 구현체)
+
+[Gameplay]
+├── CombatSystem.cs        - 오토배틀 전투 시스템
+├── SynergySystem.cs       - 시너지 계산 (종족/직업/특성/속성)
+├── RunManager.cs          - 런 관리, 상점, 웨이브, 보상, 메타 연동
+├── UnitInstance.cs        - 런타임 유닛 (계산된 스탯, 장비, 버프)
+├── ItemInstance.cs        - 런타임 아이템 (스탯 수정자)
+
+[Meta]
+├── MetaManager.cs         - 메타 진행 (마스터리, 프레스티지, 시즌패스, 건물, 업적)
+├── IdleManager.cs         - 오프라인 진행
+
+[Net]
+└── NetworkManager.cs      - 원격 설정, 분석 이벤트, HTTP 통신 (재시도 로직)
+
+[UI/Scenes]
+├── MainMenu.cs/tscn       - 메인 메뉴
+├── RunPreparation.cs/tscn - 런 준비 화면
+├── CombatScene.cs/tscn    - 전투 씬
+├── ShopScene.cs/tscn      - 상점 씬
+├── RewardSelection.cs/tscn - 보상 선택 (3지선다)
+├── MetaProgression.cs/tscn - 메타 진행 화면
+├── Collection.cs/tscn     - 도감 (유닛/아이템/스킬/코스메틱)
+├── SettingsMenu.cs/tscn   - 설정 메뉴
+├── RunEndScreen.cs/tscn   - 런 종료 화면
+└── LoadingScreen.cs/tscn  - 로딩 화면
+
+[UI/Components]
+├── UnitSlot.cs/tscn       - 유닛 슬롯
+├── ShopUnitSlot.cs/tscn   - 상점 유닛 슬롯
+├── ShopItemSlot.cs/tscn   - 상점 아이템 슬롯
+├── CombatUnit.cs/tscn     - 전투 유닛 표시
+├── RewardCard.cs/tscn     - 보상 카드
+├── MasteryTreeUI.cs/tscn  - 마스터리 트리 UI
+├── BuildingUI.cs/tscn     - 건물 UI
+├── PrestigeUI.cs/tscn     - 프레스티지 UI
+├── SeasonPassUI.cs/tscn   - 시즌패스 UI
+├── UnitCollectionUI.cs/tscn   - 유닛 도감
+├── ItemCollectionUI.cs/tscn   - 아이템 도감
+├── SkillCollectionUI.cs/tscn  - 스킬 도감
+└── CosmeticCollectionUI.cs/tscn - 코스메틱 도감
+
+==========================================================
+3. 데이터 파일 (assets/data/)
+==========================================================
+├── units.json          - 16개 유닛 (baseStats, growthStats, synergyIds, skills 중첩 구조)
+├── items.json          - 29개 아이템 (stats 객체, uniqueEffect, tags)
+├── synergies.json      - 25개 시너지 (tiers 배열: requiredCount, bonuses dict)
+├── skills.json         - 29개 스킬 (levels 배열: requiredUnitLevel 기반)
+├── stages.json         - 10개 스테이지 (4챕터, enemyPool/bossPool 배열)
+├── buildings.json      - 16개 건물 (levels 객체: production, cost, effects)
+├── masteries.json      - 5개 마스터리 트리 (ranks 객체)
+├── season_pass.json    - 2개 시즌 (freeTrack/premiumTrack 객체)
+├── enemies.json        - 14개 적 (평평한 배열, ID 불일치 문제 있음)
+├── shop_pools.json     - 4개 상점 풀 (weights 객체, 유닛 ID 불일치 문제 있음)
+└── reward_tables.json  - 19개 보상 테이블 (평평한 배열)
+
+==========================================================
+4. 최근 수정 사항 (DataManager 스키마 매핑 수정)
+==========================================================
+문제: DataManager가 기대하는 JSON 스키마와 실제 JSON 파일 구조 불일치
+- skills.json: type/targetType enum 값 불일치, levels가 object가 아닌 배열
+- enemies.json: 스테이지가 참조하는 ID(enemy_slime 등) vs 실제 ID(enemy_slime_01 등) 불일치
+- shop_pools.json: 참조하는 유닛 ID(unit_warrior_01 등) vs 실제 ID(unit_peasant 등) 불일치
+- enemy Orc_01: ID에 공백 포함
+
+해결: DataManager.cs 전체 재작성으로 실제 JSON 스키마에 맞춤
+- SkillData: damageType 기반 SkillType 매핑, targetType 확장(Backline, Corpse, PassiveAura 추가)
+- StageData: 호환용 계산 프로퍼티 추가 (StageIndex, RecommendedPower, RewardTableId, ShopPoolId, Modifiers)
+- SkillData: 호환용 계산 프로퍼티 추가 (MaxLevel, LevelsByRequiredLevel)
+
+==========================================================
+5. 남은 작업 (TODO)
+==========================================================
+
+[데이터 수정 필요]
+□ enemies.json: 스테이지 참조 ID에 맞춰 적 데이터 확장 (enemy_slime, enemy_goblin_scout 등 80여 개 추가)
+□ shop_pools.json: 실제 유닛 ID(unit_peasant, unit_footman 등)로 변경
+□ enemy Orc_01 ID 공백 제거 (enemy_orc_01)
+
+[빌드/테스트]
+□ .NET 8 SDK 설치 확인
+□ Godot 4.3+ 설치 확인
+□ 프로젝트 빌드 및 실행 검증
+
+[플랫폼별 구현 필요]
+□ SaveManager: SteamCloudProvider, GooglePlayCloudProvider, GameCenterCloudProvider 실제 구현
+□ StoreManager: 실제 IAP 연동 (Google Play Billing, Apple StoreKit, Steamworks)
+□ NetworkManager: 실제 백엔드 엔드포인트 연결
+
+[에셋 제작]
+□ 유닛/적/아이템/스킬 아이콘 (PNG)
+□ 배경 아트 (스테이지별)
+□ UI 아틀라스, 폰트 (NotoSansKR)
+□ 사운드 이펙트, BGM
+□ 셰이더 (아웃라인 등)
+
+[콘텐츠 확장]
+□ 추가 유닛, 시너지, 스테이지, 스킬
+□ 밸런스 테스트 및 조정
+□ 튜토리얼 시스템
+
+==========================================================
+6. 설정 파일
+==========================================================
+├── project.godot       - Godot 프로젝트 설정 (오토로드 13개 싱글톤 등록됨)
+├── TimeKiller.csproj   - .NET 8 프로젝트 (Newtonsoft.Json, GodotSharp 4.3.0)
+└── .gitignore          - (생성 필요)
+
+==========================================================
+7. 아키텍처 다이어그램 (텍스트)
+==========================================================
+
+[GameEvents] ← 전역 이벤트 버스 (모든 시스템 간 통신)
+     ↑
+     ├─ [DataManager] → JSON 데이터 로드/캐싱/검증
+     ├─ [SaveManager] → 세이브/로드 + ICloudProvider
+     ├─ [SceneManager] → 씬 전환/오버레이
+     ├─ [InputManager] → 입력 추상화
+     ├─ [AudioManager] → 오디오
+     ├─ [PoolManager] → 오브젝트 풀링
+     ├─ [StoreManager] → 수익화 (코스메틱만)
+     ├─ [NetworkManager] → 원격설정/분석/HTTP
+     ├─ [RunManager] ← Gameplay 핵심 (전투, 상점, 웨이브)
+     │     ├─ [CombatSystem] → 오토배틀 로직
+     │     ├─ [SynergySystem] → 시너지 계산
+     │     ├─ UnitInstance/ItemInstance → 런타임 데이터
+     ├─ [MetaManager] ← 메타 진행 (마스터리, 프레스티지, 시즌, 건물)
+     ├─ [IdleManager] ← 오프라인 진행
+     └─ [UI Systems] → 모든 UI 씬/컴포넌트
+
+==========================================================
+8. 주요 클래스/인터페이스 요약
+==========================================================
+
+데이터 클래스 (DataManager 내부):
+- UnitData, ItemData, SynergyData, SkillData, StageData
+- BuildingData, MasteryData, SeasonData, EnemyData
+- ShopPoolData, RewardTableData
+
+런타임 클래스:
+- UnitInstance: 레벨/별/장비/버프 적용된 최종 스탯 계산
+- ItemInstance: 장착 시 스탯 수정자 제공
+
+메타 클래스:
+- MasteryNode: 마스터리 트리 노드 (랭크별 비용/효과)
+- BuildingInstance: 건물 레벨/생산량 관리
+- SeasonProgress: 시즌패스 티어 진행도
+
+==========================================================
+9. 실행 방법 (환경 구성 후)
+==========================================================
+1. .NET 8 SDK 설치: https://dotnet.microsoft.com/download/dotnet/8.0
+2. Godot 4.3+ (.NET 버전) 설치: https://godotengine.org/download
+3. 프로젝트 폴더에서: dotnet build
+4. Godot 에디터에서 프로젝트 열기 → 실행 (F5)
+
+==========================================================
+10. 참고: Git 초기화 및 푸시 명령어
+==========================================================
+cd D:\Product\_Something\TimeKillerGame
+git init
+git add .
+git commit -m "Initial commit: TimeKillerGame core systems + data"
+git branch -M main
+git remote add origin https://github.com/<YOUR_USERNAME>/<REPO_NAME>.git
+git push -u origin main
+
+==========================================================
+작업 완료: DataManager 스키마 매핑 수정 완료
+다음 단계: enemies.json, shop_pools.json 데이터 정합성 맞춘 후 빌드 검증
+==========================================================

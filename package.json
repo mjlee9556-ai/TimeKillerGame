@@ -1,15 +1,16 @@
 {
   "name": "afterglow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node tests/test.cjs",
+    "test": "node tests/test.cjs && node tests/2026-12-13-reload.cjs",
+    "test:storage": "node tests/storage.cjs",
     "test:browser": "npm run build && node tests/check.cjs",
-    "verify": "npm test && npm run test:browser"
+    "verify": "npm test && npm run test:storage && npm run test:browser"
   },
   "dependencies": {
     "three": "^0.160.0"

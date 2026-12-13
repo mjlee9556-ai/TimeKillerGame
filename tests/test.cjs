@@ -3,7 +3,8 @@ const fs = require("fs");
 const path = require("node:path");
 const nodes = {};
 const document = { getElementById: (id) => (nodes[id] ??= { style: {} }) };
-const localStorage = { getItem() {}, setItem() {} };
+const store = new Map();
+const localStorage = { getItem(k) {return store.get(k) ?? null}, setItem(k,v) {store.set(k,v)} };
 function addEventListener() {}
 function setInterval() {}
 function requestAnimationFrame() {}
@@ -16,7 +17,7 @@ const code =
     .readFileSync(path.join(__dirname, "../src/game.ts"), "utf8")
     .replace(/^import .*$/gm, "");
 eval(
-  require("esbuild").transformSync(code, { loader: "ts" }).code +
+  (require("node:module").stripTypeScriptTypes?.(code) ?? require("esbuild").transformSync(code, { loader: "ts" }).code) +
     `
 nodes.start.onclick()
 assert.equal(Object.keys(skills).length,64)

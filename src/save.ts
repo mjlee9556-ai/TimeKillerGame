@@ -148,12 +148,14 @@ function validRun(r, model) {
       50000,
       (f) =>
         position(f) &&
+        (f.bend === undefined || number(f.bend, -1, 1)) &&
+        (f.scale === undefined || number(f.scale, 0)) &&
         number(f.time, 0) &&
         (f.kind
           ? number(f.life, 0.001) &&
             (["pulse", "smitePulse"].includes(f.kind)
               ? number(f.r, 0)
-              : ["bolt", "rage", "frost", "smite"].includes(f.kind) &&
+              : ["bolt", "rage", "frost", "smite", "meteor", "curse"].includes(f.kind) &&
                 number(f.amount))
           : f.r !== undefined
             ? number(f.r, 0)
@@ -191,11 +193,12 @@ function validProfile(data, model) {
   );
 }
 
-export function encodeSave(data, model) {
+export function encodeSave(data, model, local = false) {
   if (!validProfile(data, model))
     throw Error(
       "저장 상태를 확인하세요. 이전 버전의 전투는 이어하기 후 다시 내보내세요.",
     );
+  if (local) return JSON.stringify(data);
   return JSON.stringify({
     format,
     version,

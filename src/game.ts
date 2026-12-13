@@ -30,7 +30,7 @@ const labels =
     " ",
   );
 const key = "afterglow.pc.v1";
-let db = JSON.parse(localStorage.getItem(key) || "null") || {
+let db: any = {
   gold: 0,
   parts: 0,
   stone: 0,
@@ -47,10 +47,7 @@ let db = JSON.parse(localStorage.getItem(key) || "null") || {
   speed: 0,
 };
 let config = db.settings;
-if (!db.speedVersion) {
-  db.speed = [0, 1, 2, 2, 3, 4][db.speed] ?? 0;
-  db.speedVersion = 2;
-}
+db.speedVersion = 2;
 const rnd = (n) => Math.floor(Math.random() * n);
 const pick = (a) => a[rnd(a.length)];
 const clock = (t) =>
@@ -67,18 +64,124 @@ function say(txt) {
   clearTimeout(messageTimer);
   messageTimer = setTimeout(() => (notice.textContent = ""), 2200);
 }
-function save() {
+const backupKey = key + ".backup";
+let lastStored: string | null = null;
+let pendingResult: any = null;
+const combatModes = new Set(["play","paused","cards","boundary","config"]);
+
+// Accept the same data as portable saves. Upgrade old local runs in isolation.
+function readProfile(raw) {
+  if (raw == null) return null;
+  const old = {db, config, p};
   try {
-    localStorage.setItem(key, JSON.stringify(db));
+    const data = JSON.parse(raw);
+    if (!data.speedVersion) {
+      data.speed = [0,1,2,2,3,4][data.speed] ?? 0;
+      data.speedVersion = 2;
+    }
+    if (data.run && (data.run.traitVersion == null || data.run.traitVersion === 1)) {
+      const r = data.run;
+      if (!Array.isArray(r.queue) || !r.stats || !Number.isFinite(r.t) ||
+          !Number.isInteger(r.hp) || !Number.isInteger(r.gun) ||
+          Object.values(r.stats).reduce((s:number,n:any) =>
+            s + (Number.isSafeInteger(n) && n > 0 ? n : Infinity), 0) > 10000) return null;
+      db = data;
+      config = db.settings;
+      p = {...fresh(), ...r, traitVersion:r.traitVersion};
+      upgradeSave();
+      data.run = p;
+    }
+    encodeSave(data,saveModel());
+    return data;
+  } catch { return null; }
+  finally { db = old.db; config = old.config; p = old.p; }
+}
+
+function boot() {
+  let raw, backup;
+  try {
+    raw = localStorage.getItem(key) ?? null;
+    backup = localStorage.getItem(backupKey) ?? null;
+  } catch { return blocked("브라우저에서 저장소 접근을 허용한 후 다시 시도하세요."); }
+  const primary = readProfile(raw);
+  const fallback = primary ? null : readProfile(backup);
+  if (!primary && (raw !== null || backup !== null)) {
+    if (!fallback && !confirm("저장 기록과 정상 백업을 찾을 수 없습니다. 손상된 자료를 별도 보관하고 새로 시작할까요? 취소하면 기존 자료를 유지합니다.")) {
+      return blocked("기존 자료를 그대로 두었습니다.", raw ?? backup);
+    }
+    try {
+      if ((localStorage.getItem(key) ?? null) !== raw ||
+          (localStorage.getItem(backupKey) ?? null) !== backup) return boot();
+      // Never replace unreadable data before its exact bytes have been archived.
+      const prefix = key + ".damaged." + Date.now() + "." + Math.random().toString(36).slice(2);
+      if (raw !== null) localStorage.setItem(prefix, raw);
+      if (!fallback && backup !== null) localStorage.setItem(prefix+".backup", backup);
+      const restored = JSON.stringify(fallback || db);
+      if (!fallback) localStorage.setItem(backupKey, restored);
+      localStorage.setItem(key, restored);
+      raw = restored;
+    } catch { return blocked("저장 공간을 확보한 뒤 다시 시도하세요. 복구 대상은 보존했습니다.", raw ?? backup); }
+  }
+  lastStored = raw;
+  db = primary || fallback || db;
+  config = db.settings;
+  home();
+  if (primary && backup === null) {
+    try { localStorage.setItem(backupKey, raw); }
+    catch { say("첫 백업 실패 · 저장 공간을 확인하세요."); }
+  }
+  if (fallback) say("정상 백업에서 복구했습니다. 최근 진행 상황을 확인하세요.");
+}
+function blocked(message, raw = null) {
+  show("recovery", "<h2>저장 기록 보호 중</h2><p>"+message+"</p>"+
+    btn("retryBoot","다시 시도","main")+
+    (raw !== null ? btn("rawSave","원본 내려받기") : ""));
+  bind("retryBoot", boot);
+  if (raw !== null) bind("rawSave", () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([raw],{type:"application/json"}));
+    link.download = "Afterglow-damaged-"+Date.now()+".json";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  });
+}
+function save(candidate = db) {
+  try {
+    if ((localStorage.getItem(key) ?? null) !== lastStored) {
+      say("저장 기록이 변경되었습니다. 내보내기로 보관 후 다른 탭을 확인하세요.");
+      return false;
+    }
+    let next;
+    try { next = encodeSave(candidate, saveModel(), true); }
+    catch {
+      say("저장 데이터 검사 실패 · 기존 기록을 유지했습니다.");
+      return false;
+    }
+    if (next === lastStored) return true;
+    if (lastStored !== null && localStorage.getItem(backupKey) !== lastStored)
+      localStorage.setItem(backupKey,lastStored);
+    localStorage.setItem(key,next);
+    const first = lastStored === null;
+    lastStored = next;
+    if (first) {
+      try { localStorage.setItem(backupKey,next); }
+      catch { say("저장 완료 · 첫 백업 공간이 부족합니다."); }
+    }
+    return true;
   } catch {
-    say("저장 공간을 확인하세요");
+    say("저장 실패 · 저장 공간과 접근 권한을 확인하고 다시 시도하세요.");
+    return false;
   }
 }
+function commit(candidate) {
+  if (!save(candidate)) return false;
+  db = candidate;
+  config = db.settings;
+  return true;
+}
 function checkpoint() {
-  if (mode !== "home" && mode !== "result") {
-    db.run = p;
-    save();
-  }
+  if (!combatModes.has(mode)) return !pendingResult;
+  return commit({...db,run:p});
 }
 function show(state, html) {
   mode = state;
@@ -267,7 +370,7 @@ function saveModel() {
 }
 function exportSave() {
   try {
-    const snapshot = mode === "home" ? db : { ...db, run: p };
+    const snapshot = pendingResult?.data ?? (mode === "home" ? db : { ...db, run: p });
     const blob = new Blob([encodeSave(snapshot, saveModel())], {
       type: "application/json",
     });
@@ -328,14 +431,7 @@ async function importSave(file) {
     )
   )
     return;
-  // Only swap the live profile after the single localStorage write succeeds.
-  try {
-    localStorage.setItem(key, JSON.stringify(data));
-  } catch {
-    return say("저장 공간 부족 또는 접근 제한으로 기존 기록을 유지했습니다.");
-  }
-  db = data;
-  config = data.settings;
+  if (!commit(data)) return;
   home();
   say(
     run
@@ -350,7 +446,7 @@ function home() {
   hud.innerHTML = "";
   show(
     "home",
-    "<small>AFTERGLOW　 /　 PC 03</small><h1>잔광<br><span>격리구역</span></h1><p>검역소에서 12분을 버티고 보스를 처치하세요.</p>" +
+    "<small>AFTERGLOW　 /　 v0.1.1</small><h1>잔광<br><span>격리구역</span></h1><p>검역소에서 12분을 버티고 보스를 처치하세요.</p>" +
       wallet() +
       (db.run
         ? '<div class="row">' +
@@ -390,8 +486,7 @@ function home() {
       "킬</p>",
   );
   $("gun").onchange = () => {
-    db.gun = +$("gun").value;
-    save();
+    if (!commit({...db,gun:+$("gun").value})) $("gun").value = String(db.gun);
   };
   bind("exportSave", exportSave);
   const picker = $("loadFile") as HTMLInputElement;
@@ -460,26 +555,27 @@ function shop() {
   );
   function buy(currency, cost, action) {
     if (db[currency] < cost) return say("재료가 부족합니다");
-    db[currency] -= cost;
-    action();
-    save();
+    const draft = structuredClone(db);
+    draft[currency] -= cost;
+    action(draft);
+    if (!commit(draft)) return;
     shop();
   }
-  bind("pow", () => buy("gold", 200 + db.power * 150, () => db.power++));
-  bind("heart", () => buy("gold", 800 + db.life * 800, () => db.life++));
+  bind("pow", () => buy("gold", 200 + db.power * 150, (draft) => draft.power++));
+  bind("heart", () => buy("gold", 800 + db.life * 800, (draft) => draft.life++));
   bind("upgrade", () =>
-    l < 100 ? buy("parts", 4 * l, () => db.levels[i]++) : say("최대 레벨"),
+    l < 100 ? buy("parts", 4 * l, (draft) => draft.levels[i]++) : say("최대 레벨"),
   );
   bind("refund", () => {
     if (l > 1 && confirm("강화 부품의 90%를 반환합니다. 초기화할까요?"))
-      buy("parts", 0, () => {
-        db.parts += Math.floor(1.8 * l * (l - 1));
-        db.levels[i] = 1;
+      buy("parts", 0, (draft) => {
+        draft.parts += Math.floor(1.8 * l * (l - 1));
+        draft.levels[i] = 1;
       });
   });
   gear.forEach((_, j) =>
     bind("slot" + j, () =>
-      buy("stone", (db.slots[j] + 1) * 5, () => db.slots[j]++),
+      buy("stone", (db.slots[j] + 1) * 5, (draft) => draft.slots[j]++),
     ),
   );
   bind("back", home);
@@ -542,12 +638,11 @@ function settings(active) {
     )
       return say("보유량을 포함해 안전한 범위의 양의 정수를 입력하세요");
     if (!amounts.some(Boolean)) return say("지급할 수량을 입력하세요");
-    keys.forEach((k, i) => {
-      db[k] += amounts[i];
-      fields[i].value = "";
-    });
+    const draft = {...db};
+    keys.forEach((k,i) => { draft[k] += amounts[i]; });
+    if (!commit(draft)) return;
+    fields.forEach(el => { el.value = ""; });
     $("balance").innerHTML = wallet();
-    save();
     say("재화 지급 완료");
   });
   bind("god", () => {
@@ -555,8 +650,7 @@ function settings(active) {
     $("god").textContent = "무적 " + (db.god ? "ON" : "OFF");
   });
   bind("all", () => {
-    db.all = true;
-    save();
+    if (!commit({...db, all:true})) return;
     say("모든 주무기 해금");
   });
   bind("reset", () => {
@@ -575,7 +669,7 @@ function settings(active) {
     config.life = Math.ceil(config.life);
     config.maxZoom = Math.max(1.5, Math.min(3, config.maxZoom));
     config.density = Math.min(config.density, 3);
-    save();
+    if (!save()) return;
     active ? pause() : home();
   }
   bind("back", apply);
@@ -625,7 +719,7 @@ const skills = {
     "징벌",
     "재장전 완료 시 공격 범위 안의 모든 적에게 공격력의 30%만큼 빛 피해",
   ],
-  "91": ["강력 사격", "탄환 피해 +35% · 밀어내는 힘 +20%"],
+  "91": ["강력 사격", "탄환 피해 +35% · 주 공격으로 일반 적을 0.2m 밀어냄"],
   "92": [
     "조각 분출",
     "적이 쓰러지면 주변으로 총알 조각 3개를 발사합니다. 각 조각은 일반 탄환 피해의 10%를 줍니다.",
@@ -678,9 +772,9 @@ const skills = {
   ],
   "135": [
     "불꽃 인챈트",
-    "탄환 적중 시 50% 확률로 중첩 화상 · 3초간 매초 공격력 15%",
+    "탄환 적중 시 50% 확률로 중첩 화상 · 3초간 매초 공격력 15% · 유성은 별도 습득",
   ],
-  "136": ["불꽃 유성", "5회 발사마다 공격력 60%의 운석이 떨어져 화상 부여"],
+  "136": ["불꽃 유성", "획득 후 주 공격 5회마다 대상 1명에게 유성 낙하 · 공격력 60% 피해와 3초 화상"],
   "137": ["불꽃 정통", "화염 피해 +70%"],
   "138": ["난류", "화상을 입힐 때 0.1% 확률로 Life 1 회복"],
   "140": ["마도", "탄환이 25% 확률로 저주 부여 · 2초 후 공격력 200% 피해"],
@@ -692,7 +786,7 @@ const skills = {
   "150": ["거인 자객", "정예·보스 피해 +30% · 탄퍼짐 −15°"],
   "151": [
     "살육의 쾌감",
-    "정예·보스 피해 +15% · 처치마다 탄환 피해 +12% (최대 10회)",
+    "정예·보스 피해 +15% · 정예·보스 처치마다 탄환 피해 +12% (최대 10회)",
   ],
   "152": [
     "강강약약",
@@ -977,8 +1071,7 @@ function pause() {
   bind("exportSave", exportSave);
   bind("resume", proceed);
   bind("save", () => {
-    checkpoint();
-    home();
+    if (checkpoint()) home();
   });
   bind("dev", () => settings(true));
   bind("finish", () => finish("전투 종료"));
@@ -1053,24 +1146,39 @@ function boundary() {
   checkpoint();
 }
 function finish(title) {
-  if (mode === "result") return;
+  if (mode === "result" || pendingResult) return;
+  const rewards = {...p,items:[...p.items]};
   if (p.stage || p.choice) {
     const x = rnd(107);
-    p.items.push([
+    rewards.items.push([
       rnd(6),
       1 + [40, 70, 90, 100, 105].filter((v) => x >= v).length,
     ]);
   }
   clearTimeout(messageTimer);
   notice.textContent = "";
-  for (const [j, tier] of p.items) {
-    if (db.items[j]) p.stone += Math.min(tier, db.items[j]) * 3;
-    db.items[j] = Math.max(db.items[j], tier);
+  const data = {...db,items:[...db.items],run:null,best:Math.max(db.best,p.t)};
+  for (const [j,tier] of rewards.items) {
+    if (data.items[j]) rewards.stone += Math.min(tier,data.items[j])*3;
+    data.items[j] = Math.max(data.items[j],tier);
   }
-  for (const k of ["gold", "parts", "stone", "kills", "boss"]) db[k] += p[k];
-  db.best = Math.max(db.best, p.t);
-  db.run = null;
-  save();
+  for (const k of ["gold","parts","stone","kills","boss"]) data[k] += rewards[k];
+  pendingResult = {data,rewards,title};
+  settle();
+}
+function settle() {
+  if (!pendingResult) return;
+  const {data,rewards,title} = pendingResult;
+  if (!commit(data)) {
+    hud.innerHTML = "";
+    show("pending","<h2>정산 저장 대기</h2><p>창을 닫으면 이번 보상을 잃을 수 있습니다. 공간을 확보한 후 다시 시도하거나 정산 파일을 내보내세요.</p>"+
+      btn("retryResult","저장 재시도","main")+btn("exportSave","정산 파일 내보내기"));
+    bind("retryResult",settle);
+    bind("exportSave",exportSave);
+    return;
+  }
+  pendingResult = null;
+  p = rewards;
   hud.innerHTML = "";
   show(
     "result",
@@ -1102,14 +1210,19 @@ function finish(title) {
   bind("home", home);
   bind("shop", shop);
 }
-function burst(e, r, col) {
-  p.fx.push({ x: e.x, z: e.z, r, col, time: 0.37, life: 0.37 });
+function burst(e, r, col, cue = "") {
+  p.fx.push({ x: e.x, z: e.z, r, col, time: 0.37, life: 0.37, cue });
 }
-function projectile(a, b, style, scale = 1) {
+function heal(amount) {
+  const before = p.hp;
+  p.hp = Math.min(maxLife(), p.hp + amount);
+  if (p.hp > before) burst(p, 1.3, 0x5cff93, "heal");
+}
+function projectile(a, b, style, scale = 1, bend = 0) {
   const life =
     (1 / (1 + 0.15 * stat(106))) *
-    Math.max(0.12, Math.min(0.38, dist(a, b) / (style === "arrow" ? 28 : 46)));
-  p.fx.push({ style, x: a.x, z: a.z, u: b.x, v: b.z, time: life, life, scale });
+    Math.max(0.12, Math.min(0.38, dist(a, b) / (style === "arrow" || style === "iceArrow" ? 28 : 46)));
+  p.fx.push({ style, x: a.x, z: a.z, u: b.x, v: b.z, time: life, life, scale, bend });
 }
 function fireVisual(a, b) {
   const scale = 1 + 0.4 * stat(93);
@@ -1125,7 +1238,7 @@ function fireVisual(a, b) {
       );
   } else if (p.gun === 2) projectile(a, b, "arrow", scale);
   else if (p.gun === 0 || p.gun === 8) projectile(a, b, "bullet", scale);
-  else line(a, b, p.gun >= 8 ? 0x40faff : 0xffd552);
+  else line(a, b, p.gun >= 8 ? 0x40faff : 0xffd552, scale);
 }
 function bulletPower() {
   return (
@@ -1165,23 +1278,26 @@ function fragments(origin) {
     }
   }
 }
-function line(a, b, col) {
-  p.fx.push({ x: a.x, z: a.z, u: b.x, v: b.z, time: 0.105, col });
+function line(a, b, col, scale = 1) {
+  p.fx.push({ x: a.x, z: a.z, u: b.x, v: b.z, time: 0.105, col, scale });
 }
 const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 function hurt(e, d) {
   const bonus =
     (e.curse ? 0.3 * stat(142) : 0) +
-    (dist(e, p) <= 9 * rangeRatio() ? 0.3 * stat(14) : 0) +
+    (stat(14) && dist(e, p) <= 9 * rangeRatio() ? 0.3 * stat(14) : 0) +
     (e.kind ? 0.3 * stat(150) + 0.15 * (stat(151) + stat(152)) : 0);
   const damage = (d * (1 + bonus)) / config.hp;
   e.hp -= damage;
-  if (stat(153) && e.hp < e.max * (e.kind ? 0.075 : 0.15)) e.hp = 0;
+  if (stat(153) && e.hp > 0 && e.hp < e.max * (e.kind ? 0.075 : 0.15)) {
+    e.hp = 0;
+    burst(e, 1, 0xff577d, "execute");
+  }
   return damage;
 }
 function skillHit(e, damage, kind, source = null) {
   const amount = hurt(e, damage);
-  const life = kind === "bolt" ? 0.38 : 0.48;
+  const life = kind === "meteor" ? 0.72 : kind === "bolt" ? 0.38 : 0.48;
   p.fx.push({
     kind,
     x: e.x,
@@ -1212,11 +1328,11 @@ function ragePulse(base) {
       if (stat(12)) onBullet(e);
     }
 }
-function area(e, r, d, col) {
-  burst(e, r, col);
+function area(e, r, d, col, cue = "") {
+  burst(e, r, col, cue);
   for (const v of p.foes) if (dist(v, e) <= r) hurt(v, d);
 }
-const active = (t) => Number(t > p.anim);
+const active = (t) => Number(t > p.anim + 1e-8);
 const rageBuff = () => active(p.fury) * stat(110);
 const eliteBuff = () => active(p.eliteUntil) * stat(152);
 const capacity = () => magazine + 2 * stat(101) + stat(106);
@@ -1239,17 +1355,23 @@ const pickup = () =>
   (1 + 0.3 * stat(8) + 0.2 * stat(115) + 0.15 * (stat(116) + stat(117))) *
   growth();
 function refill() {
-  if (!p.reload) p.ammo = Math.min(capacity(), p.ammo + 1);
+  if (!p.reload && p.ammo < capacity()) {
+    p.ammo++;
+    burst(p, 0.7, 0x68e7ff, "refill");
+  }
 }
 function ignite(e) {
   (e.flames ??= []).push(p.anim + 3);
   e.burn = p.anim + 3;
   if (stat(138) && Math.random() < 0.001 * stat(138))
-    p.hp = Math.min(maxLife(), p.hp + 1);
+    heal(1);
 }
 function freeze(e) {
   e.freeze = Math.max(e.freeze, e.kind ? 0.4 : 2);
-  if (!e.kind && stat(131)) e.hp -= e.max * 0.05 * stat(131);
+  if (!e.kind && stat(131)) {
+    e.hp -= e.max * 0.05 * stat(131);
+    burst(e, 0.9, 0x9deeff, "ice");
+  }
 }
 function onBullet(e) {
   if (e.hp <= 0) return;
@@ -1259,13 +1381,15 @@ function onBullet(e) {
   if (stat(140) && !e.curse && Math.random() < 0.25)
     e.curse = p.anim + (stat(141) ? 1 : 2);
 }
-function status(e, dt) {
+function status(e, dt, burnDamage = undefined) {
   if (e.flames?.length) {
-    e.flames = e.flames.filter((end) => end >= p.anim - 1e-8);
-    hurt(e, dt * attack() * 0.15 * e.flames.length * (1 + 0.7 * stat(137)));
+    let kept = 0;
+    for (const end of e.flames) if (end >= p.anim - 1e-8) e.flames[kept++] = end;
+    e.flames.length = kept;
+    hurt(e, (burnDamage ?? dt * attack() * 0.15) * kept * (1 + 0.7 * stat(137)));
   }
   if (e.curse && e.curse <= p.anim + 1e-8) {
-    skillHit(e, attack() * 2 * stat(140) + bulletPower() * stat(141), "smite");
+    skillHit(e, attack() * 2 * stat(140) + bulletPower() * stat(141), "curse");
     e.curse = 0;
   }
 }
@@ -1278,8 +1402,10 @@ function lightning(first, base) {
   ];
   for (let i = 0; i <= stat(126); i++) {
     const target = list[i % list.length];
+    const radius = 0.8 * (1 + 0.75 * stat(128));
+    if (stat(128)) burst(target, radius, 0x95ceff);
     for (const e of p.foes) {
-      if (e.hp <= 0 || dist(e, target) > 0.8 * (1 + 0.75 * stat(128))) continue;
+      if (e.hp <= 0 || dist(e, target) > radius) continue;
       skillHit(e, base * (1 + 0.5 * stat(128)), "bolt");
       if (stat(127) && Math.random() < 0.2) refill();
       if (stat(129) && Math.random() < 0.5) e.shocked = true;
@@ -1289,16 +1415,17 @@ function lightning(first, base) {
 function timedEffects(targets, base) {
   if (stat(112) && p.anim + 1e-8 >= (p.healAt ??= p.anim + 90)) {
     p.healAt += 90;
-    p.hp = Math.min(maxLife(), p.hp + stat(112));
+    heal(stat(112));
   }
   if (stat(120) && p.anim + 1e-8 >= (p.heatAt ??= p.anim + 1)) {
     p.heatAt++;
+    burst(p, 4, 0xff833d, "heat");
     for (const e of targets) if (e.d <= 4) ignite(e);
   }
   if (stat(146) && p.anim >= (p.windAt || 0)) {
     p.windAt = p.anim + 0.5;
     const w = { x: p.x + 6 * Math.sin(p.anim * 2), z: p.z };
-    area(w, 2, base * 0.15 * stat(146), 0x6defcf);
+    area(w, 2, base * 0.15 * stat(146), 0x6defcf, "wind");
   }
 }
 function ray(angle, damage, style) {
@@ -1330,8 +1457,7 @@ function shotEffects(first, targets, dmg, base) {
     lightning(first, 0.3 * base * stat(125));
   }
   if (stat(136) && (p.meteorShots = (p.meteorShots || 0) + 1) % 5 === 0) {
-    burst(first, 1, 0xff7711);
-    hurt(first, base * 0.6 * stat(136) * (1 + 0.7 * stat(137)));
+    skillHit(first, base * 0.6 * stat(136) * (1 + 0.7 * stat(137)), "meteor");
     ignite(first);
   }
   if (stat(107) && targets[1]) {
@@ -1353,7 +1479,7 @@ function shotEffects(first, targets, dmg, base) {
     if (stat(132))
       for (let j = 0; j < 3; j++) {
         const e = targets[j % targets.length];
-        projectile(p, e, "arrow");
+        projectile(p, e, "iceArrow", 1, j - 1);
         hurt(e, base * stat(132));
       }
   }
@@ -1362,8 +1488,9 @@ function shoot(dt, targets) {
   const gun = p.gun,
     base = attack();
   let first = targets[0];
-  const loading = p.reload > 0;
-  if (loading && (p.reload -= dt * reloadSpeed()) <= 1e-8) {
+  // Only a running cooldown can carry a partial tick into the next shot.
+  const carryTime = p.reload <= 0 && p.shot > 1e-8;
+  if (p.reload > 0 && (p.reload -= dt * reloadSpeed()) <= 1e-8) {
     p.reload = 0;
     p.ammo = capacity();
     p.reloadKills = 0;
@@ -1390,10 +1517,12 @@ function shoot(dt, targets) {
             if (
               stat(97) &&
               (p.lightCount = (p.lightCount || 0) + 1) % 150 === 0
-            )
+            ) {
+              if ((p.lightLife || 0) < 3) burst(p, 1.5, 0xffda62, "maxLife");
               p.lightLife = Math.min(3, (p.lightLife || 0) + 1);
+            }
             if (stat(98) && (p.lightHeal = (p.lightHeal || 0) + 1) % 200 === 0)
-              p.hp = Math.min(maxLife(), p.hp + 1);
+              heal(1);
           }
         }
     }
@@ -1408,9 +1537,13 @@ function shoot(dt, targets) {
       ragePulse(base);
     }
   }
+  const ready = p.reload <= 0 && p.shot <= 1e-8;
+  const needsTarget = ready || p.drone <= 0 || p.side <= 0;
+  if (needsTarget || (stat(120) && p.anim + 1e-8 >= p.heatAt))
+    targets.sort((a, b) => a.d - b.d);
   timedEffects(targets, base);
-  targets = targets.filter((e) => e.hp > 0);
-  first = targets[0];
+  if (!needsTarget) return;
+  first = targets.find((e) => e.hp > 0);
   if (!first) return;
   if (p.drone <= 0) {
     projectile({ x: p.x - 1.7, z: p.z }, first, "drone");
@@ -1418,26 +1551,38 @@ function shoot(dt, targets) {
     p.drone = 0.85;
   }
   if (p.side <= 0) {
-    const v = targets.find((e) => e.kind) || first;
+    const v = targets.find((e) => e.kind && e.hp > 0) || first;
     projectile(p, v, "drone");
     hurt(v, base * 2);
     p.side = 1.35;
   }
-  if (loading || p.shot > 0) return;
-  targets = targets.filter((e) => e.hp > 0);
-  first = targets[0];
-  if (!first) return;
-  p.angle = Math.atan2(first.x - p.x, first.z - p.z);
-  p.shot =
+  // Match the reload tolerance when a cooldown ends on a fixed tick.
+  if (!ready) return;
+  const interval = Math.max(1 / 480,
     1 /
     (Math.max(0.2, 1 - 0.16 * stat(93)) *
       [6, 1.5, 2, 7, 1, 2, 10, 1.2, 0.8, 8, 0.9, 1.5][gun] *
       (1 + fireBonus() + slot(2) * 0.03) *
       growth() *
-      (p.boost > 0 ? 2 : 1));
+      (p.boost > 0 ? 2 : 1)));
+  p.shot = carryTime ? Math.min(0, p.shot) : 0;
+  // Bound work even for extreme imported levels. Never bank time without a target.
+  for (let n = 0; n < 8 && p.shot <= 1e-8 && !p.reload; n++) {
+    if (targets.some(e => e.hp <= 0)) targets = targets.filter(e => e.hp > 0);
+    if (!targets.length) break;
+    p.shot += interval;
+    firePrimary(targets, base, gun);
+  }
+  if (p.shot < 0) p.shot = 0;
+}
+function firePrimary(targets, base, gun) {
+  const first = targets[0];
+  p.angle = Math.atan2(first.x - p.x, first.z - p.z);
   const dmg = bulletPower();
   p.shots++;
-  if (!(stat(108) && Math.random() < 0.33) && --p.ammo === 0)
+  if (stat(108) && Math.random() < 0.33)
+    burst(p, 0.6, 0xffd568, "spare");
+  else if (--p.ammo === 0)
     p.reload = p.reloadDuration = 1.5;
   shotEffects(first, targets, dmg, base);
   for (const v of [first]) {
@@ -1491,6 +1636,7 @@ function shoot(dt, targets) {
           p,
           { x: p.x + 14 * Math.sin(a), z: p.z + 14 * Math.cos(a) },
           0x59eeff,
+          1 + 0.4 * stat(93),
         );
       for (const e of targets)
         if (
@@ -1509,7 +1655,7 @@ function loot(e) {
   if (stat(92)) fragments(e);
   if (stat(103)) p.reloadKills = (p.reloadKills || 0) + 1;
   if (stat(151) && e.kind) p.eliteKills = Math.min(10, (p.eliteKills || 0) + 1);
-  if (stat(133) && e.freeze > 0) area(e, 3, e.max * 0.1 * stat(133), 0x9deeff);
+  if (stat(133) && e.freeze > 0) area(e, 3, e.max * 0.1 * stat(133), 0x9deeff, "ice");
   if (e.kind >= 2) p.boss++;
   p.gold += Math.round((e.kind ? 100 * e.kind : 1 + rnd(3)) * config.gold);
   if (e.kind || rnd(50) === 0) {
@@ -1530,8 +1676,9 @@ function loot(e) {
 }
 function collect() {
   const magnet = p.anim % 12 < 0.1;
+  const reach = pickup();
   p.gems = p.gems.filter((g) => {
-    if ((magnet && !g.type) || dist(g, p) < pickup()) g.pull = true;
+    if ((magnet && !g.type) || dist(g, p) < reach) g.pull = true;
     if (!g.pull) return true;
     g.x += (p.x - g.x) * 0.15;
     g.z += (p.z - g.z) * 0.15;
@@ -1647,7 +1794,7 @@ function takeHit() {
   ) {
     p.dodge = 0;
     p.inv = 0.5;
-    burst(p, 1.5, 0xbbffff);
+    burst(p, 1.5, 0xbbffff, "dodge");
     return false;
   }
   p.inv = 2;
@@ -1726,7 +1873,9 @@ function tick(dt) {
     if (stat(152)) p.eliteUntil = p.anim + 30;
     p.eliteAt += 120;
   }
-  p.fx = p.fx.filter((f) => (f.time -= dt) > 0);
+  let live = 0;
+  for (const f of p.fx) if ((f.time -= dt) > 0) p.fx[live++] = f;
+  p.fx.length = live;
   p.inv -= dt;
   p.boost -= dt;
   p.stop -= dt;
@@ -1761,7 +1910,7 @@ function tick(dt) {
     p.walked = (p.walked || 0) + Math.hypot(p.x - oldX, p.z - oldZ);
     if (p.walked >= 20) {
       p.walked -= 20;
-      area(p, 5, attack() * stat(121), 0x70eeef);
+      area(p, 5, attack() * stat(121), 0x70eeef, "gust");
     }
   }
   const rate = spawnRate();
@@ -1773,22 +1922,23 @@ function tick(dt) {
   const targets = [],
     cells = new Map();
   const scale = healthScale(p.t);
-  const base = attack();
+  const burnDamage = dt * attack() * 0.15;
+  const reach = 9 * rangeRatio() * (1 + 0.3 * stat(95));
+  const speedScale = Math.min(1.2, 1 + p.t / 18000);
   for (const e of p.foes) {
     const max = enemyBase(e.kind, e.type) * scale;
     if (max !== e.max) {
       e.hp *= max / e.max;
       e.max = max;
     }
-    e.d = dist(e, p);
-    e.a = Math.atan2(e.x - p.x, e.z - p.z);
-    if (e.d > 28) {
+    const dx = e.x - p.x, dz = e.z - p.z;
+    e.a = Math.atan2(dx, dz);
+    if (dx * dx + dz * dz > 28 * 28) {
       e.x = p.x + 18 * Math.sin(e.a);
       e.z = p.z + 18 * Math.cos(e.a);
-      e.d = 18;
     }
     e.freeze -= dt;
-    status(e, dt);
+    status(e, dt, burnDamage);
     if (e.hp <= 0) continue;
     e.slow -= dt;
     if (p.stop <= 0 && e.freeze <= 0) {
@@ -1799,32 +1949,27 @@ function tick(dt) {
           ? Math.max(0, Math.sin(e.motion * 4 + e.id)) * Math.PI
           : 1;
       const v =
-        dt *
-        config.enemySpeed *
-        speed *
-        stride *
-        Math.min(1.2, 1 + p.t / 18000) *
-        (e.slow > 0 || e.freeze > 0 ? 0.5 : 1);
+        dt * config.enemySpeed * speed * stride * speedScale * (e.slow > 0 ? 0.5 : 1);
       e.x -= Math.sin(e.a) * v;
       e.z -= Math.cos(e.a) * v;
-      const key = Math.floor(e.x) + "," + Math.floor(e.z);
+      // All cells are within 28 units of the player.
+      const key = Math.floor(e.x) * 128 + Math.floor(e.z);
       const other = cells.get(key);
       if (other) {
         e.x += (e.x - other.x) * 0.16;
         e.z += (e.z - other.z) * 0.16;
       }
       cells.set(key, e);
-      if (dist(e, p) < (e.kind ? 1.35 : 0.8) && takeHit()) return;
+      e.d = dist(e, p);
+      if (e.d < (e.kind ? 1.35 : 0.8) && takeHit()) return;
+    } else {
+      e.d = dist(e, p);
     }
-    e.d = dist(e, p);
     e.a = Math.atan2(e.x - p.x, e.z - p.z);
-    if (e.d <= 9 * rangeRatio() * (1 + 0.3 * stat(95))) targets.push(e);
+    if (e.d <= reach) targets.push(e);
   }
   if (enemyStrike(dt)) return;
-  shoot(
-    dt,
-    targets.sort((a, b) => a.d - b.d),
-  );
+  shoot(dt, targets);
   collect();
   // Resolve secondary kills from death explosions before the next region starts.
   while (p.foes.some((e) => e.hp <= 0)) {
@@ -1847,6 +1992,7 @@ function tick(dt) {
 }
 function drawHud() {
   hud.innerHTML =
+    '<div id="buffs"></div><div id="events"></div>' +
     '<div class="top"><div id="hp" class="hp"></div><span class="clock" id="timer"></span><span>' +
     btn("rate", "") +
     " " +
@@ -1859,7 +2005,26 @@ function drawHud() {
   bind("pause", pause);
   updateHud();
 }
+const eventNames = new Map([
+  ["heal", "생명 회복"], ["maxLife", "최대 생명 +1"], ["execute", "참살"],
+  ["spare", "탄약 절약"], ["refill", "탄약 보충"], ["dodge", "회피"],
+]);
 function updateHud() {
+  const buffs = [];
+  for (const [id, end] of [[110, p.fury], [152, p.eliteUntil], [102, p.afterReload], [117, p.swift]]) {
+    if (stat(id) && active(end))
+      buffs.push(skills[id][0] + " " + Math.ceil(end - p.anim - 1e-8) + "초");
+  }
+  if (stat(103) && p.reloadKills) buffs.push("장전 +" + 5 * stat(103) * p.reloadKills + "%");
+  if (stat(151) && p.eliteKills) buffs.push("살육 " + p.eliteKills + "/10");
+  if (stat(147) && p.dodge) buffs.push("회피 +" + Math.round(p.dodge * 100) + "%p");
+  $("buffs").textContent = buffs.join("  ·  ");
+  const events = new Set<string>();
+  for (const f of p.fx) {
+    const label = eventNames.get(f.cue);
+    if (label) events.add(label);
+  }
+  $("events").textContent = [...events].join("  ·  ");
   $("ammo").textContent =
     p.reload > 0
       ? "재장전  " +
@@ -1910,6 +2075,13 @@ function updateHud() {
     : "";
 }
 addEventListener("keydown", (e) => {
+  if (e.code === "F5" || e.key === "F5" || ((e.ctrlKey || e.metaKey) && e.code === "KeyR")) {
+    if (!checkpoint()) {
+      e.preventDefault();
+      if (mode === "play") pause();
+    }
+    return;
+  }
   if (e.repeat) return;
   if (e.code === "Escape") {
     if (mode === "play" || mode === "cards") pause();
@@ -1925,6 +2097,12 @@ addEventListener("keydown", (e) => {
 addEventListener("keyup", (e) => held.delete(e.code));
 addEventListener("blur", () => {
   if (mode === "play") pause();
+});
+addEventListener("beforeunload", (e) => {
+  if (!checkpoint()) {
+    e.preventDefault();
+    e.returnValue = true;
+  }
 });
 addEventListener("pagehide", () => {
   if (["play", "paused", "cards", "boundary", "config"].includes(mode))
@@ -1960,5 +2138,5 @@ function frame(now) {
     );
   requestAnimationFrame(frame);
 }
-home();
+boot();
 requestAnimationFrame(frame);

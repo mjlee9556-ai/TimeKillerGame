@@ -301,6 +301,11 @@ const overlay = document.createElement("canvas");
 overlay.style.pointerEvents = "none";
 renderer.domElement.after(overlay);
 const ink = overlay.getContext("2d")!;
+// Silhouettes remain distinguishable when several effects share a target.
+const iceMark = new Path2D("M0 -6V6 M-5 -3L5 3 M-5 3L5 -3");
+const burnMark = new Path2D("M0 6Q-7 4 -4 -3L-2 0Q1 -3 0 -7Q9 2 0 6Z");
+const curseMark = new Path2D("M0 -6L4 0L0 6L-4 0Z");
+const shockMark = new Path2D("M1 -6L-5 1H-1L-2 6L5 -1H1L3 -6Z");
 function drawSkills(p, w, h, radius) {
   if (overlay.width !== w || overlay.height !== h) {
     overlay.width = w;
@@ -319,6 +324,78 @@ function drawSkills(p, w, h, radius) {
     ink.stroke();
   }
   if (radius) ellipse(w / 2, h / 2, radius, "#69ffdaaa", "#56ffcd09");
+  ink.save();
+  ink.lineWidth = 1.8;
+  ink.lineCap = "round";
+  // Preserve the ground rings for the whole crowd. Reserve full badges for
+  // elites and nearby threats when the screen cannot fit every status.
+  const crowded = p.foes.length > 60;
+  const badges = [];
+  const threats = crowded
+    ? p.foes.filter(e => e.kind || e.d <= 6)
+        .sort((a, b) => b.kind - a.kind || a.d - b.d)
+    : p.foes;
+  for (const e of threats) {
+    const ice = e.freeze > 0, burn = e.burn > p.anim, curse = e.curse > p.anim;
+    const count = +ice + +burn + +curse + Number(!!e.shocked);
+    if (!count) continue;
+    const [cx, cy] = point(e.x, e.z);
+    const top = cy - unit * (e.kind ? 2.8 : 1.55) - 7;
+    if (cx < -40 || cx > w + 40 || top < -10 || top > h + 10) continue;
+    if (crowded) {
+      const half = count * 8 + 2;
+      if (!e.kind && (badges.length >= 12 || top < 116 || top > h - 90 ||
+          (Math.abs(cx - w / 2) < half + 25 && Math.abs(top - h / 2 + 18) < 38) ||
+          badges.some(b => Math.abs(cx - b.x) < half + b.half && Math.abs(top - b.y) < 24))) continue;
+      badges.push({x: cx, y: top, half});
+    }
+    ink.save();
+    ink.translate(cx - 8 * (count - 1), top);
+    ink.beginPath();
+    ink.roundRect(-9, -9, count * 16 + 2, 18, 8);
+    ink.fillStyle = "#071321dc";
+    ink.fill();
+    if (ice) {
+      ink.strokeStyle = "#77edff";
+      ink.stroke(iceMark);
+      ink.translate(16, 0);
+    }
+    if (burn) {
+      ink.fillStyle = "#ff8935";
+      ink.fill(burnMark);
+      ink.translate(16, 0);
+    }
+    if (curse) {
+      ink.strokeStyle = "#ee89ff";
+      ink.stroke(curseMark);
+      ink.translate(16, 0);
+    }
+    if (e.shocked) {
+      ink.fillStyle = "#fff057";
+      ink.fill(shockMark);
+    }
+    ink.restore();
+  }
+  ink.restore();
+  function vortex(x, y, r, phase) {
+    ink.save();
+    ink.lineCap = "round";
+    for (let i = 0; i < 6; i++) {
+      const size = r * (0.23 + i * 0.135);
+      const a = phase * 10 + i * 0.86;
+      ink.beginPath();
+      ink.ellipse(x + Math.sin(a) * unit * 0.12, y - i * r * unit * 0.18,
+        size * unit, size * depth * 0.36, -0.15, a, a + 4.9);
+      ink.strokeStyle = i % 2 ? "#91ffec" : "#d8ffff";
+      ink.lineWidth = 1.5 + i * 0.32;
+      ink.stroke();
+    }
+    ink.restore();
+  }
+  if (p.stats[146]) {
+    const [x, y] = point(p.x + 6 * Math.sin(p.anim * 2), p.z);
+    vortex(x, y, 2, p.anim);
+  }
   if (p.stats[78] && !(p.shieldWait > 0)) {
     const x = w / 2,
       y = h / 2 - unit * 0.53,
@@ -365,12 +442,93 @@ function drawSkills(p, w, h, radius) {
     }
     ink.lineWidth = 1;
   }
+  function meteor(x, y, age) {
+    const fall = Math.min(1, age / 0.42);
+    const hit = Math.max(0, (age - 0.42) / 0.58);
+    const size = Math.max(14, unit * 0.64);
+    ink.save();
+    ink.lineWidth = 2;
+    ellipse(x, y, 0.85 + hit * 0.55, "#ffb54e", "#ff521737");
+    ink.translate(x, y);
+    ink.globalCompositeOperation = "lighter";
+    if (fall < 1) {
+      // Keep the flame trail on the inward side of the viewport.
+      ink.rotate(x > w / 2 ? -0.48 : 0.48);
+      ink.translate(0, -Math.min(8 * unit, h * 0.35) * (1 - fall * fall));
+      const tail = ink.createLinearGradient(0, 0, 0, -6 * size);
+      tail.addColorStop(0, "#fff8a8");
+      tail.addColorStop(0.28, "#ff7112ec");
+      tail.addColorStop(1, "#f3310000");
+      ink.fillStyle = tail;
+      for (let i = -1; i <= 1; i++) {
+        ink.beginPath();
+        ink.moveTo(-size, 0);
+        ink.lineTo(i * size * 0.8, -size * (6 - Math.abs(i) * 2));
+        ink.lineTo(size, 0);
+        ink.fill();
+      }
+    } else {
+      ink.lineCap = "round";
+      for (let i = 0; i < 15; i++) {
+        const a = i * 2.4;
+        const reach = size * (1 + Math.sqrt(hit) * (1.4 + i % 3));
+        const dx = Math.cos(a) * reach, dy = Math.sin(a) * reach * 0.8;
+        ink.strokeStyle = i % 2 ? "#ff7624" : "#ffcd67";
+        ink.beginPath();
+        ink.moveTo(dx * 0.65, dy * 0.65);
+        ink.lineTo(dx, dy);
+        ink.stroke();
+      }
+    }
+    const r = size * (fall < 1 ? 1.6 : 2.6 * (1 - hit));
+    const glow = ink.createRadialGradient(0, 0, 0, 0, 0, r);
+    glow.addColorStop(0, "#fffde0");
+    glow.addColorStop(0.28, "#ffde62");
+    glow.addColorStop(0.55, "#ff5308ed");
+    glow.addColorStop(1, "#ff310000");
+    ink.fillStyle = glow;
+    ink.fillRect(-r, -r, 2 * r, 2 * r);
+    ink.restore();
+  }
   const labels = new Map<number, number>();
+  const arcs = new Set<number>();
   for (const f of p.fx) {
-    if (!f.kind) continue;
+    if (!f.kind && !f.cue) continue;
     const [x, y] = point(f.x, f.z);
-    const age = 1 - f.time / f.life;
+    const age = Math.max(0, 1 - f.time / f.life);
     ink.globalAlpha = Math.min(1, 2 * (1 - age));
+    if (!f.kind) {
+      if (f.cue === "gust") vortex(x, y, f.r * Math.sqrt(age), p.anim);
+      if (f.cue === "wind") ellipse(x, y, f.r, "#8dffe7", "#67ffdd28");
+      if (f.cue === "heat" || f.cue === "ice") {
+        ink.save();
+        const hot = f.cue === "heat";
+        ink.fillStyle = hot ? "#ff8c3c" : "#adf6ff";
+        for (let i = 0; i < 14; i++) {
+          const a = i * Math.PI / 7;
+          const r = f.r * Math.sqrt(age);
+          ink.save();
+          ink.translate(x + r * unit * Math.cos(a), y + r * depth * Math.sin(a));
+          if (!hot) ink.rotate(a + Math.PI / 2);
+          ink.fill(hot ? burnMark : curseMark);
+          ink.restore();
+        }
+        ink.restore();
+      }
+      if (f.cue === "execute") {
+        ink.save();
+        ink.strokeStyle = "#ff577d";
+        ink.lineWidth = 4;
+        ink.beginPath();
+        for (const sign of [-1, 1]) {
+          ink.moveTo(x - 14, y - 14 + 16 * sign);
+          ink.lineTo(x + 14, y - 14 - 16 * sign);
+        }
+        ink.stroke();
+        ink.restore();
+      }
+      continue;
+    }
     if (f.kind === "smitePulse") {
       ellipse(x, y, f.r, "#fff4a4", "#ffd34128");
       ellipse(x, y, f.r * Math.sqrt(age), "#fffacd", "#ffdd6612");
@@ -380,7 +538,19 @@ function drawSkills(p, w, h, radius) {
       ellipse(x, y, f.r, "#acffef", "#5dffcf19");
       continue;
     }
+    const fire = f.kind === "meteor";
+    if (fire) {
+      meteor(x, y, age);
+      if (age < 0.42) continue;
+    }
     const bolt = f.kind === "bolt";
+    const cell = Math.floor(x / 36) + 1000 * Math.floor(y / 30);
+    if (bolt && crowded) {
+      if (arcs.has(cell)) continue;
+      arcs.add(cell);
+    }
+    const tint = f.kind === "curse" ? "#ed84ff" : f.kind === "frost" ? "#82eeff" :
+      f.kind === "smite" ? "#ffdf65" : bolt ? "#beeeff" : "#8affd3";
     if (bolt) {
       if (f.u !== undefined) {
         const [u, v] = point(f.u, f.v);
@@ -391,22 +561,22 @@ function drawSkills(p, w, h, radius) {
         arc(x + 35, y - 110, x - 25, y - 50, f.x);
       }
     }
-    ellipse(
+    if (!fire) ellipse(
       x,
       y,
       0.25 + age * 0.67,
-      bolt ? "#b8edff" : "#81ffce",
-      bolt ? "#71bcff64" : "#65ffb946",
+      tint,
+      tint + "4d",
     );
     ink.font = "bold 15px system-ui";
     ink.textAlign = "center";
     ink.lineWidth = 3;
     ink.strokeStyle = "#0a1628";
     ink.fillStyle =
-      f.kind === "smite" ? "#ffdf65" : bolt ? "#beeeff" : "#8affd3";
+      fire ? "#ffb641" : tint;
     const amount = String(Math.round(f.amount * 10) / 10);
-    const cell = Math.floor(x / 36) + 1000 * Math.floor(y / 30);
     const row = labels.get(cell) ?? 0;
+    if (crowded && !fire && (row >= 2 || labels.size >= 30)) continue;
     labels.set(cell, row + 1);
     const top = y - 28 - age * 32 - 20 * row;
     ink.strokeText(amount, x, top);
@@ -414,6 +584,26 @@ function drawSkills(p, w, h, radius) {
     ink.lineWidth = 1;
   }
   ink.globalAlpha = 1;
+  if (crowded) {
+    // Mark the player even when enemies stand on the same world position.
+    ink.save();
+    ink.lineWidth = 3;
+    ellipse(w / 2, h / 2, 1.05, "#071321de", "transparent");
+    ink.lineWidth = 1.6;
+    ellipse(w / 2, h / 2, 1.05, "#fff8bd", "transparent");
+    ink.translate(w / 2, h / 2 - unit * 1.7);
+    ink.beginPath();
+    ink.moveTo(-8, -8);
+    ink.lineTo(0, 0);
+    ink.lineTo(8, -8);
+    ink.lineWidth = 6;
+    ink.strokeStyle = "#09131e";
+    ink.stroke();
+    ink.lineWidth = 3;
+    ink.strokeStyle = "#ffe478";
+    ink.stroke();
+    ink.restore();
+  }
   if (p.strike) {
     const h = p.strike,
       [x, y] = point(h.x, h.z);
@@ -460,6 +650,8 @@ export function render(p, menu, dt, goal, radius = 0) {
   scenery(p);
   const t = p.anim;
   for (const e of p.foes) {
+    if (Math.abs(e.x - cx) > camera.right + 4 ||
+        Math.abs(e.z - p.z) > half * 1.21 + 6) continue;
     const boss = e.kind > 0;
     if (e.type && e.type !== "human")
       creature(e, Math.atan2(p.x - e.x, p.z - e.z), menu ? t : (e.motion ?? 0));
@@ -502,12 +694,14 @@ export function render(p, menu, dt, goal, radius = 0) {
         dx = f.u - f.x,
         dz = f.v - f.z,
         a = Math.atan2(dx, dz),
-        x = f.x + dx * t,
-        z = f.z + dz * t,
+        bend = (f.bend || 0) * Math.sin(t * Math.PI) * 0.85,
+        x = f.x + dx * t + bend * Math.cos(a),
+        z = f.z + dz * t - bend * Math.sin(a),
         y = 1.03 + 0.15 * Math.sin(t * Math.PI),
         s = f.scale;
-      if (f.style === "arrow") {
-        part(5, x, y, z, 0.09 * s, 0.09 * s, 1.03 * s, 0xffe2ac, a);
+      if (f.style === "arrow" || f.style === "iceArrow") {
+        const icy = f.style === "iceArrow";
+        part(5, x, y, z, 0.09 * s, 0.09 * s, 1.03 * s, icy ? 0x52dcff : 0xffe2ac, a);
         part(
           2,
           x + 0.54 * s * Math.sin(a),
@@ -528,7 +722,7 @@ export function render(p, menu, dt, goal, radius = 0) {
             0.11 * s,
             0.11 * s,
             0.35 * s,
-            0xff6246,
+            icy ? 0x82eeff : 0xff6246,
             a - sign * 0.48,
           );
       } else {
@@ -567,8 +761,8 @@ export function render(p, menu, dt, goal, radius = 0) {
         (f.x + f.u) / 2,
         1,
         (f.z + f.v) / 2,
-        0.065,
-        0.065,
+        0.065 * (f.scale ?? 1),
+        0.065 * (f.scale ?? 1),
         Math.hypot(f.u - f.x, f.v - f.z),
         f.col,
         Math.atan2(f.u - f.x, f.v - f.z),

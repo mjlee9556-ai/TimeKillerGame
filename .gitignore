@@ -1,0 +1,9 @@
+/node_modules/
+/dist/
+/test-results/
+/*-Afterglow-backup-*/
+/*-Afterglow-recovery.zip
+/*-Afterglow-rate-recovery.zip
+/Afterglow.html
+/TimeKillerGame.html
+*.save.json

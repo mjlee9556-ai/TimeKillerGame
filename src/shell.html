@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>잔광 | 격리구역</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172332;color:white;font:15px "Malgun Gothic",sans-serif;user-select:none;overflow:hidden}
+canvas,#hud,#panel{position:fixed;inset:0}#hud{pointer-events:none}#hud button{pointer-events:auto}
+#panel{display:flex;justify-content:center;align-items:center;background:#08111ad1;overflow:auto;backdrop-filter:blur(4px)}
+#panel:empty,#hud:empty{display:none}#panel.home{justify-content:start;padding-left:7vw;background:linear-gradient(90deg,#08111aff 0%,#09141fea 23%,#08111a11 73%);backdrop-filter:none}
+section{width:min(790px,93vw);max-height:95vh;padding:26px;overflow:auto}section.lobby{width:min(470px,48vw);padding:12px}
+small,.label{color:#67eed4;letter-spacing:2px;font-weight:bold;font-size:12px}h1{font-size:clamp(54px,6.3vw,106px);line-height:1.02;margin:16px 0 20px;letter-spacing:-.08em;font-weight:1000;font-style:italic}h1 span{color:#ffb343}h2{font-size:34px;margin:10px 0 20px;letter-spacing:-2px}
+p{color:#c8d4e0;line-height:1.65;margin:12px 0}button,select,input{font:inherit;color:white;border:1px solid #ffffff30;background:#172737ed;padding:12px;border-radius:6px;cursor:pointer;font-weight:bold;min-width:0}button:hover,select:hover{background:#28435a;border-color:#63ffe0}button:disabled{opacity:.45;cursor:default}
+.main{background:#ffb443;color:#15191d;font-size:20px;border:0;padding:16px}.main:hover{background:#ffd379}
+.row,.grid{display:flex;gap:9px;margin:10px 0}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stats{background:#0d1b28d9;padding:16px;line-height:2;border-left:3px solid #65e9c5;margin:14px 0}
+.card{text-align:left;border-top:3px solid #67eed4;min-height:190px;padding:18px}.card b{display:block;font-size:23px;margin:15px 0}.card p{font-weight:400;word-break:keep-all;overflow-wrap:anywhere}.card small{letter-spacing:1px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:17px 24px;font-weight:bold;text-shadow:0 2px 3px black}
+.top>div,.bar,.clock,.foot,.boss{background:#09131eee;border:1px solid #ffffff30;border-radius:8px;padding:9px 14px}
+.hp{color:#ff6c62;font-size:22px}.clock{position:absolute;left:50%;transform:translateX(-50%);font:bold 24px monospace;top:15px}
+.bar{margin:0 24px;padding:0;height:7px;overflow:hidden}.bar div,.boss div{height:100%;background:#5affe0}
+.foot{position:absolute;left:24px;bottom:20px;font-weight:bold;font-size:14px}.boss{margin:10px auto;width:32%;text-align:center}.boss div{background:salmon;height:5px;margin-top:5px}
+#notice{position:fixed;bottom:13%;width:100%;text-align:center;pointer-events:none;color:#ffdb81;text-shadow:0 2px 5px #000;font-size:20px;font-weight:bold}
+label{display:grid;gap:6px;font-size:13px;color:#c2d5e6}strong{color:#ffbe50}input{width:100%}
+@media(max-height:720px){h1{font-size:52px;margin:8px 0}button,select{padding:8px}.stats{margin:6px 0;padding:9px}}
+.diamond,.book{display:block;height:125px;margin:8px auto;text-align:center;color:#ffd26a;font-size:80px}
+.card{display:flex;flex-direction:column;align-items:stretch}.card b{margin:4px 0}.card p{margin:4px 0}
+.bar{height:19px;position:relative}.bar div{background:#14816f}.bar b{position:absolute;inset:0;text-align:center;font: bold 13px/17px monospace;text-shadow:0 1px 3px #000}
+.transfer button{font-size:14px;color:#88f7df;border-color:#65e9c55e;padding:9px}.transfer input[hidden]{display:none}
+</style><body><div id="hud"></div><div id="panel"></div><div id="notice" role="status"></div><script>/*GAME*/</script></body></html>

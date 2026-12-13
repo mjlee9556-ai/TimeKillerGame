@@ -1,186 +1,57 @@
-# TimeKillerGame
+# 잔광 격리구역 · Afterglow
 
-> **하이브리드 캐주얼 로그라이트** — 오토배틀러 + 아이들 + 덱빌더  
-> 타겟: Google Play, Apple App Store, Steam, GOG  
-> 엔진: **Godot 4.3+ (C# / .NET 8)**
+TypeScript와 Three.js로 만든 PC용 싱글 플레이 웨이브 생존 게임입니다. 자동 공격으로 적을 처치하고 경험치 보석을 모아 특성을 고릅니다. 12분 보스를 처치하면 정산하거나 전투를 연장할 수 있습니다.
 
----
+## 다른 PC에서 실행하기
 
-## 🎮 게임 개요
+Node.js 24와 npm을 준비하고 저장소를 복제한 폴더에서 실행합니다.
 
-| 항목 | 내용 |
-|------|------|
-| **장르** | 하이브리드 캐주얼 로그라이트 (Auto-battler + Idle + Deckbuilder) |
-| **플랫폼** | Android, iOS, Windows (Steam), Windows (GOG) |
-| **엔진** | Godot 4.3+ / C# / .NET 8 |
-| **설계 원칙** | 데이터 주도(JSON), 이벤트 기반, 오브젝트 풀링, 클라우드 세이브, 비 P2W |
-
----
-
-## 🏗️ 아키텍처
-
-```
-[GameEvents] ← 전역 이벤트 버스
-     ├─ DataManager      → JSON 로드/캐싱/검증
-     ├─ SaveManager      → 세이브/로드 + ICloudProvider(Steam/GPGS/GameCenter)
-     ├─ SceneManager     → 비동기 씬 전환/오버레이
-     ├─ InputManager     → 터치/마우스/게임패드/키보드 통합
-     ├─ AudioManager     → BGM/SFX 풀링
-     ├─ PoolManager      → 오브젝트 풀링
-     ├─ StoreManager     → 코스메틱 전용 수익화 (스킨/이모트/프레임/배경/시즌패스)
-     ├─ NetworkManager   → 원격 설정/분석/HTTP(재시도)
-     ├─ RunManager       → 런/상점/웨이브/보상 (Gameplay 핵심)
-     │    ├─ CombatSystem   → 오토배틀 로직
-     │    ├─ SynergySystem  → 시너지 계산
-     │    └─ Unit/ItemInstance
-     ├─ MetaManager      → 마스터리/프레스티지/시즌패스/건물/업적
-     ├─ IdleManager      → 오프라인 진행
-     └─ UI Systems       → 9개 씬 + 14개 컴포넌트
+```sh
+npm ci
+npm run build
 ```
 
----
+생성된 `dist/Afterglow.html`을 WebGL 2를 지원하는 브라우저로 엽니다. 플레이만 할 때는 이 HTML 파일 하나만 복사하면 됩니다. 소스를 변경한 뒤에는 다시 빌드하세요.
 
-## 📁 프로젝트 구조
+Windows PowerShell에서 npm 실행 정책 오류가 나면 `npm.cmd ci`, `npm.cmd run build`를 사용하세요.
 
-```
-TimeKillerGame/
-├── assets/
-│   ├── data/              # 게임 데이터 (JSON)
-│   │   ├── units.json           # 16 유닛
-│   │   ├── items.json           # 29 아이템
-│   │   ├── synergies.json       # 25 시너지
-│   │   ├── skills.json          # 29 스킬
-│   │   ├── stages.json          # 10 스테이지 (4 챕터)
-│   │   ├── buildings.json       # 16 건물
-│   │   ├── masteries.json       # 5 마스터리 트리
-│   │   ├── season_pass.json     # 2 시즌
-│   │   ├── enemies.json         # 14 적 (확장 필요)
-│   │   ├── shop_pools.json      # 4 상점 풀 (ID 매핑 필요)
-│   │   └── reward_tables.json   # 19 보상 테이블
-│   ├── shaders/
-│   └── fonts/
-├── src/
-│   ├── Core/              # GameEvents, GameConfig, SceneManager, InputManager, AudioManager, PoolManager, StoreManager
-│   ├── Data/              # DataManager, SaveManager
-│   ├── Gameplay/          # CombatSystem, SynergySystem, RunManager, UnitInstance, ItemInstance
-│   ├── Meta/              # MetaManager, IdleManager
-│   ├── Net/               # NetworkManager
-│   └── UI/
-│       ├── Scenes/        # 9개 메인 씬
-│       └── Components/    # 14개 재사용 컴포넌트
-├── project.godot
-├── TimeKiller.csproj
-└── README.md
-```
+| 키 | 기능 |
+| --- | --- |
+| WASD 또는 방향키 | 이동 |
+| 1, 2, 3 | 특성 선택 |
+| Space | 배속 변경 |
+| Esc | 일시정지와 재개 |
 
----
+## 다른 PC에서 전투 이어하기
 
-## ✅ 완료된 작업
+1. 원래 PC에서 플레이하던 경로의 HTML을 같은 브라우저와 프로필로 엽니다. 처음 업데이트할 때는 해당 위치에 새 HTML을 덮어쓰고 새로고침하세요. 전투 중이라면 먼저 일시정지 후 저장합니다.
+2. 시작 화면, 일시정지 화면 또는 구역 확보 화면에서 **세이브 내보내기**를 누릅니다. 특성 선택 중에는 Esc로 일시정지합니다.
+3. 내려받은 `Afterglow-날짜.save.json`을 USB나 개인 클라우드로 옮깁니다. 다른 PC에서도 이 기능이 있는 게임을 사용하세요.
+4. 다른 PC에 보관할 진행도가 있으면 먼저 내보냅니다. 시작 화면에서 **세이브 불러오기**를 누르고 파일을 선택합니다. 저장 시각과 진행 정보를 확인한 후 교체에 동의합니다.
+5. 진행 중인 전투가 있다면 **이어하기**를 누릅니다. 전투를 정산한 파일에는 영구 성장과 설정만 남습니다.
 
-- [x] 핵심 시스템 13개 싱글톤 구현 (GameEvents, GameConfig, SceneManager, InputManager, AudioManager, PoolManager, StoreManager, DataManager, SaveManager, NetworkManager, RunManager, MetaManager, IdleManager)
-- [x] Gameplay 시스템 (CombatSystem, SynergySystem, UnitInstance, ItemInstance)
-- [x] Meta 시스템 (마스터리, 프레스티지, 시즌패스, 건물, 업적, 오프라인 진행)
-- [x] UI 전체 (9개 씬, 14개 컴포넌트) — MainMenu, CombatScene, ShopScene, MetaProgression, Collection, Settings, RunEnd, Loading, RunPreparation
-- [x] 데이터 파일 11종 생성 (units, items, synergies, skills, stages, buildings, masteries, seasons, enemies, shop_pools, rewards)
-- [x] **DataManager 스키마 매핑 수정 완료** — 실제 JSON 구조에 맞게 JToken 파싱으로 재작성
-  - `SkillData`: `damageType` 기반 `SkillType` 매핑, `targetType` 확장(Backline, Corpse, PassiveAura)
-  - `StageData`: 호환 프로퍼티 추가 (`StageIndex`, `RewardTableId`, `ShopPoolId`, `Modifiers`)
-  - `SkillData`: 호환 프로퍼티 추가 (`MaxLevel`, `LevelsByRequiredLevel`)
+재화, 장비와 무기 강화, 설정, 배속, 무적 여부, 전투 시간, Life, 특성, 적과 보석, 탄창 및 재장전 상태가 함께 이동합니다. 불러오면 이 브라우저의 기록 전체가 교체됩니다. 두 기록을 합치거나 두 PC를 자동 동기화하지 않습니다. PC를 바꿀 때마다 최신 파일을 다시 내보내세요.
 
----
+자동 저장은 현재 브라우저의 localStorage에 유지됩니다. 경로나 프로필이 바뀌면 기존 기록이 보이지 않을 수 있습니다. 파일 형식은 버전 1이며 최대 10 MiB입니다. 개인 세이브는 Git 추적에서 제외합니다. GitHub 웹 업로드 시에도 포함하지 마세요.
 
-## 🟢 완료된 작업 (2026-12-12)
+## 개발과 검증
 
-- [x] **enemies.json 확장** — 83개 적 데이터 (스테이지 참조 69개 + 레거시 14개). 스테이지 enemyPool/bossPool 참조 누락 0건 검증 완료
-- [x] **shop_pools.json 유닛 ID 매핑** — 실제 유닛 ID (`unit_peasant`, `unit_footman`, `unit_knight`, `unit_dragon` 등 16개)로 교체, 참조 누락 0건
-- [x] **enemy Orc_01 공백 제거** — `enemy_orc_01`로 수정
-- [x] **DataManager 적 로딩 확장** — stages.json 내장 `enemies` 배열도 로드 + `EnemyData.FromJToken`이 평탄/중첩 스키마 모두 파싱
-- [x] **전체 ID 무결성 검증** — stages dropTable→items, units→synergies/skills, reward_stage_01~10 존재 확인, 중복 ID 0건
+| 명령 | 내용 |
+| --- | --- |
+| `npm test` | 전투 계산, 특성 선택, 보상, 연장 모드 검사 |
+| `npm run build` | 게임과 Three.js를 단일 HTML로 빌드 |
+| `npm run test:browser` | 빌드 후 Chrome에서 조작, 저장, 보스전과 정산 검사 |
+| `npm run verify` | 전투 테스트와 브라우저 검사를 순서대로 실행 |
 
----
+브라우저 테스트에는 로컬 Chrome이 필요합니다. Edge를 사용할 때는 환경 변수 `BROWSER_CHANNEL`을 `msedge`로 설정하세요. 캡처는 `test-results/`에 생성됩니다. GitHub Actions는 push 및 pull request에서 설치, 전투 테스트, 빌드를 수행하고 실행 파일을 아티팩트로 보관합니다.
 
-## 🟡 환경 구성 후 진행할 작업
+## 파일 안내
 
-### 빌드/테스트 환경
-- [ ] **.NET 8 SDK** 설치: https://dotnet.microsoft.com/download/dotnet/8.0
-- [ ] **Godot 4.3+ (.NET 버전)** 설치: https://godotengine.org/download
-- [ ] 프로젝트 폴더에서 `dotnet build` 실행
-- [ ] Godot 에디터에서 프로젝트 열기 → F5 실행 검증
+- `src/game.ts`에 전투, 특성, 저장과 화면 전환이 있습니다.
+- `src/save.ts`에서 이동용 세이브 파일의 형식과 데이터 범위를 검사합니다.
+- `src/view.ts`는 3D 렌더링과 효과를, `src/shell.html`은 화면 틀과 스타일을 담당합니다.
+- `scripts/build.cjs`는 빌드 스크립트입니다.
+- `tests/`에는 전투와 브라우저 검사 코드가 있습니다.
+- [특성 대조표](docs/skill-audit.md)에 구현 범위와 적용 수치를 기록했습니다.
 
-### 플랫폼별 구현 (나중)
-- [ ] SaveManager: `SteamCloudProvider`, `GooglePlayCloudProvider`, `GameCenterCloudProvider` 실제 구현
-- [ ] StoreManager: Google Play Billing, Apple StoreKit, Steamworks IAP 연동
-- [ ] NetworkManager: 실제 백엔드 엔드포인트 연결 (api.timekiller.example.com → 실제 도메인)
-
-### 에셋 제작
-- [ ] 유닛/적/아이템/스킬 아이콘 (PNG, 128x128 권장)
-- [ ] 스테이지별 배경 아트 (1080x1920)
-- [ ] UI 아틀라스, 폰트 (NotoSansKR-Regular.otf)
-- [ ] 사운드 이펙트, BGM (OGG)
-- [ ] 셰이더 (아웃라인, 글로우 등)
-
-### 콘텐츠 확장
-- [ ] 추가 유닛 (현재 16개 → 50개 목표)
-- [ ] 추가 시너지/스킬/스테이지
-- [ ] 밸런스 테스트 및 조정
-- [ ] 튜토리얼 시스템
-
----
-
-## 🚀 빠른 시작 (환경 구성 후)
-
-```bash
-# 1. 저장소 클론
-git clone https://github.com/mjlee9556-ai/TimeKillerGame.git
-cd TimeKillerGame
-
-# 2. .NET 빌드
-dotnet build
-
-# 3. Godot 에디터에서 열기
-godot --path .  # 또는 Godot 실행 후 project.godot 선택
-
-# 4. 실행 (F5)
-```
-
----
-
-## 📋 Claude Desktop 앱에서 이어서 작업하기
-
-이 저장소를 클론한 후 **Claude Desktop 앱**에서 아래 프롬프트로 바로 이어서 작업 가능:
-
-> **프롬프트 예시:**
-> ```
-> D:\Product\_Something\TimeKillerGame 프로젝트를 열어서 README.md의 "환경 구성 후 진행할 작업" 섹션부터 진행해줘.
-> - .NET 8 SDK + Godot 4.3 (.NET 버전) 설치 안내부터 시작
-> - dotnet build 빌드 검증
-> - Godot 에디터에서 프로젝트 열고 F5 실행 확인
-> ```
-
-또는 단계별로:
-```
-1단계: .NET 8 SDK 설치 확인 (dotnet --version)
-2단계: Godot 4.3+ (.NET 버전) 설치
-3단계: dotnet build 빌드 성공 확인
-4단계: Godot 에디터에서 열기 → F5 실행 → 콘솔 에러 확인
-```
-
----
-
-## 🔗 링크
-
-- **GitHub**: https://github.com/mjlee9556-ai/TimeKillerGame
-- **Godot 문서**: https://docs.godotengine.org/en/4.3/
-- **GodotSharp (C#)**: https://github.com/godotengine/godotsharp
-
----
-
-## 📝 라이선스
-
-MIT License — 자유롭게 사용/수정/배포 가능
-
----
-
-> **마지막 업데이트**: 2026-12-12  
-> **작성자**: mjlee9556-ai  
-> **다음 마일스톤**: 데이터 정합성 완료 → 빌드 성공 → 첫 플레이테스트
+의존성이 바뀌면 `package.json`과 `package-lock.json`을 함께 커밋하세요. 설치 폴더, 빌드 결과, 테스트 캡처는 Git 추적에서 제외됩니다.

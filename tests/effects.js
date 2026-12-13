@@ -145,24 +145,29 @@ for (let i = 1; i <= 1800; i++) {
 function render() {}
 {
   const oldSpeed = db.speed;
-  for (const index of [0, 8]) {
+  const labels = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
+  for (const [index, label] of labels.entries()) {
     setup(110, 152);
     p.foes = [];
     p.fury = 15;
     p.eliteUntil = 30;
     db.speed = index;
     show("play", "");
-    frame(prev + 101);
-    approx(p.anim, index ? 0.3 : 0.1);
+    for (let i = 0; i < 20; i++) frame(prev + 100);
+    assert.equal(nodes.rate.textContent, label + "×");
+    approx(p.anim, 2.2 * label);
+    approx(p.t, 2.2 * label);
     const pausedAt = p.anim;
     show("paused", "");
     frame(prev + 30000);
     approx(p.anim, pausedAt);
     approx(fireBonus(), 0.9);
     show("play", "");
-    frame(prev + 101);
+    for (let i = 0; i < 20; i++) frame(prev + 100);
     approx(p.anim, 2 * pausedAt);
+    assert.equal(transfer({...db, run: p}).speed, index);
   }
+  console.log("PASS all 9 speed labels, 1.1 base, pause and saved speed");
   db.speed = oldSpeed;
 }
 e = setup(135);

@@ -4,6 +4,8 @@ const $ = (id) => document.getElementById(id)!;
 const panel = $("panel"),
   hud = $("hud"),
   notice = $("notice");
+// Scale elapsed play time only. Keep the saved speed index and fixed combat tick.
+const baseGameSpeed = 1.1;
 const speeds = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
 const weapons =
   "자동소총 산탄총 석궁 냉각총 바주카포 유도탄발사기 화염방사기 플라즈마캐논 저격총 레이저총 레일건 입자광선기".split(
@@ -2117,9 +2119,9 @@ function frame(now) {
   const dt = Math.min(0.15, (now - prev) / 1000);
   prev = now;
   if (mode === "play") {
-    acc += dt * speeds[db.speed];
-    while (acc >= 1 / 60 && mode === "play") {
-      acc -= 1 / 60;
+    acc += dt * baseGameSpeed * speeds[db.speed];
+    while (acc + 1e-10 >= 1 / 60 && mode === "play") {
+      acc = Math.max(0, acc - 1 / 60);
       tick(1 / 60);
     }
     if (mode === "play" && now - lastHud > 100) {

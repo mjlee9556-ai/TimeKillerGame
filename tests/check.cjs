@@ -60,6 +60,18 @@ async function checkEffects(browser, url, data, combined = false) {
       await page.screenshot({path: path.join(results, "2026-12-13-skill-effects.png")});
       await page.evaluate(() => {for (let i = 0; i < 4; i++) window.advance(125)});
       assert.equal(await page.textContent("#events"), "");
+      assert.equal(await page.textContent("#rate"), "1×");
+      const elapsed = await page.evaluate(() => {
+        const read = () => JSON.parse(localStorage.getItem("afterglow.pc.v1")).run.t;
+        document.querySelector("#pause").click();
+        const start = read();
+        window.advance(2000);
+        document.querySelector("#resume").click();
+        for (let i = 0; i < 20; i++) window.advance(100);
+        document.querySelector("#pause").click();
+        return read() - start;
+      });
+      assert.ok(Math.abs(elapsed - 2.2) < 1e-7, "1× clock drift: " + elapsed);
       console.log("PASS combined status icons and timed HUD");
       return;
     }
